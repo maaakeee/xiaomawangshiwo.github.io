@@ -29,7 +29,7 @@ const files = [
     '_includes/ke-ma-site-search.liquid',
     'assets/css/ke-ma-theme.scss', 'assets/css/ke-ma-site-search.css',
     'assets/js/ke-ma-theme-init.js', 'assets/js/ke-ma-site-search.mjs',
-    ...['themes', 'material-lite', 'navbar', 'md-lite-mixins', 'variables', 'sun-arc', 'coastal-media', 'springs', 'transitions']
+    ...['themes', 'material-lite', 'navbar', 'md-lite-mixins', 'variables', 'sun-arc', 'coastal-media', 'springs', 'transitions', 'ke-ma-assistant']
       .map(name => `_sass/_${name}.scss`),
     'assets/js/theme.js',
     ...['sun-arc', 'sun-arc-math', 'la-jolla-sun', 'site-media', 'media-miniatures', 'coastal-control-art', 'site-motion', 'card-ink']

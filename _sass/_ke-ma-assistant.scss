@@ -1,0 +1,155 @@
+@use 'md-lite-mixins' as *;
+
+.assistant-dialog {
+  @include chrome-glass(var(--md-lite-glass-solid));
+
+  --assistant-gutter: clamp(.8rem, 3.6vw, 1.25rem);
+  inline-size: min(35rem, calc(100% - 1.5rem));
+  max-block-size: min(42rem, calc(100dvh - 1.5rem));
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  color: var(--md-lite-on-surface);
+
+  &[open] { display: flex; flex-direction: column; }
+
+  &::backdrop {
+    background: rgba(var(--global-shadow-rgb), .36);
+    backdrop-filter: blur(3px);
+  }
+
+  :is(button, input, a):focus-visible {
+    outline: var(--md-lite-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .dialog-header {
+    display: grid;
+    flex: none;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .65rem;
+    align-items: start;
+    padding: 1.15rem var(--assistant-gutter) .95rem;
+  }
+
+  .dialog-header h2 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+  .dialog-notice { margin: .3rem 0 0; color: var(--md-lite-on-surface-variant); font-size: .81rem; line-height: 1.5; }
+
+  .assistant-mark,
+  .assistant-close {
+    display: grid;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    place-items: center;
+    border-radius: var(--md-lite-shape-full);
+    line-height: 1;
+  }
+
+  .assistant-mark {
+    background: var(--md-lite-tonal);
+    color: var(--md-lite-on-tonal);
+    font-size: 1.2rem;
+  }
+
+  .assistant-close {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--md-lite-on-surface-variant);
+    font-size: 1.4rem;
+    cursor: pointer;
+
+    &:hover { background: var(--md-lite-state-hover); color: var(--md-lite-on-surface); }
+  }
+
+  .dialog-content {
+    min-block-size: 0;
+    padding: .25rem var(--assistant-gutter) 1.05rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .dialog-questions { display: grid; gap: .4rem; }
+
+  .dialog-questions button {
+    @include md-button(var(--md-lite-surface-container-low), var(--md-lite-on-surface), var(--md-lite-shape-md));
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .65rem;
+    min-block-size: 2.75rem;
+    padding: .5rem .8rem;
+    border-color: var(--md-lite-outline-variant);
+    text-align: start;
+    font-size: .88rem;
+    cursor: pointer;
+  }
+
+  .assistant-question-arrow { flex: none; color: var(--md-lite-on-surface-variant); font-size: 1rem; }
+
+  .conversation { display: grid; gap: .65rem; }
+  .conversation:not(:empty) { margin-block-start: 1rem; }
+
+  .message {
+    padding: .7rem .85rem;
+    border: 1px solid var(--md-lite-outline-variant);
+    border-radius: var(--md-lite-shape-lg);
+    background: var(--md-lite-surface-container-low);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: .92rem;
+  }
+
+  .message.question {
+    justify-self: end;
+    max-inline-size: 91%;
+    border-color: transparent;
+    background: var(--md-lite-tonal);
+    color: var(--md-lite-on-tonal);
+  }
+
+  .message.waiting { border-color: transparent; background: transparent; color: var(--md-lite-on-surface-variant); }
+  .message ul { margin: .55rem 0 0; padding-inline-start: 1.15rem; font-size: .84rem; }
+  .message a { color: var(--global-hover-color); }
+
+  .assistant-form {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .5rem;
+    padding: .8rem var(--assistant-gutter) 1rem;
+    border-block-start: 1px solid var(--md-lite-outline-variant);
+  }
+
+  .assistant-form input {
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    padding: .45rem .85rem;
+    border: 1px solid var(--md-lite-outline-variant);
+    border-radius: var(--md-lite-shape-full);
+    background: var(--md-lite-surface-container-low);
+    color: var(--md-lite-on-surface);
+    font-size: 1rem;
+
+    &::placeholder { color: var(--md-lite-on-surface-variant); opacity: 1; }
+    &:focus-visible { outline-offset: -2px; }
+  }
+
+  .assistant-form button {
+    @include md-button-filled();
+
+    min-block-size: 2.75rem;
+    padding: .45rem .95rem;
+    font-size: .88rem;
+    font-weight: 620;
+    cursor: pointer;
+
+    &:disabled { opacity: .65; cursor: wait; }
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .assistant-dialog::backdrop { backdrop-filter: none; }
+}

@@ -27,6 +27,18 @@ en:
   no_results: No matching publications.
   nav: Site navigation
   skip: Skip to content
+  assistant:
+    title: AI Academic Assistant
+    notice: Preview · Answers are matched to this website’s public content.
+    close: Close assistant
+    conversation: Conversation
+    question: Your question
+    placeholder: Ask a question…
+    send: Send
+    prompts:
+      - What does Ke Ma research?
+      - Which papers should I start with?
+      - What design projects can I explore?
 zh:
   home: 关于
   research: 研究
@@ -56,3 +68,15 @@ zh:
   no_results: 未找到匹配的成果。
   nav: 网站导航
   skip: 跳转到正文
+  assistant:
+    title: AI 学术助手
+    notice: 预览模式 · 按本站公开资料匹配回答。
+    close: 关闭学术助手
+    conversation: 对话
+    question: 你的问题
+    placeholder: 输入你的问题…
+    send: 发送
+    prompts:
+      - 马可的研究方向是什么？
+      - 有哪些代表性论文可以先读？
+      - 有哪些设计项目可以了解？
