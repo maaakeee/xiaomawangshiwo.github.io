@@ -1,0 +1,65 @@
+{% assign search_locale = page.lang | default: 'en' | downcase | slice: 0, 2 %}
+{% assign search_data = site.data.site %}
+{% assign search_sections = 'profile:home,research:research,publications:publications,projects:projects,teaching:teaching,cv:cv,news:news,contact:contact' | split: ',' %}
+{% if search_locale == 'zh' %}
+  {% assign search_label = '站内搜索' %}
+  {% assign search_prompt = '搜索论文、项目或页面' %}
+  {% assign search_close = '关闭搜索' %}
+  {% assign search_empty = '没有找到匹配的内容。' %}
+  {% assign search_section = '页面' %}
+  {% assign search_publication = '学术成果' %}
+  {% assign search_work = '设计作品' %}
+  {% assign search_research = '研究项目' %}
+{% else %}
+  {% assign search_label = 'Site search' %}
+  {% assign search_prompt = 'Search publications, projects, or pages' %}
+  {% assign search_close = 'Close search' %}
+  {% assign search_empty = 'No matching results.' %}
+  {% assign search_section = 'Page' %}
+  {% assign search_publication = 'Publication' %}
+  {% assign search_work = 'Design project' %}
+  {% assign search_research = 'Research project' %}
+{% endif %}
+<button type="button" class="native-site-search-trigger" data-site-search-open aria-label="{{ search_label }}" aria-controls="native-site-search" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" title="{{ search_label }}" hidden>
+  <span class="native-site-search-icon" aria-hidden="true"></span>
+</button>
+<dialog class="native-site-search" id="native-site-search" aria-labelledby="native-site-search-title">
+  <div class="native-site-search-header">
+    <h2 id="native-site-search-title">{{ search_label }}</h2>
+    <form method="dialog"><button type="submit" class="native-site-search-close" aria-label="{{ search_close }}">×</button></form>
+  </div>
+  <div class="native-site-search-field" role="search">
+    <label class="visually-hidden" for="native-site-search-query">{{ search_prompt }}</label>
+    <input id="native-site-search-query" type="search" name="q" placeholder="{{ search_prompt }}" autocomplete="off" autofocus>
+  </div>
+  <p class="native-site-search-empty" data-site-search-empty role="status" hidden>{{ search_empty }}</p>
+  <ul class="native-site-search-results" data-site-search-results></ul>
+  <template data-site-search-index>
+    {% for item in search_sections %}
+      {% assign search_parts = item | split: ':' %}
+      {% assign search_id = search_parts[0] %}
+      {% assign search_key = search_parts[1] %}
+      {% capture search_terms %}{{ site.data.ke_ma_ui.en[search_key] }} {{ site.data.ke_ma_ui.zh[search_key] }}{% case search_id %}
+        {% when 'profile' %} {{ search_data.profile.name.en }} {{ search_data.profile.name.zh }} {{ search_data.profile.affiliation.en }} {{ search_data.profile.affiliation.zh }}
+        {% when 'research' %}{% for topic in search_data.research %} {{ topic.title.en }} {{ topic.title.zh }} {{ topic.text.en }} {{ topic.text.zh }}{% endfor %}
+        {% when 'teaching' %}{% for course in search_data.teaching %} {{ course.title.en }} {{ course.title.zh }} {{ course.term }}{% endfor %}
+        {% when 'cv' %} curriculum vitae biography awards education 学历 获奖 学术经历
+        {% when 'news' %} Blog news updates 新闻 动态 博客
+        {% when 'contact' %} {{ search_data.profile.email }} email 邮箱
+      {% endcase %}{% endcapture %}
+      <a href="#{{ search_id }}" data-kind="{{ search_section }}" data-page data-terms="{{ search_terms | strip | escape }}">{{ site.data.ke_ma_ui[search_locale][search_key] | escape }}</a>
+    {% endfor %}
+    {% for paper in search_data.publications %}
+      {% capture search_terms %}{{ paper.title.en }} {{ paper.title.zh }} {{ paper.originalTitle }} {{ paper.authors }} {{ paper.venue }} {{ paper.year }} {{ paper.type }} {{ paper.doi }}{% endcapture %}
+      <a href="#paper-{{ paper.id | escape }}" data-kind="{{ search_publication }}" data-year="{{ paper.year | escape }}" data-terms="{{ search_terms | strip | escape }}">{{ paper.title[search_locale] | default: paper.title.en | escape }}</a>
+    {% endfor %}
+    {% for work in search_data.portfolio %}
+      {% capture search_terms %}{{ work.title.en }} {{ work.title.zh }} {{ work.text.en }} {{ work.text.zh }} {{ work.category.en }} {{ work.category.zh }} {{ work.year }}{% endcapture %}
+      <a href="#work-{{ work.id | escape }}" data-kind="{{ search_work }}" data-year="{{ work.year | escape }}" data-terms="{{ search_terms | strip | escape }}">{{ work.title[search_locale] | default: work.title.en | escape }}</a>
+    {% endfor %}
+    {% for project in search_data.projects %}
+      {% capture search_terms %}{{ project.title.en }} {{ project.title.zh }} {{ project.text.en }} {{ project.text.zh }} {{ project.year }}{% endcapture %}
+      <a href="#research-project-{{ project.id | escape }}" data-kind="{{ search_research }}" data-year="{{ project.year | escape }}" data-terms="{{ search_terms | strip | escape }}">{{ project.title[search_locale] | default: project.title.en | escape }}</a>
+    {% endfor %}
+  </template>
+</dialog>

@@ -18,10 +18,23 @@ const files = [
   ['_data/ke_ma_ui.yml', '_data/ke_ma_ui.yml'],
   ['_pages/about.md', '_pages/about.md'],
   ['_pages/ke-ma-zh.md', '_pages/ke-ma-zh.md'],
+  ['_pages/ke-ma-ai.md', '_pages/ke-ma-ai.md'],
   ['_layouts/ke-ma-home.liquid', '_layouts/ke-ma-home.liquid'],
+  ['_layouts/ke-ma-ai.liquid', '_layouts/ke-ma-ai.liquid'],
   ['_includes/ke-ma-native-records.liquid', '_includes/ke-ma-native-records.liquid'],
   ['_includes/ke-ma-assistant.liquid', '_includes/ke-ma-assistant.liquid'],
   ['_sass/_duh.scss', '_sass/_duh.scss'],
+  ...[
+    '_includes/ke-ma-theme-panel.liquid', '_includes/theme_mode_icon.liquid',
+    '_includes/ke-ma-site-search.liquid',
+    'assets/css/ke-ma-theme.scss', 'assets/css/ke-ma-site-search.css',
+    'assets/js/ke-ma-theme-init.js', 'assets/js/ke-ma-site-search.mjs',
+    ...['themes', 'material-lite', 'navbar', 'md-lite-mixins', 'variables', 'sun-arc', 'coastal-media', 'springs', 'transitions']
+      .map(name => `_sass/_${name}.scss`),
+    'assets/js/theme.js',
+    ...['sun-arc', 'sun-arc-math', 'la-jolla-sun', 'site-media', 'media-miniatures', 'coastal-control-art', 'site-motion', 'card-ink']
+      .map(name => `assets/js/${name}.mjs`),
+  ].map(file => [file, file]),
   ['assets/css/ke-ma-home.css', 'assets/css/ke-ma-home.css'],
   ['assets/css/ke-ma-duh.scss', 'assets/css/ke-ma-duh.scss'],
   ['assets/js/ke-ma-home.js', 'assets/js/ke-ma-home.js'],
@@ -59,7 +72,7 @@ if (build.status !== 0) process.exit(build.status ?? 1);
 const base = production ? '/xiaomawangshiwo.github.io' : '';
 const routes = {
   about: 'profile', research: 'research', publications: 'publications', projects: 'projects',
-  portfolio: 'projects', teaching: 'teaching', contact: 'contact', cv: 'cv', awards: 'awards',
+  portfolio: 'projects', teaching: 'teaching', contact: 'contact', cv: 'cv', awards: 'awards', blog: 'news',
 };
 const content = JSON.parse(await readFile(path.join(source, '_data/site.json'), 'utf8'));
 const entries = Object.entries(routes);

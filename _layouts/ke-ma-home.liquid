@@ -17,9 +17,17 @@
   <link rel="icon" href="{{ mark }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-home.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-duh.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/ke-ma-theme.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/ke-ma-site-search.css' | relative_url }}">
+  <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/ke-ma-theme-init.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/site-motion.mjs' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/sun-arc.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/ke-ma-home.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/ke-ma/site.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/ke-ma-site-search.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/ke-ma-duh-audio.mjs' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/site-media.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/companion/duh-page.mjs' | relative_url }}"></script>
 </head>
 <body{% if locale == 'zh' %} data-single-page{% endif %} data-site-base="{{ site.baseurl }}">
@@ -28,11 +36,18 @@
     <div class="native-wrap native-header-row">
       <a class="native-brand" href="#profile"><img src="{{ mark }}" width="29" height="29" alt=""><span>{{ profile.name[locale] }}</span></a>
       <nav class="native-nav" aria-label="{{ ui.nav }}">
-        <a href="#profile">{{ ui.home }}</a><a href="#research">{{ ui.research }}</a><a href="#publications">{{ ui.publications }}</a><a href="#projects">{{ ui.projects }}</a><a href="#teaching">{{ ui.teaching }}</a><a href="#cv">{{ ui.cv }}</a>
+        <a href="#profile">{{ ui.home }}</a><a href="#research">{{ ui.research }}</a><a href="#publications">{{ ui.publications }}</a><a href="#projects">{{ ui.projects }}</a><a href="#teaching">{{ ui.teaching }}</a><a href="#news">{% if locale == 'zh' %}动态{% else %}Blog{% endif %}</a><a href="#cv">{{ ui.cv }}</a>
       </nav>
       <button type="button" class="native-ask" data-open-assistant>{% if locale == 'zh' %}学术助手{% else %}Ask{% endif %}</button>
-      <button type="button" class="native-ask" data-duh-audio aria-pressed="true">{% if locale == 'zh' %}挂件音效{% else %}Companion sound{% endif %}</button>
       <a class="native-language" href="{% if locale == 'zh' %}{{ home_url }}{% else %}{{ zh_url }}{% endif %}" hreflang="{% if locale == 'zh' %}en{% else %}zh-CN{% endif %}">{% if locale == 'zh' %}EN{% else %}中文{% endif %}</a>
+      <div class="native-header-tools">
+        <nav class="native-format" aria-label="{% if locale == 'zh' %}查看方式{% else %}Site format{% endif %}">
+          <a href="{% if locale == 'zh' %}{{ zh_url }}{% else %}{{ home_url }}{% endif %}" aria-current="page">Human</a>
+          <a href="{{ '/ai/' | relative_url }}{% if locale == 'zh' %}#zh{% endif %}">AI</a>
+        </nav>
+        {% include ke-ma-site-search.liquid %}
+        {% include ke-ma-theme-panel.liquid id_prefix='theme' class='theme-mode-control-nav' %}
+      </div>
     </div>
   </header>
   <main class="native-wrap" id="main">
@@ -62,7 +77,7 @@
       </div>
       <div class="native-research-work" id="research-projects"><h3>{{ ui.research_projects }}</h3>
         {% for item in data.projects %}
-        <article><strong>{{ item.title[locale] }}</strong>{% if item.year %} <span>{{ item.year }}</span>{% endif %}<p>{{ item.text[locale] }}</p></article>
+        <article id="research-project-{{ item.id | escape }}"><strong>{{ item.title[locale] }}</strong>{% if item.year %} <span>{{ item.year }}</span>{% endif %}<p>{{ item.text[locale] }}</p></article>
         {% endfor %}
       </div>
     </section>
@@ -79,15 +94,15 @@
         {% for item in data.awards %}<article><time>{{ item.date }}</time><div><strong>{{ item.title[locale] }}</strong><p>{{ item.text[locale] }}</p></div></article>{% endfor %}
       </div>
     </section>
-    {% if locale == 'zh' %}<section id="news" class="native-section" aria-labelledby="native-news-title"><h2 id="native-news-title">{{ ui.news }}</h2>
-      <div class="native-timeline">{% assign news = data.homepageZh.news | sort:'date' | reverse %}{% for item in news %}<article><time datetime="{{ item.date }}">{{ item.date }}</time><a href="{{ item.url | escape }}">{{ item.text }}</a></article>{% endfor %}</div>
-    </section>{% endif %}
+    <section id="news" class="native-section" aria-labelledby="native-news-title"><h2 id="native-news-title">{{ ui.news }}</h2>
+      <div class="native-timeline">{% assign news = data.homepageZh.news | sort:'date' | reverse %}{% for item in news %}<article><time datetime="{{ item.date }}">{{ item.date }}</time><a lang="zh-CN" href="{{ item.url | escape }}">{{ item.text }}</a></article>{% endfor %}</div>
+    </section>
     <section id="contact" class="native-section native-contact" aria-labelledby="native-contact-title"><h2 id="native-contact-title">{{ ui.contact }}</h2><p>{{ ui.contact_note }}</p>
       <a class="native-email" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
       <ul>{% for link in profile.links %}<li><a href="{{ link.url | escape }}">{{ link.label[locale] }} ↗</a></li>{% endfor %}</ul>
     </section>
   </main>
-  <footer class="native-footer"><div class="native-wrap native-footer-row"><span>{{ profile.name[locale] }} · {{ profile.affiliation[locale] }}</span><a href="https://dylantao.github.io/projects/p/">duh · Sirui Tao</a></div></footer>
+  <footer class="native-footer"><div class="native-wrap native-footer-row"><span>{{ profile.name[locale] }} · {{ profile.affiliation[locale] }}</span><a href="https://dylantao.github.io/">duh &amp; theme controls · Sirui Tao</a></div></footer>
   {% include ke-ma-assistant.liquid %}
 </body>
 </html>

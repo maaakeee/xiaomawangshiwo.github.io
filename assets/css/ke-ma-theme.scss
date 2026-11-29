@@ -1,0 +1,62 @@
+---
+---
+@use 'themes';
+@use 'material-lite';
+@use 'navbar';
+@use 'springs';
+@use 'transitions';
+@use 'sun-arc';
+@use 'coastal-media';
+
+html {
+  --paper: var(--global-bg-color);
+  --surface: var(--global-card-bg-color);
+  --ink: var(--global-text-color);
+  --muted: var(--global-text-color-light);
+  --deep: var(--global-primary-color);
+  --accent: var(--global-theme-color);
+  --accent-soft: var(--global-primary-container-color);
+  --line: var(--global-divider-color);
+  --rust: var(--global-primary-color);
+}
+
+.native-header {
+  background: var(--global-nav-bg-color);
+  backdrop-filter: blur(14px);
+}
+
+.native-header-tools { display: flex; flex: none; align-items: center; gap: 4px; }
+.native-format { display: flex; align-items: center; padding: 3px; border-radius: 99px; background: var(--global-surface-container-color); }
+.native-format a { padding: 4px 10px; border-radius: inherit; text-decoration: none; font-size: .83rem; font-weight: 630; }
+.native-format [aria-current='page'] { background: var(--md-lite-tonal); color: var(--md-lite-on-tonal); }
+.native-hero h1, .native-section h2 { font-family: var(--font-display); }
+.native-portrait { background: radial-gradient(ellipse at 65% 25%, var(--accent-soft), var(--surface) 77%); }
+.native-views { background: var(--surface); }
+.native-cta .native-primary { background: var(--global-primary-color); color: var(--global-on-primary-color, var(--paper)); }
+.native-cta .native-primary:hover { background: var(--global-primary-color); filter: brightness(1.1); }
+.native-header-tools .theme-menu .coastal-media-piece { min-width: 0; }
+.native-header-tools .theme-menu .coastal-media-cover { object-fit: contain; padding: 3px; }
+
+.theme-mode-control .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .native-header-row { gap: 12px; }
+  .native-nav { gap: 12px; }
+}
+@media (max-width: 760px) {
+  .native-header-tools .theme-menu {
+    max-height: calc(100dvh - 76px);
+  }
+}
+@media (max-width: 460px) {
+  .native-header-row { column-gap: 5px; }
+  .native-header-tools { margin-inline-start: auto; gap: 1px; }
+  .native-format a { padding-inline: 7px; }
+}
