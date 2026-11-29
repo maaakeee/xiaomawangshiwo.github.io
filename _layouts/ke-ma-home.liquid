@@ -21,12 +21,14 @@
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-site-search.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-city.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-entry.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/ke-ma-brand.css' | relative_url }}">
   <script src="{{ '/assets/js/ke-ma-entry.js' | relative_url }}" data-companion-src="{{ '/assets/js/companion/duh-page.mjs' | relative_url }}"></script>
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/ke-ma-theme-init.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/site-motion.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/sun-arc.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/ke-ma-home.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/ke-ma-brand.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/ke-ma/site.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/ke-ma-site-search.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/ke-ma-duh-audio.mjs' | relative_url }}"></script>
@@ -55,7 +57,18 @@
   <a class="native-skip" href="#main">{{ ui.skip }}</a>
   <header class="native-header site-header">
     <div class="native-wrap native-header-row">
-      <a class="native-brand" href="#profile"><img src="{{ mark }}" width="29" height="29" alt=""><span>{{ profile.name[locale] }}</span></a>
+      <div class="native-brand" data-brand-region>
+        <a class="native-brand-home" href="#profile" aria-label="{% if locale == 'zh' %}马可，返回首页{% else %}Ke Ma, back to homepage{% endif %}">
+          <img src="{{ mark }}" width="29" height="29" alt="">
+          <canvas class="native-brand-ripple" width="68" height="18" aria-hidden="true"></canvas>
+        </a>
+        <a class="native-brand-label" href="#profile" data-brand-label
+           data-brand-action="{% if locale == 'zh' %}马可，显示标识短句{% else %}Ke Ma, reveal tagline{% endif %}"
+           data-brand-active-action="{% if locale == 'zh' %}从真实使用出发，荡开波纹{% else %}Design for everyday use, make a ripple{% endif %}">
+          <span class="native-brand-name">{{ profile.name[locale] }}</span>
+          <span class="native-brand-story" aria-hidden="true">{% if locale == 'zh' %}<span>从真实</span><span>使用出发</span>{% else %}<span>Design for</span><span>everyday use</span>{% endif %}</span>
+        </a>
+      </div>
       <nav class="native-nav" aria-label="{{ ui.nav }}">
         <a href="#profile">{{ ui.home }}</a><a href="#research">{{ ui.research }}</a><a href="#publications">{{ ui.publications }}</a><a href="#projects">{{ ui.projects }}</a><a href="#teaching">{{ ui.teaching }}</a><a href="#news">{% if locale == 'zh' %}动态{% else %}Blog{% endif %}</a><a href="#cv">{{ ui.cv }}</a>
       </nav>
