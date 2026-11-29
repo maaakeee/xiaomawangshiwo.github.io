@@ -1,0 +1,1166 @@
+{
+  "profile": {
+    "name": {
+      "en": "Ke Ma",
+      "zh": "马可"
+    },
+    "role": {
+      "en": "Design researcher · Lecturer",
+      "zh": "设计学研究者 · 讲师"
+    },
+    "affiliation": {
+      "en": "School of Arts, Chongqing University",
+      "zh": "重庆大学艺术学院"
+    },
+    "intro": {
+      "en": "I study how people perceive, adopt, and continue to use interactive products and services, with a focus on human–computer interaction and technology for older adults.",
+      "zh": "我关注人们如何感知、接受并持续使用交互产品与服务，研究方向包括人机交互、用户体验与适老技术。"
+    },
+    "bio": {
+      "en": "I am a lecturer in the Department of Design, School of Arts, Chongqing University, and Deputy Director of the university’s Industrial Design Center. I earned my PhD in Design at Hunan University under Professor Renke He and spent a year at Politecnico di Milano on a China Scholarship Council-supported joint doctoral program. My research draws on design, social psychology, information systems, and behavioral science.",
+      "zh": "我是重庆大学艺术学院设计学系讲师、重庆大学工业设计中心副主任。我在湖南大学获得设计学博士学位，师从何人可教授，并获国家留学基金委资助赴意大利米兰理工大学进行为期一年的博士联合培养。我的研究融合设计学、社会心理学、信息系统与行为科学。"
+    },
+    "photo": {
+      "en": "images/LeNS.png",
+      "zh": "images/8G4A1370x.jpg"
+    },
+    "cv": {
+      "en": "files/Ke Ma_CV.pdf",
+      "zh": "files/Ke Ma_CV (Chinese version).pdf"
+    },
+    "email": "make@cqu.edu.cn",
+    "location": {
+      "en": "Chongqing, China",
+      "zh": "中国重庆"
+    },
+    "source": "https://faculty.cqu.edu.cn/make/zh_CN/index.htm",
+    "links": [
+      {
+        "label": {
+          "en": "Chongqing University",
+          "zh": "重庆大学教师主页"
+        },
+        "url": "https://faculty.cqu.edu.cn/make/zh_CN/index.htm"
+      },
+      {
+        "label": {
+          "en": "ORCID",
+          "zh": "ORCID"
+        },
+        "url": "https://orcid.org/0000-0001-7871-2815"
+      },
+      {
+        "label": {
+          "en": "Google Scholar",
+          "zh": "Google 学术"
+        },
+        "url": "https://scholar.google.com/citations?user=isFXN2EAAAAJ"
+      },
+      {
+        "label": {
+          "en": "ResearchGate",
+          "zh": "ResearchGate"
+        },
+        "url": "https://www.researchgate.net/profile/Ke-Ma-23"
+      }
+    ]
+  },
+  "homepageZh": {
+    "introduction": [
+      "我是重庆大学艺术学院设计学系讲师、重庆大学工业设计中心副主任。",
+      "我的研究聚焦人机交互、用户体验和适老技术，关注人们如何感知、接受和持续使用交互产品与服务。我尤其关注智能家居中的社交体验和老年人的数字包容，也开展设计研究方法与产品服务系统研究。",
+      "我在湖南大学获得设计学博士学位，师从何人可教授。博士期间获国家留学基金委资助，赴意大利米兰理工大学联合培养一年。"
+    ],
+    "news": [
+      {
+        "date": "2026-05-16",
+        "text": "重庆大学艺术学院发布与上汽设计中心的联合工作坊通知，我是「智能座舱交互与服务设计」校内指导导师之一。",
+        "url": "https://www.arts.cqu.edu.cn/info/1269/8355.htm"
+      },
+      {
+        "date": "2026-01-21",
+        "text": "智能家居社交媒体社会补偿设计量表研究发表于 Digital Health。",
+        "url": "https://journals.sagepub.com/doi/10.1177/20552076251411270"
+      },
+      {
+        "date": "2026-01-15",
+        "text": "博物馆文创产品体验与文化自信研究发表于 Frontiers in Psychology。",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1742322/full"
+      }
+    ]
+  },
+  "education": [
+    {
+      "date": "2018–2024",
+      "school": {
+        "en": "Hunan University",
+        "zh": "湖南大学"
+      },
+      "detail": {
+        "en": "PhD in Design, supervised by Professor Renke He.",
+        "zh": "设计学博士，导师何人可教授。"
+      },
+      "source": "https://www.arts.cqu.edu.cn/info/1321/7817.htm"
+    },
+    {
+      "date": "2020–2021",
+      "school": {
+        "en": "Politecnico di Milano",
+        "zh": "意大利米兰理工大学"
+      },
+      "detail": {
+        "en": "Visiting scholar in the Design Department through a China Scholarship Council-supported joint doctoral program.",
+        "zh": "国家留学基金委公派博士联合培养，在设计学院访学一年。"
+      },
+      "source": "https://www.arts.cqu.edu.cn/info/1321/7817.htm"
+    },
+    {
+      "date": "2014–2018",
+      "school": {
+        "en": "Hunan University",
+        "zh": "湖南大学"
+      },
+      "detail": {
+        "en": "MEng in Industrial Design Engineering, supervised by Professor Renke He.",
+        "zh": "工业设计工程硕士，导师何人可教授。"
+      },
+      "source": "https://maaaakeeee.com/cv/"
+    },
+    {
+      "date": "2016",
+      "school": {
+        "en": "Shih Chien University",
+        "zh": "台湾实践大学"
+      },
+      "detail": {
+        "en": "Academic exchange in product design at the College of Design during the master’s program.",
+        "zh": "硕士期间在设计学院进行产品设计交流学习。"
+      },
+      "source": "https://www.arts.cqu.edu.cn/info/1321/7817.htm"
+    },
+    {
+      "date": "2010–2014",
+      "school": {
+        "en": "Hunan University",
+        "zh": "湖南大学"
+      },
+      "detail": {
+        "en": "BA in Industrial Design.",
+        "zh": "工业设计学士。"
+      },
+      "source": "https://maaaakeeee.com/cv/"
+    }
+  ],
+  "research": [
+    {
+      "title": {
+        "en": "Human–computer interaction",
+        "zh": "人机交互"
+      },
+      "text": {
+        "en": "How the design of interactive products influences user perception, preference, and continued use. Topics include smart homes, mixed reality, and intelligent vehicle cabins.",
+        "zh": "研究交互产品的设计如何影响用户感知、偏好与持续使用，关注智能家居、混合现实及智能座舱等情境。"
+      },
+      "tags": [
+        {
+          "en": "Interaction design",
+          "zh": "交互设计"
+        },
+        {
+          "en": "User experience",
+          "zh": "用户体验"
+        }
+      ],
+      "source": "https://maaaakeeee.com/"
+    },
+    {
+      "title": {
+        "en": "Aging and digital inclusion",
+        "zh": "老龄化与数字包容"
+      },
+      "text": {
+        "en": "How smart-home social media and related interactions can support older adults’ social participation. This includes social compensation design and the acceptance of new technologies.",
+        "zh": "研究智能家居社交媒体及相关交互如何支持老年用户参与社会生活，关注社会补偿设计和新技术的接受。"
+      },
+      "tags": [
+        {
+          "en": "Digital health",
+          "zh": "数字健康"
+        },
+        {
+          "en": "Older adults",
+          "zh": "老年用户"
+        }
+      ],
+      "source": "https://maaaakeeee.com/"
+    },
+    {
+      "title": {
+        "en": "Design research methods",
+        "zh": "设计研究方法"
+      },
+      "text": {
+        "en": "I use qualitative and quantitative methods to study behavior, evaluate interaction, and develop design measures. My work includes qualitative analysis, grounded theory, and scale development.",
+        "zh": "结合定性与定量方法研究用户行为、评估交互体验并构建设计测量工具，已有研究涉及质性分析、扎根理论和量表开发。"
+      },
+      "tags": [
+        {
+          "en": "Qualitative research",
+          "zh": "质性研究"
+        },
+        {
+          "en": "Scale development",
+          "zh": "量表开发"
+        }
+      ],
+      "source": "https://maaaakeeee.com/"
+    },
+    {
+      "title": {
+        "en": "Product–service systems",
+        "zh": "产品服务系统"
+      },
+      "text": {
+        "en": "How products, services, and their points of contact can work together. My research and practice consider sustainable design, distributed food production, and the development of intelligent products.",
+        "zh": "研究产品、服务及各类触点如何协同，涉及可持续设计、分布式食物生产和智能产品开发。"
+      },
+      "tags": [
+        {
+          "en": "Sustainable design",
+          "zh": "可持续设计"
+        },
+        {
+          "en": "Service design",
+          "zh": "服务设计"
+        }
+      ],
+      "source": "https://maaaakeeee.com/"
+    }
+  ],
+  "projects": [
+    {
+      "id": "intelligent-product-service-systems",
+      "title": {
+        "en": "Intelligent Product–Service Systems and User Experience",
+        "zh": "智能产品服务系统与用户体验"
+      },
+      "text": {
+        "en": "Principal investigator of the graduate research and innovation project funded by the Hunan Provincial Department of Education (CX20200425).",
+        "zh": "主持湖南省教育厅立项的研究生科研创新项目，项目编号 CX20200425。"
+      },
+      "source": "https://maaaakeeee.com/projects/",
+      "year": "2020–2022"
+    },
+    {
+      "id": "interaction-design-cultural-tradition",
+      "title": {
+        "en": "Interaction Design of AI Products from the Perspective of Cultural Tradition",
+        "zh": "文化传统视域下人工智能产品的交互设计研究"
+      },
+      "text": {
+        "en": "Research participant on a Ministry of Education Humanities and Social Sciences Youth Fund project (19YJC760075).",
+        "zh": "参与教育部人文社会科学研究青年基金项目，项目编号 19YJC760075。"
+      },
+      "source": "https://maaaakeeee.com/projects/",
+      "year": "2019–2021"
+    },
+    {
+      "id": "self-service-beverage-machine",
+      "title": {
+        "en": "Self-Service Beverage Machine Design",
+        "zh": "自助饮料机设计"
+      },
+      "text": {
+        "en": "Participated in an international design project led by Professor Carlo Vezzoli at Politecnico di Milano. The portfolio records a redesign for environmental sustainability with the LeNS Lab and industry partner GB.",
+        "zh": "参与米兰理工大学 Carlo Vezzoli 教授主持的国际科研项目。作品集记录了 LeNS Lab 与企业合作方 GB 开展的自助饮料机生态再设计。"
+      },
+      "source": "https://maaaakeeee.com/projects/",
+      "year": "2021"
+    },
+    {
+      "id": "crrc-information-reception",
+      "title": {
+        "en": "Information Experience for CRRC Zhuzhou Locomotive",
+        "zh": "中车株洲电力机车信息体验设计研究"
+      },
+      "text": {
+        "en": "Contributed design research on information reception across user touchpoints for the CRRC Zhuzhou electric locomotive project.",
+        "zh": "参与中车株洲电力机车设计研究项目，负责信息接收系统各接触点的设计研究。"
+      },
+      "source": "https://maaaakeeee.com/projects/"
+    },
+    {
+      "id": "ecovacs-design-research",
+      "title": {
+        "en": "ECOVACS Design Research",
+        "zh": "科沃斯设计研究"
+      },
+      "text": {
+        "en": "Contributed to project guidance, progress follow-up, and milestone presentations.",
+        "zh": "参与科沃斯设计研究项目，负责项目内容指导、进度跟进与节点汇报。"
+      },
+      "source": "https://maaaakeeee.com/projects/"
+    }
+  ],
+  "publications": [
+    {
+      "id": "social-compensation-design-scale",
+      "title": {
+        "en": "Development and validation of social compensation design scale for urban older users in the context of smart-home social media",
+        "zh": "智能家居社交媒体情境下城市老年用户社会补偿设计量表的开发与验证"
+      },
+      "originalTitle": "Development and validation of social compensation design scale for urban older users in the context of smart-home social media",
+      "authors": "Ma K, Zhao Y, Guida FE, Gao M, He R, Xia J",
+      "venue": "Digital Health",
+      "year": 2026,
+      "type": "journal",
+      "doi": "10.1177/20552076251411270",
+      "url": "https://journals.sagepub.com/doi/10.1177/20552076251411270",
+      "source": "https://journals.sagepub.com/doi/10.1177/20552076251411270",
+      "selected": true,
+      "text": {
+        "en": "The study developed and validated a 16-item scale covering interface quality, interaction quality, content quality, and service quality in smart-home social media for urban older adults living alone.",
+        "zh": "该研究面向城市独居老年用户，开发并验证了智能家居社交媒体社会补偿设计量表。量表包括界面、交互、内容和服务质量四个维度，共 16 个条目。"
+      },
+      "citation": "12:20552076251411270"
+    },
+    {
+      "id": "museum-cultural-confidence",
+      "title": {
+        "en": "How museum-based creative-product experiences shape cultural confidence via cultural cognition and cultural identity",
+        "zh": "博物馆文创产品体验如何经由文化认知与文化认同关联文化自信"
+      },
+      "originalTitle": "How museum-based creative-product experiences shape cultural confidence via cultural cognition and cultural identity",
+      "authors": "Xia J, Li Y, He Y, Ma K",
+      "venue": "Frontiers in Psychology",
+      "year": 2026,
+      "type": "journal",
+      "doi": "10.3389/fpsyg.2025.1742322",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1742322/full",
+      "source": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1742322/full",
+      "selected": true,
+      "text": {
+        "en": "A survey at the Chongqing Three Gorges Museum examined associations among cultural and creative product experience, cultural cognition, cultural identity, and cultural confidence.",
+        "zh": "该研究在重庆中国三峡博物馆开展调查，分析文创产品体验与文化认知、文化认同、文化自信之间的关联。"
+      },
+      "citation": "16:1742322"
+    },
+    {
+      "id": "furniture-eco-design",
+      "title": {
+        "en": "Furniture Product Eco-Design Based on Life Cycle Assessment",
+        "zh": "基于生命周期评价的家具产品生态设计"
+      },
+      "originalTitle": "Furniture Product Eco-Design Based on Life Cycle Assessment",
+      "authors": "Yang Dongfang, Zhou Min, Liang Shuang, Ma K",
+      "venue": "BioResources",
+      "year": 2025,
+      "type": "journal",
+      "doi": "10.15376/biores.20.3.6765-6778",
+      "url": "https://doi.org/10.15376/biores.20.3.6765-6778",
+      "source": "https://doi.org/10.15376/biores.20.3.6765-6778",
+      "citation": "20:6765–6778"
+    },
+    {
+      "id": "extended-tam-smart-home-displays",
+      "title": {
+        "en": "Development of an extended TAM model for enabling online social experience with smart home displays for older adults",
+        "zh": "支持老年人通过智能家居显示终端开展线上社交的扩展技术接受模型"
+      },
+      "originalTitle": "Development of an extended TAM model for enabling online social experience with smart home displays for older adults",
+      "authors": "Ma K",
+      "venue": "The Design Journal",
+      "year": 2024,
+      "type": "journal",
+      "doi": "10.1080/14606925.2024.2313290",
+      "url": "https://doi.org/10.1080/14606925.2024.2313290",
+      "source": "https://doi.org/10.1080/14606925.2024.2313290",
+      "selected": true,
+      "text": {
+        "en": "Develops an extended Technology Acceptance Model in the context of online social experiences with smart-home displays for older adults.",
+        "zh": "以老年人的智能家居显示终端线上社交体验为情境，构建扩展技术接受模型。"
+      },
+      "citation": "27:368–379"
+    },
+    {
+      "id": "older-adults-social-compensation",
+      "title": {
+        "en": "Understanding the Influencing Factors and Mechanism of Social Compensation for Chinese Older Adults Using Social Media in the Context of Smart Home: A Qualitative Analysis",
+        "zh": "智能家居情境下中国老年用户使用社交媒体的社会补偿影响因素与机制：质性分析"
+      },
+      "originalTitle": "Understanding the Influencing Factors and Mechanism of Social Compensation for Chinese Older Adults Using Social Media in the Context of Smart Home: A Qualitative Analysis",
+      "authors": "Ma K, Gao M, Guida FE, He R",
+      "venue": "Frontiers in Public Health",
+      "year": 2023,
+      "type": "journal",
+      "doi": "10.3389/fpubh.2023.1174920",
+      "url": "https://doi.org/10.3389/fpubh.2023.1174920",
+      "source": "https://doi.org/10.3389/fpubh.2023.1174920",
+      "selected": true,
+      "text": {
+        "en": "A qualitative study of the factors and mechanisms of social compensation for Chinese older adults using social media in a smart-home context.",
+        "zh": "通过质性研究探讨智能家居情境下中国老年用户使用社交媒体时的社会补偿影响因素及其机制。"
+      },
+      "citation": "11:1174920"
+    },
+    {
+      "id": "sustainable-product-design-bibliometrics",
+      "title": {
+        "en": "A Bibliometric Analysis of Sustainable Product Design Methods from 1999 to 2022: Trends, Progress, and Disparities between China and the Rest of the World",
+        "zh": "1999 至 2022 年可持续产品设计方法的文献计量分析：中国与其他国家和地区的趋势、进展及差异"
+      },
+      "originalTitle": "A Bibliometric Analysis of Sustainable Product Design Methods from 1999 to 2022: Trends, Progress, and Disparities between China and the Rest of the World",
+      "authors": "Gao M, Ma K, He R, Vezzoli C, Li N",
+      "venue": "Sustainability",
+      "year": 2023,
+      "type": "journal",
+      "doi": "10.3390/su151612440",
+      "url": "https://doi.org/10.3390/su151612440",
+      "source": "https://doi.org/10.3390/su151612440",
+      "citation": "15(16):12440"
+    },
+    {
+      "id": "water-energy-food-nexus",
+      "title": {
+        "en": "Characterizing and Defining of Designing Sustainable Product-Service Systems Applied to Distributed Water-Energy-Food Nexus",
+        "zh": "面向分布式水—能源—食物关联的可持续产品服务系统设计特征与定义"
+      },
+      "originalTitle": "Characterizing and Defining of Designing Sustainable Product-Service Systems Applied to Distributed Water-Energy-Food Nexus",
+      "authors": "Gao M, He R, Vezzoli C, Ma K, Zhang Y",
+      "venue": "Frontiers in Environmental Science",
+      "year": 2022,
+      "type": "journal",
+      "doi": "10.3389/fenvs.2022.864281",
+      "url": "https://doi.org/10.3389/fenvs.2022.864281",
+      "source": "https://doi.org/10.3389/fenvs.2022.864281",
+      "citation": "10:864281"
+    },
+    {
+      "id": "robot-vacuum-fault-expression",
+      "title": {
+        "en": "Fault Expression of Home Robot Vacuum Based on Emotional Interaction",
+        "zh": "基于情感化交互的家用扫地机器人故障表达"
+      },
+      "originalTitle": "基于情感化交互的家用扫地机器人故障表达",
+      "authors": "Hao C, He R, Yin L, Ma K",
+      "venue": "Packaging Engineering",
+      "year": 2022,
+      "type": "journal",
+      "doi": "10.19554/j.cnki.1001-3563.2022.02.013",
+      "url": "https://doi.org/10.19554/j.cnki.1001-3563.2022.02.013",
+      "source": "https://doi.org/10.19554/j.cnki.1001-3563.2022.02.013",
+      "citation": "43:98–105+115"
+    },
+    {
+      "id": "distributed-food-production",
+      "title": {
+        "en": "Design of Sustainable Product-Service System Applied to Distributed Production of Food",
+        "zh": "应用于分布式食物生产的可持续产品服务系统设计研究"
+      },
+      "originalTitle": "应用于分布式食物生产的可持续产品服务系统设计研究",
+      "authors": "Ma K, He R, Zhang J, Gao M",
+      "venue": "Packaging Engineering",
+      "year": 2021,
+      "type": "journal",
+      "doi": "10.19554/j.cnki.1001-3563.2021.14.019",
+      "url": "https://doi.org/10.19554/j.cnki.1001-3563.2021.14.019",
+      "source": "https://doi.org/10.19554/j.cnki.1001-3563.2021.14.019",
+      "citation": "42:164–170+200"
+    },
+    {
+      "id": "voice-interaction-robot-vacuum",
+      "title": {
+        "en": "Experience Design of Household Intelligent Sweeping Robot Based on Voice Interaction",
+        "zh": "基于语音交互的家用智能扫地机器人体验设计研究"
+      },
+      "originalTitle": "基于语音交互的家用智能扫地机器人体验设计研究",
+      "authors": "Ma K, He R, Ma C",
+      "venue": "Packaging Engineering",
+      "year": 2020,
+      "type": "journal",
+      "doi": "10.19554/j.cnki.1001-3563.2020.18.014",
+      "url": "https://doi.org/10.19554/j.cnki.1001-3563.2020.18.014",
+      "source": "https://doi.org/10.19554/j.cnki.1001-3563.2020.18.014",
+      "citation": "41:118–124"
+    },
+    {
+      "id": "hcii-2024-social-compensation",
+      "title": {
+        "en": "Constructing a Multi-dimensional Social Compensation Design Scale for Older People Within the Framework of Social Media for Smart Homes",
+        "zh": "面向智能家居社交媒体中老年用户的多维社会补偿设计量表构建"
+      },
+      "originalTitle": "Constructing a Multi-dimensional Social Compensation Design Scale for Older People Within the Framework of Social Media for Smart Homes",
+      "authors": "Ma K, Gao M, He R",
+      "venue": "HCII 2024 · Human Aspects of IT for the Aged Population",
+      "year": 2024,
+      "type": "conference",
+      "doi": "10.1007/978-3-031-61543-6_5",
+      "url": "https://doi.org/10.1007/978-3-031-61543-6_5",
+      "source": "https://doi.org/10.1007/978-3-031-61543-6_5",
+      "citation": "59–75"
+    },
+    {
+      "id": "hcii-2023-older-user-experience",
+      "title": {
+        "en": "Research on Influencing Factors of Elderly User Experience of Smart Home Social Software Based on Grounded Theory",
+        "zh": "基于扎根理论的老年用户智能家居社交软件体验影响因素研究"
+      },
+      "originalTitle": "Research on Influencing Factors of Elderly User Experience of Smart Home Social Software Based on Grounded Theory",
+      "authors": "Ma K, Gao M, Guida FE, He R",
+      "venue": "HCII 2023 · Human Aspects of IT for the Aged Population",
+      "year": 2023,
+      "type": "conference",
+      "doi": "10.1007/978-3-031-34917-1_2",
+      "url": "https://doi.org/10.1007/978-3-031-34917-1_2",
+      "source": "https://doi.org/10.1007/978-3-031-34917-1_2",
+      "citation": "17–30"
+    },
+    {
+      "id": "new-fresh-retail",
+      "title": {
+        "en": "Design for Product-Service System Innovation of the New Fresh Retail in the Context of Chinese Urban Community",
+        "zh": "中国城市社区情境下生鲜新零售的产品服务系统创新设计"
+      },
+      "originalTitle": "Design for Product-Service System Innovation of the New Fresh Retail in the Context of Chinese Urban Community",
+      "authors": "Ma K, He R, Gao M",
+      "venue": "AHFE 2022 · Ergonomics In Design",
+      "year": 2022,
+      "type": "conference",
+      "doi": "10.54941/ahfe1001936",
+      "url": "https://doi.org/10.54941/ahfe1001936",
+      "source": "https://doi.org/10.54941/ahfe1001936",
+      "citation": "186–193"
+    },
+    {
+      "id": "public-health-information-visualization",
+      "title": {
+        "en": "Research on Information Visualization Design for Public Health Security Emergencies",
+        "zh": "突发公共卫生安全事件的信息可视化设计研究"
+      },
+      "originalTitle": "Research on Information Visualization Design for Public Health Security Emergencies",
+      "authors": "Jin W, Shan X, Ma K",
+      "venue": "HCII 2021 · Human-Computer Interaction. Design and User Experience Case Studies",
+      "year": 2021,
+      "type": "conference",
+      "doi": "10.1007/978-3-030-78468-3_22",
+      "url": "https://doi.org/10.1007/978-3-030-78468-3_22",
+      "source": "https://doi.org/10.1007/978-3-030-78468-3_22",
+      "citation": "325–336"
+    },
+    {
+      "id": "distributed-wef-visualization",
+      "title": {
+        "en": "Describing and Visualizing Sustainable Product-Service System (S.PSS) Applied to Distributed Water-Energy-Food (WEF) Nexus",
+        "zh": "面向分布式水—能源—食物关联的可持续产品服务系统描述与可视化"
+      },
+      "originalTitle": "Describing and Visualizing Sustainable Product-Service System (S.PSS) Applied to Distributed Water-Energy-Food (WEF) Nexus",
+      "authors": "Gao M, He R, Ma K",
+      "venue": "Advances in Ergonomics in Design",
+      "year": 2021,
+      "type": "conference",
+      "doi": "10.1007/978-3-030-79760-7_39",
+      "url": "https://doi.org/10.1007/978-3-030-79760-7_39",
+      "source": "https://doi.org/10.1007/978-3-030-79760-7_39",
+      "citation": "323–330"
+    },
+    {
+      "id": "cumulus-distributed-economies",
+      "title": {
+        "en": "Designing Sustainable Product-Service Systems Applied to Distributed Economies in Water-Energy-Food Nexus approach",
+        "zh": "水—能源—食物关联视角下应用于分布式经济的可持续产品服务系统设计"
+      },
+      "originalTitle": "Designing Sustainable Product-Service Systems Applied to Distributed Economies in Water-Energy-Food Nexus approach",
+      "authors": "He R, Gao M, Vezzoli C, Ma K",
+      "venue": "Cumulus Roma",
+      "year": 2021,
+      "type": "conference",
+      "url": "https://cumulusroma2020.org/proceedings-files/DC(s)_PROCEEDINGS_full_vol2.pdf",
+      "source": "https://cumulusroma2020.org/proceedings-files/DC(s)_PROCEEDINGS_full_vol2.pdf",
+      "citation": "3382–3400"
+    },
+    {
+      "id": "patent-beverage-machine",
+      "title": {
+        "en": "A multi-functional self-service beverage machine",
+        "zh": "一种多功能的自助饮料机"
+      },
+      "originalTitle": "一种多功能的自助饮料机",
+      "authors": "Ma K, et al.",
+      "venue": "Utility model patent · ZL202222074812.3",
+      "year": 2023,
+      "type": "patent",
+      "source": "https://kns.cnki.net/kcms2/article/abstract?v=kxaUMs6x7-4I2jr5WTdXti3zQ9F92xu0Qg-R0xSsdGdCfhLaAHW6RNeXult9nOyBMTwUt6fCjtadnmVu81T-OvRS7mcISrSf&uniplatform=NZKPT",
+      "text": {
+        "en": "Ke Ma is listed first in the original portfolio’s publication record.",
+        "zh": "原站出版物页面列为马可排名第一。"
+      },
+      "url": "https://kns.cnki.net/kcms2/article/abstract?v=kxaUMs6x7-4I2jr5WTdXti3zQ9F92xu0Qg-R0xSsdGdCfhLaAHW6RNeXult9nOyBMTwUt6fCjtadnmVu81T-OvRS7mcISrSf&uniplatform=NZKPT"
+    },
+    {
+      "id": "patent-gaming-mouse",
+      "title": {
+        "en": "A gaming mouse with audio function",
+        "zh": "一种带有音响功能的游戏鼠标"
+      },
+      "originalTitle": "一种带有音响功能的游戏鼠标",
+      "authors": "Ma K, et al.",
+      "venue": "Utility model patent · ZL202221941264.3",
+      "year": 2022,
+      "type": "patent",
+      "source": "https://kns.cnki.net/kcms2/article/abstract?v=kxaUMs6x7-4I2jr5WTdXti3zQ9F92xu0djlSA8-Y0a-w2p-ld1Ocs337MT9aFg1ZVUBrOZhTCSIkS9v_ts7OI-FWDYt4YFxC&uniplatform=NZKPT",
+      "text": {
+        "en": "Ke Ma is listed first in the original publication record.",
+        "zh": "原站出版物页面列为马可排名第一。"
+      },
+      "url": "https://kns.cnki.net/kcms2/article/abstract?v=kxaUMs6x7-4I2jr5WTdXti3zQ9F92xu0djlSA8-Y0a-w2p-ld1Ocs337MT9aFg1ZVUBrOZhTCSIkS9v_ts7OI-FWDYt4YFxC&uniplatform=NZKPT"
+    },
+    {
+      "id": "patent-drawing-projection",
+      "title": {
+        "en": "A projection tool to assist children in drawing",
+        "zh": "一种辅助儿童绘图的投影工具"
+      },
+      "originalTitle": "一种辅助儿童绘图的投影工具",
+      "authors": "Ma K, et al.",
+      "venue": "Utility model patent · ZL202221941263.9",
+      "year": 2022,
+      "type": "patent",
+      "source": "https://kns.cnki.net/kcms2/article/abstract?v=kxaUMs6x7-4I2jr5WTdXti3zQ9F92xu0djlSA8-Y0a-w2p-ld1Ocs1qPbQACjzpnacyA8PNp1hNbsdS1DigErkr6megEwoYP&uniplatform=NZKPT",
+      "text": {
+        "en": "Ke Ma is listed first in the original publication record.",
+        "zh": "原站出版物页面列为马可排名第一。"
+      },
+      "url": "https://kns.cnki.net/kcms2/article/abstract?v=kxaUMs6x7-4I2jr5WTdXti3zQ9F92xu0djlSA8-Y0a-w2p-ld1Ocs1qPbQACjzpnacyA8PNp1hNbsdS1DigErkr6megEwoYP&uniplatform=NZKPT"
+    },
+    {
+      "id": "patent-inflatable-wheel-hub",
+      "title": {
+        "en": "An inflatable life-saving wheel hub auxiliary device",
+        "zh": "一种可充气的救生轮毂辅助装置"
+      },
+      "originalTitle": "一种可充气的救生轮毂辅助装置",
+      "authors": "Ma K, et al.",
+      "venue": "Utility model patent · ZL202221941260.5",
+      "year": 2022,
+      "type": "patent",
+      "source": "https://kns.cnki.net/kcms2/article/abstract?v=kxaUMs6x7-4I2jr5WTdXti3zQ9F92xu0djlSA8-Y0a-w2p-ld1Ocs9iBbSxuvve691m8oXmf-v1-JQof5sim4cVmZTbp22UJ&uniplatform=NZKPT",
+      "text": {
+        "en": "Ke Ma is listed first in the original publication record.",
+        "zh": "原站出版物页面列为马可排名第一。"
+      },
+      "url": "https://kns.cnki.net/kcms2/article/abstract?v=kxaUMs6x7-4I2jr5WTdXti3zQ9F92xu0djlSA8-Y0a-w2p-ld1Ocs9iBbSxuvve691m8oXmf-v1-JQof5sim4cVmZTbp22UJ&uniplatform=NZKPT"
+    },
+    {
+      "id": "patent-towel-dryer",
+      "title": {
+        "en": "A towel dryer",
+        "zh": "一种毛巾烘干机"
+      },
+      "originalTitle": "一种毛巾烘干机",
+      "authors": "Gao M, Ma K",
+      "venue": "Utility model patent · ZL202221979770.1",
+      "year": 2022,
+      "type": "patent",
+      "source": "https://kns.cnki.net/kcms2/article/abstract?v=kxaUMs6x7-4I2jr5WTdXti3zQ9F92xu0djlSA8-Y0a-w2p-ld1Ocs_J0T29VfyUzX4H6P8YWrhf0kWviFPS-9bwD629uBaqu&uniplatform=NZKPT",
+      "text": {
+        "en": "Ke Ma is listed second in the original publication record.",
+        "zh": "原站出版物页面列为马可排名第二。"
+      },
+      "url": "https://kns.cnki.net/kcms2/article/abstract?v=kxaUMs6x7-4I2jr5WTdXti3zQ9F92xu0djlSA8-Y0a-w2p-ld1Ocs_J0T29VfyUzX4H6P8YWrhf0kWviFPS-9bwD629uBaqu&uniplatform=NZKPT"
+    },
+    {
+      "id": "working-social-compensation-acceptance",
+      "title": {
+        "en": "Exploring the Influence of Social Compensation Design on General Acceptance of Chinese Older Adults Using Social Media in the Context of Smart Home",
+        "zh": "智能家居情境下社会补偿设计对中国老年用户社交媒体总体接受度的影响"
+      },
+      "originalTitle": "Exploring the Influence of Social Compensation Design on General Acceptance of Chinese Older Adults Using Social Media in the Context of Smart Home",
+      "authors": "Ma K",
+      "venue": "",
+      "year": null,
+      "type": "working",
+      "source": "https://maaaakeeee.com/publications/",
+      "text": {
+        "en": "Listed as a working paper in the original publication record.",
+        "zh": "原站将该成果列为工作论文。"
+      }
+    }
+  ],
+  "portfolio": [
+    {
+      "id": "beverage-machine",
+      "title": {
+        "en": "Sustainable redesign of a self-service beverage machine",
+        "zh": "自助饮料机的生态环保再设计"
+      },
+      "text": {
+        "en": "An industry–university design project between LeNS Lab at Politecnico di Milano and GB.",
+        "zh": "米兰理工大学设计学院 LeNS Lab 与 GB 的校企合作项目。"
+      },
+      "images": [
+        "images/GB.png",
+        "images/GB_2.png",
+        "images/GB_3.png",
+        "images/GB_4.png",
+        "images/GB_5.png"
+      ],
+      "detail": [
+        {
+          "en": "The design study considers product life, material use, and energy consumption. The original boards document the proposal with component views and an exploded assembly.",
+          "zh": "方案关注产品寿命、材料使用与能源消耗。项目展板以部件视图与爆炸图展示设计构成。"
+        }
+      ],
+      "year": 2021,
+      "category": {
+        "en": "Sustainable product design",
+        "zh": "可持续产品设计"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-1/",
+      "legacyPath": "portfolio/portfolio-1/"
+    },
+    {
+      "id": "oulin-integrated-stove",
+      "title": {
+        "en": "OULIN smart integrated stove",
+        "zh": "欧琳厨具智能集成环保灶"
+      },
+      "text": {
+        "en": "A smart-kitchen appliance design developed at the School of Design, Hunan University.",
+        "zh": "在湖南大学设计艺术学院开展的智能厨房电器研发设计。"
+      },
+      "images": [
+        "images/oulin.png",
+        "images/oulin_2.png",
+        "images/oulin_3.png",
+        "images/oulin_4.png"
+      ],
+      "detail": [
+        {
+          "en": "The June 2018 proposal documents the integrated stove through kitchen-context renders and views of the appliance itself.",
+          "zh": "2018 年 6 月方案，通过厨房场景图和产品视图展示集成灶的外观与空间关系。"
+        }
+      ],
+      "year": 2018,
+      "category": {
+        "en": "Product design",
+        "zh": "产品设计"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-2/",
+      "legacyPath": "portfolio/portfolio-2/"
+    },
+    {
+      "id": "oulin-black-hole",
+      "title": {
+        "en": "OULIN integrated stove · Black Hole",
+        "zh": "欧琳智能集成环保灶 · 黑洞"
+      },
+      "text": {
+        "en": "A kitchen appliance concept whose form draws its inspiration from a black hole.",
+        "zh": "以黑洞为造型灵感的智能集成环保灶概念。"
+      },
+      "images": [
+        "images/heidong.png",
+        "images/heidong_2.png",
+        "images/heidong_3.png"
+      ],
+      "detail": [
+        {
+          "en": "The May 2018 study was developed at Hunan University. The original design boards show the relationship between the illuminated opening and the surrounding cabinetry.",
+          "zh": "2018 年 5 月在湖南大学完成。原展板展示了带光效的开口与周围橱柜的关系。"
+        }
+      ],
+      "year": 2018,
+      "category": {
+        "en": "Product concept",
+        "zh": "产品概念"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-11/",
+      "legacyPath": "portfolio/portfolio-11/"
+    },
+    {
+      "id": "oulin-screen",
+      "title": {
+        "en": "OULIN integrated stove · Screen concept",
+        "zh": "欧琳智能集成环保灶 · 屏幕方案"
+      },
+      "text": {
+        "en": "An integrated stove concept presented through interior renderings and product views.",
+        "zh": "通过室内场景图与产品视图展示的一组智能集成灶概念。"
+      },
+      "images": [
+        "images/screen.png",
+        "images/screen_2.png",
+        "images/screen_3.png",
+        "images/screen_4.png",
+        "images/screen_5.png",
+        "images/screen_6.png"
+      ],
+      "detail": [
+        {
+          "en": "Part of the OULIN design studies completed at the School of Design, Hunan University, in April 2018.",
+          "zh": "湖南大学设计艺术学院 2018 年 4 月完成的欧琳集成灶设计方案。"
+        }
+      ],
+      "year": 2018,
+      "category": {
+        "en": "Product concept",
+        "zh": "产品概念"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-111/",
+      "legacyPath": "portfolio/portfolio-111/"
+    },
+    {
+      "id": "oulin-light-cabinetry",
+      "title": {
+        "en": "OULIN integrated stove · Light cabinetry concept",
+        "zh": "欧琳智能集成环保灶 · 浅色橱柜方案"
+      },
+      "text": {
+        "en": "A visual design study for an integrated stove set in a bright kitchen interior.",
+        "zh": "以明亮厨房为使用场景的集成灶视觉设计探索。"
+      },
+      "images": [
+        "images/golden.png",
+        "images/golden_2.png",
+        "images/golden_3.png",
+        "images/golden_4.png",
+        "images/golden_5.png",
+        "images/golden_6.png",
+        "images/golden_7.png",
+        "images/golden_8.png"
+      ],
+      "detail": [
+        {
+          "en": "Part of the OULIN design studies completed at the School of Design, Hunan University, in March 2018.",
+          "zh": "湖南大学设计艺术学院 2018 年 3 月完成的欧琳集成灶设计方案。"
+        }
+      ],
+      "year": 2018,
+      "category": {
+        "en": "Product concept",
+        "zh": "产品概念"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-1111/",
+      "legacyPath": "portfolio/portfolio-1111/"
+    },
+    {
+      "id": "drawing-assistant",
+      "title": {
+        "en": "Drawing assistant",
+        "zh": "辅助绘图助手设计"
+      },
+      "text": {
+        "en": "A drawing-assistance concept presented in the context of children’s creative activities.",
+        "zh": "面向儿童创意活动的辅助绘图工具概念。"
+      },
+      "images": [
+        "images/3.png",
+        "images/3_2.png",
+        "images/3_3.png",
+        "images/3_4.png",
+        "images/3_5.png"
+      ],
+      "detail": [
+        {
+          "en": "The September 2017 project from Hunan University documents the device with concept boards and usage illustrations.",
+          "zh": "2017 年 9 月在湖南大学完成，展板展示了产品概念和使用场景。"
+        }
+      ],
+      "year": 2017,
+      "category": {
+        "en": "Product concept",
+        "zh": "产品概念"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-3/",
+      "legacyPath": "portfolio/portfolio-3/"
+    },
+    {
+      "id": "gaming-music-mouse",
+      "title": {
+        "en": "Gaming mouse with audio",
+        "zh": "游戏音乐鼠标设计"
+      },
+      "text": {
+        "en": "A mouse concept that integrates audio into a gaming peripheral.",
+        "zh": "将音响功能融入游戏鼠标的产品概念。"
+      },
+      "images": [
+        "images/4.png",
+        "images/4_2.png",
+        "images/4_3.png"
+      ],
+      "detail": [
+        {
+          "en": "The concept was developed at the College of Design, Shih Chien University, in May 2016. The original boards illustrate handheld use and the audio-oriented form.",
+          "zh": "2016 年 5 月在台湾实践大学设计学院完成。原展板展示了手持操作及与音响功能相呼应的造型。"
+        }
+      ],
+      "year": 2016,
+      "category": {
+        "en": "Interaction design",
+        "zh": "交互设计"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-4/",
+      "legacyPath": "portfolio/portfolio-4/"
+    },
+    {
+      "id": "tcl-hunan-tv",
+      "title": {
+        "en": "TCL × Hunan TV custom television",
+        "zh": "TCL × 湖南卫视联合定制电视"
+      },
+      "text": {
+        "en": "A television design concept for a TCL and Hunan TV collaboration.",
+        "zh": "TCL 与湖南卫视联合定制的电视产品设计。"
+      },
+      "images": [
+        "images/5.png",
+        "images/5_2.png"
+      ],
+      "detail": [
+        {
+          "en": "The portfolio boards from June 2014 show the display interface and the television enclosure.",
+          "zh": "2014 年 6 月的作品展板展示了屏幕界面与电视外观。"
+        }
+      ],
+      "year": 2014,
+      "category": {
+        "en": "Product design",
+        "zh": "产品设计"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-5/",
+      "legacyPath": "portfolio/portfolio-5/"
+    },
+    {
+      "id": "life-saving-wheel-hub",
+      "title": {
+        "en": "Life-saving wheel hub concept",
+        "zh": "救生轮毂概念设计"
+      },
+      "text": {
+        "en": "A wheel-hub concept that explores an auxiliary safety function.",
+        "zh": "探索轮毂辅助救生功能的概念方案。"
+      },
+      "images": [
+        "images/6.png",
+        "images/6_2.png"
+      ],
+      "detail": [
+        {
+          "en": "Developed at the School of Design, Hunan University, in October 2016. The original presentation shows the device in the context of a vehicle wheel.",
+          "zh": "2016 年 10 月在湖南大学设计艺术学院完成。原展板展示了装置在车辆轮毂情境中的概念。"
+        }
+      ],
+      "year": 2016,
+      "category": {
+        "en": "Product concept",
+        "zh": "产品概念"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-6/",
+      "legacyPath": "portfolio/portfolio-6/"
+    },
+    {
+      "id": "moonlit-mountains",
+      "title": {
+        "en": "Moonlit Mountains ceramic lamp",
+        "zh": "山月夜瓷灯"
+      },
+      "text": {
+        "en": "A ceramic lamp whose illuminated form recalls the moon above a mountain silhouette.",
+        "zh": "以山峦剪影与明月意象为造型语言的瓷灯设计。"
+      },
+      "images": [
+        "images/7.png",
+        "images/7_2.png"
+      ],
+      "detail": [
+        {
+          "en": "The August 2015 project from Hunan University explores a layered composition of a circular light and a dark mountain form.",
+          "zh": "2015 年 8 月在湖南大学完成，以圆形光源与深色山峦形成层叠关系。"
+        }
+      ],
+      "year": 2015,
+      "category": {
+        "en": "Lighting design",
+        "zh": "灯具设计"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-7/",
+      "legacyPath": "portfolio/portfolio-7/"
+    },
+    {
+      "id": "design-sketches",
+      "title": {
+        "en": "Design sketches",
+        "zh": "创意手绘"
+      },
+      "text": {
+        "en": "A selection of product ideation sketches and visual studies.",
+        "zh": "产品构思手绘与视觉研究选辑。"
+      },
+      "images": [
+        "images/8.png"
+      ],
+      "detail": [
+        {
+          "en": "Collected at the School of Design, Hunan University, in June 2014.",
+          "zh": "2014 年 6 月于湖南大学设计艺术学院整理。"
+        }
+      ],
+      "year": 2014,
+      "category": {
+        "en": "Sketching",
+        "zh": "设计手绘"
+      },
+      "source": "https://maaaakeeee.com/portfolio/portfolio-8/",
+      "legacyPath": "portfolio/portfolio-8/"
+    }
+  ],
+  "teaching": [
+    {
+      "title": {
+        "en": "Smart Cockpit Interaction and Service Design",
+        "zh": "智能座舱交互与服务设计"
+      },
+      "text": {
+        "en": "Named as a university mentor in the School of Arts announcement for the Chongqing University and SAIC Design Center joint workshop.",
+        "zh": "重庆大学艺术学院与上汽设计中心联合课程暨工作坊招募通知列为校内指导导师。"
+      },
+      "term": "2026",
+      "source": "https://www.arts.cqu.edu.cn/info/1269/8355.htm"
+    },
+    {
+      "title": {
+        "en": "Method System Design for Sustainability for Clothing",
+        "zh": "面向服装可持续性的系统设计方法"
+      },
+      "text": {
+        "en": "Teaching assistant for Professor Carlo Vezzoli’s course in the Design Department at Politecnico di Milano.",
+        "zh": "在米兰理工大学设计学院担任 Carlo Vezzoli 教授课程助教。"
+      },
+      "term": "2021.04–2021.07",
+      "source": "https://maaaakeeee.com/terms/"
+    },
+    {
+      "title": {
+        "en": "Ergonomics in Design",
+        "zh": "设计中的人机工程学"
+      },
+      "text": {
+        "en": "Teaching assistant for Professor Marcelo Soares’s course at the School of Design, Hunan University.",
+        "zh": "在湖南大学设计艺术学院担任 Marcelo Soares 教授课程助教。"
+      },
+      "term": "2018.09–2019.06",
+      "source": "https://maaaakeeee.com/terms/"
+    }
+  ],
+  "awards": [
+    {
+      "title": {
+        "en": "President’s Scholarship for Doctoral Students",
+        "zh": "博士研究生校长奖学金"
+      },
+      "text": {
+        "en": "Hunan University",
+        "zh": "湖南大学"
+      },
+      "date": "2020.12",
+      "source": "https://maaaakeeee.com/awards/"
+    },
+    {
+      "title": {
+        "en": "Outstanding Graduate Student",
+        "zh": "优秀研究生"
+      },
+      "text": {
+        "en": "Hunan University, 2019–2020 academic year",
+        "zh": "湖南大学 2019—2020 学年度"
+      },
+      "date": "2020.11",
+      "source": "https://maaaakeeee.com/awards/"
+    },
+    {
+      "title": {
+        "en": "Outstanding Graduate Student",
+        "zh": "优秀研究生"
+      },
+      "text": {
+        "en": "Hunan University, 2018–2019 academic year",
+        "zh": "湖南大学 2018—2019 学年度"
+      },
+      "date": "2019.11",
+      "source": "https://maaaakeeee.com/awards/"
+    },
+    {
+      "title": {
+        "en": "China Scholarship Council award",
+        "zh": "国家留学基金委资助"
+      },
+      "text": {
+        "en": "Joint doctoral training at Politecnico di Milano",
+        "zh": "赴意大利米兰理工大学进行博士联合培养"
+      },
+      "date": "2019.06",
+      "source": "https://maaaakeeee.com/awards/"
+    },
+    {
+      "title": {
+        "en": "Outstanding Graduate Student Leader",
+        "zh": "优秀研究生干部"
+      },
+      "text": {
+        "en": "Hunan University, 2015–2016 academic year",
+        "zh": "湖南大学 2015—2016 学年度"
+      },
+      "date": "2016.11",
+      "source": "https://maaaakeeee.com/awards/"
+    },
+    {
+      "title": {
+        "en": "Outstanding Graduate Student",
+        "zh": "优秀研究生"
+      },
+      "text": {
+        "en": "Hunan University, 2014–2015 academic year",
+        "zh": "湖南大学 2014—2015 学年度"
+      },
+      "date": "2015.11",
+      "source": "https://maaaakeeee.com/awards/"
+    },
+    {
+      "title": {
+        "en": "Outstanding Student Party Member",
+        "zh": "优秀学生党员"
+      },
+      "text": {
+        "en": "Hunan University, 2014–2015 academic year",
+        "zh": "湖南大学 2014—2015 学年度"
+      },
+      "date": "2015.11",
+      "source": "https://maaaakeeee.com/awards/"
+    },
+    {
+      "title": {
+        "en": "National Scholarship for Undergraduates",
+        "zh": "本科国家奖学金"
+      },
+      "text": {
+        "en": "Hunan University",
+        "zh": "湖南大学"
+      },
+      "date": "2013.10",
+      "source": "https://maaaakeeee.com/awards/"
+    },
+    {
+      "title": {
+        "en": "Merit Student",
+        "zh": "三好学生"
+      },
+      "text": {
+        "en": "Hunan University",
+        "zh": "湖南大学"
+      },
+      "date": "2013.10",
+      "source": "https://maaaakeeee.com/awards/"
+    }
+  ]
+}
