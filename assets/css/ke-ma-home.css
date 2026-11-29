@@ -13,7 +13,7 @@
   --sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 100px; }
+html { scroll-padding-top: var(--profile-anchor-offset, 100px); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); }
 a { color: inherit; text-underline-offset: .2em; }
 a:hover { color: var(--accent); }

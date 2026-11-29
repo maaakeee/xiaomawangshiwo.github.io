@@ -36,18 +36,73 @@ search.addEventListener('input', () => {
   noResults.hidden = visible > 0;
 });
 
-const nav = [...document.querySelectorAll('.native-nav a')];
+const main = document.querySelector('#main');
+const header = document.querySelector('.native-header');
+const rail = document.querySelector('[data-reading-rail]');
+const links = [...document.querySelectorAll('.native-nav a, [data-reading-rail] a')];
+const sections = [...main.querySelectorAll(':scope > section[id]')];
+let current;
+let scrollFrame = 0;
+
+function markSection(section) {
+  if (!section || section === current) return;
+  current = section;
+  for (const link of links) {
+    if (link.hash === `#${section.id}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  rail.style.setProperty('--reading-index', sections.indexOf(section));
+}
+
+function followReadingPosition() {
+  scrollFrame = 0;
+  if (document.documentElement.hasAttribute('data-campus-entry')) return;
+  const headerEdge = header.getBoundingClientRect().bottom;
+  const line = headerEdge + Math.min(140, (innerHeight - headerEdge) * .28);
+  markSection(sections.findLast(section => section.getBoundingClientRect().top <= line) || sections[0]);
+
+  const railSize = rail.offsetHeight;
+  if (!railSize) return;
+  const topLimit = headerEdge + railSize / 2 + 12;
+  const footerLimit = main.getBoundingClientRect().bottom - railSize / 2 - 14;
+  const middle = (innerHeight + headerEdge) / 2;
+  rail.toggleAttribute('data-over-footer', footerLimit < topLimit);
+  rail.style.setProperty('--rail-center', `${Math.max(topLimit, Math.min(middle, footerLimit))}px`);
+}
+
+function scheduleReadingPosition() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(followReadingPosition);
+}
+
 function activateAnchor() {
-  const anchor = location.hash || '#profile';
-  const target = document.getElementById(anchor.slice(1));
+  const target = document.getElementById(location.hash.slice(1) || 'profile');
   if (target?.matches('.native-project')) {
     target.open = true;
     target.scrollIntoView();
   }
-  for (const link of nav) {
-    if (link.hash === anchor) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+  markSection(target?.closest('#main > section[id]'));
+  scheduleReadingPosition();
+}
+
+function updateReadingLayout() {
+  const height = header.offsetHeight;
+  if (height) document.documentElement.style.setProperty('--profile-anchor-offset', `${Math.max(100, height + 22)}px`);
+  scheduleReadingPosition();
+}
+
+for (const link of links) {
+  link.addEventListener('click', () => {
+    markSection(document.getElementById(link.hash.slice(1)));
+  });
+}
+window.addEventListener('scroll', scheduleReadingPosition, { passive: true });
+window.addEventListener('resize', updateReadingLayout);
+if ('ResizeObserver' in window) {
+  const observer = new ResizeObserver(updateReadingLayout);
+  for (const element of [header, main]) {
+    observer.observe(element);
   }
 }
 window.addEventListener('hashchange', activateAnchor);
+updateReadingLayout();
 activateAnchor();

@@ -39,6 +39,7 @@ const files = [
   ['assets/css/ke-ma-city.css', 'assets/css/ke-ma-city.css'],
   ['assets/css/ke-ma-entry.css', 'assets/css/ke-ma-entry.css'],
   ['assets/css/ke-ma-brand.css', 'assets/css/ke-ma-brand.css'],
+  ['assets/css/ke-ma-reading-rail.css', 'assets/css/ke-ma-reading-rail.css'],
   ['assets/css/ke-ma-duh.scss', 'assets/css/ke-ma-duh.scss'],
   ['assets/js/ke-ma-home.js', 'assets/js/ke-ma-home.js'],
   ['assets/js/ke-ma-city.mjs', 'assets/js/ke-ma-city.mjs'],

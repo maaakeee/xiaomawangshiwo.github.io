@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-city.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-entry.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-brand.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/ke-ma-reading-rail.css' | relative_url }}">
   <script src="{{ '/assets/js/ke-ma-entry.js' | relative_url }}" data-companion-src="{{ '/assets/js/companion/duh-page.mjs' | relative_url }}"></script>
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/ke-ma-theme-init.js' | relative_url }}"></script>
@@ -84,6 +85,16 @@
       </div>
     </div>
   </header>
+  <nav class="native-reading-rail" data-reading-rail aria-label="{% if locale == 'zh' %}页内章节{% else %}On this page{% endif %}">
+    <ol>
+      {% assign rail_sections = 'profile:home,research:research,publications:publications,projects:projects,teaching:teaching,cv:cv,news:news,contact:contact' | split: ',' %}
+      {% for item in rail_sections %}
+        {% assign parts = item | split: ':' %}
+        {% assign rail_label = parts[1] %}
+        <li><a href="#{{ parts[0] }}"{% if forloop.first %} aria-current="location"{% endif %}><span>{{ ui[rail_label] }}</span></a></li>
+      {% endfor %}
+    </ol>
+  </nav>
   <main class="native-wrap" id="main">
     <section id="profile" class="native-hero" aria-labelledby="native-title">
       <div class="native-hero-copy">
