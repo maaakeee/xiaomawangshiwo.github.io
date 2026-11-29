@@ -36,7 +36,7 @@ undefined
 
 ## 首页重庆大学开场
 
-[开场底图](images/home-campus-entrance.webp)用内置 ImageGen 生成，采用页脚城市图的建筑模型质感和色彩。校园建筑参考了[重庆大学 A 校园建筑与地标](https://www.cqu.edu.cn/zjzd/gyzd/jz_db/3.htm)和[七七抗战大礼堂的修缮资料](https://news.cqu.edu.cn/info/1002/1063291.htm)。「重庆设计之都」和「重庆大学」以页面文字叠加，校园行人在浏览器里绘制。每次打开或刷新首页都会先显示开场。点按场景任意位置或用键盘按下进入按钮，可继续访问链接指向的资料。站内章节切换在同一页内完成。
+[开场底图](images/home-campus-entrance.webp)用内置 ImageGen 生成，采用页脚城市图的建筑模型质感和色彩。校园建筑参考了[重庆大学 A 校园建筑与地标](https://www.cqu.edu.cn/zjzd/gyzd/jz_db/3.htm)和[七七抗战大礼堂的修缮资料](https://news.cqu.edu.cn/info/1002/1063291.htm)。「重庆设计之都」和「重庆大学」以页面文字叠加，校园行人在浏览器里绘制。新打开或刷新首页时先显示开场。点按场景任意位置或用键盘按下进入按钮，可继续访问链接指向的资料。同一标签页内的章节或语言切换、从 AI 版返回，以及浏览器前进、后退时直接显示资料。
 
 <details>
 <summary>开场底图生成提示词</summary>

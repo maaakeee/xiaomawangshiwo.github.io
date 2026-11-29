@@ -74,7 +74,7 @@
         <a href="#profile">{{ ui.home }}</a><a href="#research">{{ ui.research }}</a><a href="#publications">{{ ui.publications }}</a><a href="#projects">{{ ui.projects }}</a><a href="#teaching">{{ ui.teaching }}</a><a href="#news">{% if locale == 'zh' %}动态{% else %}Blog{% endif %}</a><a href="#cv">{{ ui.cv }}</a>
       </nav>
       <button type="button" class="native-ask" data-open-assistant>{% if locale == 'zh' %}学术助手{% else %}Ask{% endif %}</button>
-      <a class="native-language" href="{% if locale == 'zh' %}{{ home_url }}{% else %}{{ zh_url }}{% endif %}#profile" hreflang="{% if locale == 'zh' %}en{% else %}zh-CN{% endif %}">{% if locale == 'zh' %}EN{% else %}中文{% endif %}</a>
+      <a class="native-language" data-profile-transition href="{% if locale == 'zh' %}{{ home_url }}{% else %}{{ zh_url }}{% endif %}#profile" hreflang="{% if locale == 'zh' %}en{% else %}zh-CN{% endif %}">{% if locale == 'zh' %}EN{% else %}中文{% endif %}</a>
       <div class="native-header-tools">
         <nav class="native-format" aria-label="{% if locale == 'zh' %}查看方式{% else %}Site format{% endif %}">
           <a href="#profile" aria-current="page">Human</a>

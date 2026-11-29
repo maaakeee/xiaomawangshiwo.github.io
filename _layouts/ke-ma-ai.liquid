@@ -14,12 +14,13 @@
   <link rel="icon" href="{{ '/assets/ke-ma/images/ke-ma-mark.svg' | relative_url }}" type="image/svg+xml">
   <link rel="alternate" type="application/json" href="{{ json_url }}" title="Ke Ma public profile data">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-home.css' | relative_url }}">
+  <script src="{{ '/assets/js/ke-ma-entry.js' | relative_url }}"></script>
 </head>
 <body>
   <a class="native-skip" href="#main">Skip to main content</a>
   <header class="native-header">
     <div class="native-wrap native-header-row">
-      <a class="native-brand" href="{{ '/' | relative_url }}">{{ profile.name.en | escape }} <span lang="zh-CN">{{ profile.name.zh | escape }}</span></a>
+      <a class="native-brand" data-profile-transition href="{{ '/' | relative_url }}">{{ profile.name.en | escape }} <span lang="zh-CN">{{ profile.name.zh | escape }}</span></a>
       <nav class="native-nav" aria-label="Page language">
         <a href="#en" hreflang="en">English</a>
         <a href="#zh" hreflang="zh-CN" lang="zh-CN">中文</a>
@@ -55,7 +56,7 @@
           <p class="native-prose">{{ profile.bio[lang] | escape }}</p>
           <p><a href="mailto:{{ profile.email | escape }}">{{ profile.email | escape }}</a></p>
           <nav class="native-cta" aria-label="{{ ui.nav | escape }}">
-            <a href="{{ home_url }}" hreflang="{{ language }}">{{ home_label }}</a>
+            <a href="{{ home_url }}" data-profile-transition hreflang="{{ language }}">{{ home_label }}</a>
             <a href="{{ json_url }}" type="application/json">{{ json_label }}</a>
           </nav>
           <h3>{{ academic_links_label }}</h3>
@@ -102,7 +103,7 @@
           <ul>
             {% for item in data.projects %}
               <li id="{{ lang }}-research-project-{{ item.id | escape }}">
-                <h3><a href="{{ home_url }}#research-project-{{ item.id | escape }}">{{ item.title[lang] | escape }}</a></h3>
+                <h3><a href="{{ home_url }}#research-project-{{ item.id | escape }}" data-profile-transition>{{ item.title[lang] | escape }}</a></h3>
                 {% if item.year %}<p>{{ item.year | escape }}</p>{% endif %}
                 <p>{{ item.text[lang] | escape }}</p>
               </li>
@@ -114,7 +115,7 @@
           <ul>
             {% for item in data.portfolio %}
               <li id="{{ lang }}-work-{{ item.id | escape }}">
-                <h3><a href="{{ home_url }}#work-{{ item.id | escape }}">{{ item.title[lang] | escape }}</a></h3>
+                <h3><a href="{{ home_url }}#work-{{ item.id | escape }}" data-profile-transition>{{ item.title[lang] | escape }}</a></h3>
                 {% if item.year %}<p><time datetime="{{ item.year }}">{{ item.year }}</time> · {{ item.category[lang] | escape }}</p>{% endif %}
                 <p>{{ item.text[lang] | escape }}</p>
               </li>
