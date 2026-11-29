@@ -62,7 +62,8 @@
 .city-footer-credit a:hover { color: white; }
 
 @media (max-width: 520px) {
-  .city-scene { --city-height: 320px; }
+  .city-scene { --city-height: clamp(160px, 49vw, 255px); }
+  .city-art { transform: translateX(-53%); }
   .city-footer-credit { gap: 3px 12px; padding-block: 10px; }
 }
 

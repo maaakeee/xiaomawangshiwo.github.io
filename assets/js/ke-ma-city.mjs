@@ -15,9 +15,9 @@ const windows = [
   [0.047, 0.271, 0.005, 0.025],
   [0.061, 0.346, 0.006, 0.021],
   [0.169, 0.538, 0.011, 0.026],
-  [0.215, 0.654, 0.011, 0.026],
-  [0.249, 0.594, 0.007, 0.019],
-  [0.270, 0.693, 0.007, 0.022],
+  [0.218, 0.425, 0.006, 0.019],
+  [0.237, 0.349, 0.006, 0.019],
+  [0.269, 0.458, 0.006, 0.019],
   [0.339, 0.325, 0.006, 0.022],
   [0.360, 0.409, 0.007, 0.022],
   [0.405, 0.262, 0.009, 0.035],
@@ -39,7 +39,7 @@ const windows = [
 // Each actor's start and pace are fractions of a route. Colors and offsets stay fixed on reload.
 const cars = [
   { lane: 0, start: 0.14, pace: 0.045, paint: "#d1c7b1", size: 1.76 },
-  { lane: 0, start: 0.62, pace: 0.045, paint: "#52777e", size: 1.65 },
+  { lane: 0, start: 0.62, pace: 0.045, paint: "#d8a83e", size: 1.65, roofLamp: true },
   { lane: 1, start: 0.36, pace: 0.16, paint: "#a45843", size: 1.57 },
 ];
 const people = [
@@ -121,6 +121,10 @@ function drawCar(context, car, seconds, night) {
   context.quadraticCurveTo(2.5, -5.5, 4.65, -3.85);
   context.closePath();
   context.fill();
+  if (car.roofLamp) {
+    context.fillStyle = "#f6ead0";
+    context.fillRect(-1.5, -7.45, 3, 1.5);
+  }
   context.globalAlpha = fade * (0.42 + 0.56 * night);
   context.fillStyle = "#ffefc1";
   context.fillRect(7.7, -2.8, 1.7, 0.9);

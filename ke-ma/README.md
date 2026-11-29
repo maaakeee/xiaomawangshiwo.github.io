@@ -18,12 +18,19 @@ python3 -m http.server 4182 --bind 127.0.0.1 --directory /path/from/build
 
 ## 页脚城市微缩景观
 
-[城市底图](images/footer-city.webp)用内置 ImageGen 生成。行人、车流和窗灯由浏览器绘制，复用设置面板的暂停动效开关。视觉参考包括 [Myles Zhang 的纽约微缩城市](https://myleszhang.org/2014/06/01/new-york-in-miniature/)和 [AppCode 的 Tiny Town](https://appcode.solutions/showcase/isometric-diorama)。
+[重庆城市底图](images/footer-chongqing.webp)用内置 ImageGen 在[原城市底图](images/footer-city.webp)的基础上绘制，加入李子坝穿楼轻轨、解放碑和黄出租车，组合街景为艺术创作。行人、车流、黄出租车和窗灯由浏览器绘制，复用设置面板的暂停动效开关。[李子坝站](https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912642.html) · [解放碑](https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912652.html)
 
 <details>
 <summary>图像生成提示词</summary>
 
 Create one original ultra-wide 3:1 landscape raster for the full-bleed footer of a refined design researcher's personal website. A convincing shallow-elevation view of a handcrafted 3D architectural scale model of a modern East Asian downtown, full of high-rise office buildings and varied glass skyscrapers, with a clearly visible human-scale contemporary city street. Main visual language: warm ivory and pale concrete, soft desaturated teal architectural glass, clay-colored small accents, detailed clean matte surfaces, slight geometric faceting, softly lit and gently hazy. Use clean facades with natural repeated window grids that are readable enough for later animated lights. Image spans from edge to edge, no model base and no floating island. Framing: high-rise cluster centered and additional tower groups on both sides; camera looks slightly down across a straight broad boulevard in the foreground, with the street horizontally continuous across the entire image at about 83% of the frame height and a visible horizontal traffic lane. Surround with sidewalks and little crosswalks. Add a number of distinct miniature human figurines clearly visible at the foot of the towers on the sidewalks, waiting and walking on crosswalks, some in muted rust and blue clothes, in realistic size relative to doors but readable as people, with a slightly zoomed ground-level foreground. Also include a few tiny model cars staying within the street and spaced out. The tops of all central skyscrapers below the upper 12% of the image, with near-blank warm light gray sky above so it blends into a light webpage. Modern everyday urban life, atmospheric architectural miniature model photography, sunlit ivory light, straight lines and reasonable proportions. Strong overall geometric skyline, variation in building height; warm people retain visibility at footer scale. No mountains, hills, rivers, sea, natural landscape, bridges over water, temples, historic wooden buildings, typography, logos, watermarks, labels, or interface mockup. No dark dramatic sky. No giant people filling the composition.
+
+</details>
+
+<details>
+<summary>重庆版城市底图编辑提示词</summary>
+
+undefined
 
 </details>
 
