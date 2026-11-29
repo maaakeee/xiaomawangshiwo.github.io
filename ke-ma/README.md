@@ -4,14 +4,17 @@
 
 ## 本机预览
 
-从仓库根目录运行。需要 Node.js 22，无需安装依赖。
+fork 的英文首页入口在 [`_pages/about.md`](../_pages/about.md)，中文入口在 [`_pages/ke-ma-zh.md`](../_pages/ke-ma-zh.md)。两者由 Jekyll 加载同一个 Liquid 布局和站点数据。需要 Node.js 22 和 Jekyll 4.4.1。脚本会输出预览目录。
 
 ```sh
-PORT=4182 node ke-ma/web/preview.mjs
+node ke-ma/build-fork.mjs
+python3 -m http.server 4182 --bind 127.0.0.1 --directory /path/from/build
 ```
 
 - [中文](http://127.0.0.1:4182/zh/)
 - [English](http://127.0.0.1:4182/)
+
+右下角挂件沿用 fork 自带的 `duh` 渲染、交互与动作音效。上游署名见页面底部。
 
 ## 补充资料
 
@@ -25,7 +28,7 @@ PORT=4182 node ke-ma/web/preview.mjs
 ## 构建 GitHub Pages 项目站
 
 ```sh
-SITE_PRODUCTION=true SITE_OUTPUT=/path/to/output node ke-ma/web/build.mjs
+SITE_PRODUCTION=true SITE_OUTPUT=/path/to/output node ke-ma/build-fork.mjs
 ```
 
 发布产物对应 `https://maaakeee.github.io/xiaomawangshiwo.github.io/`。本目录有独立构建入口，产物使用马可的内容和素材。部署此版本时应发布上述构建产物。

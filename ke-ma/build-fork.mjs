@@ -1,0 +1,79 @@
+import { cp, mkdir, mkdtemp, readdir, readFile, realpath, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import path from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const workspace = await mkdtemp(path.join(await realpath(tmpdir()), 'ke-ma-jekyll-'));
+const source = path.join(workspace, 'source');
+const destination = process.env.SITE_OUTPUT ? path.resolve(process.env.SITE_OUTPUT) : path.join(workspace, 'site');
+await mkdir(destination, { recursive: true });
+if ((await readdir(destination)).length) throw new Error('SITE_OUTPUT must be empty.');
+
+// Build only the personalized pages and assets. The parent fork also contains a separate portfolio.
+const files = [
+  ['LICENSE', 'LICENSE'],
+  ['_config.ke-ma.yml', '_config.yml'],
+  ['_data/ke_ma_ui.yml', '_data/ke_ma_ui.yml'],
+  ['_pages/about.md', '_pages/about.md'],
+  ['_pages/ke-ma-zh.md', '_pages/ke-ma-zh.md'],
+  ['_layouts/ke-ma-home.liquid', '_layouts/ke-ma-home.liquid'],
+  ['_includes/ke-ma-native-records.liquid', '_includes/ke-ma-native-records.liquid'],
+  ['_includes/ke-ma-assistant.liquid', '_includes/ke-ma-assistant.liquid'],
+  ['_sass/_duh.scss', '_sass/_duh.scss'],
+  ['assets/css/ke-ma-home.css', 'assets/css/ke-ma-home.css'],
+  ['assets/css/ke-ma-duh.scss', 'assets/css/ke-ma-duh.scss'],
+  ['assets/js/ke-ma-home.js', 'assets/js/ke-ma-home.js'],
+  ['assets/js/ke-ma-duh-audio.mjs', 'assets/js/ke-ma-duh-audio.mjs'],
+  ['assets/js/sound/gesture-foley.mjs', 'assets/js/sound/gesture-foley.mjs'],
+  ['ke-ma/web/content/site.json', '_data/site.json'],
+  ['ke-ma/web/content/site.json', 'assets/content.json'],
+  ['ke-ma/images', 'assets/ke-ma/images'],
+  ['ke-ma/files', 'assets/ke-ma/files'],
+  ['ke-ma/web/client/site.js', 'assets/ke-ma/site.js'],
+  ...['duh-page', 'duh-motion', 'duh-portrait', 'duh-body', 'behaviour', 'duh-viewport', 'bridge', 'motion'].map(name => {
+    const file = `assets/js/companion/${name}.mjs`;
+    return [file, file];
+  }),
+];
+for (const [from, to] of files) {
+  const target = path.join(source, to);
+  await mkdir(path.dirname(target), { recursive: true });
+  await cp(path.join(root, from), target, { recursive: true });
+}
+
+const production = process.env.SITE_PRODUCTION === 'true';
+const jekyll = process.env.JEKYLL_BIN || 'jekyll';
+const ruby = process.env.JEKYLL_RUBY;
+const args = ['build', '--safe', '--source', source, '--destination', destination];
+if (!production) args.push('--baseurl', '');
+const build = spawnSync(ruby || jekyll, ruby ? [jekyll, ...args] : args, {
+  cwd: source,
+  env: { ...process.env, JEKYLL_NO_BUNDLER_REQUIRE: 'true' },
+  stdio: 'inherit',
+});
+if (build.error) throw build.error;
+if (build.status !== 0) process.exit(build.status ?? 1);
+
+const base = production ? '/xiaomawangshiwo.github.io' : '';
+const routes = {
+  about: 'profile', research: 'research', publications: 'publications', projects: 'projects',
+  portfolio: 'projects', teaching: 'teaching', contact: 'contact', cv: 'cv', awards: 'awards',
+};
+const content = JSON.parse(await readFile(path.join(source, '_data/site.json'), 'utf8'));
+const entries = Object.entries(routes);
+for (const work of content.portfolio) {
+  entries.push([`portfolio/${work.id}`, `work-${work.id}`]);
+  if (/^portfolio\/portfolio-\d+\/$/.test(work.legacyPath || '')) entries.push([work.legacyPath.slice(0, -1), `work-${work.id}`]);
+}
+for (const language of ['', 'zh/']) {
+  for (const [route, fragment] of entries) {
+    const target = `${base}/${language}#${fragment}`;
+    const directory = path.join(destination, language, route);
+    await mkdir(directory, { recursive: true });
+    await writeFile(path.join(directory, 'index.html'), `<!doctype html><html lang="${language ? 'zh-CN' : 'en'}"><meta charset="utf-8"><title>Ke Ma</title><script>const next=new URL(${JSON.stringify(target)},location.origin);if(/^#[a-z0-9-]+$/i.test(location.hash))next.hash=location.hash;location.replace(next);</script><noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript><p><a href="${target}">${language ? '继续访问' : 'Continue'}</a></p></html>`);
+  }
+}
+await writeFile(path.join(destination, '.nojekyll'), '');
+console.log(`Native Jekyll preview: ${destination}`);

@@ -1,0 +1,81 @@
+{% assign native_locale = page.lang | default: 'en' | downcase | slice: 0, 2 %}
+{% assign native_asset_root = include.assets_prefix | default: '/ke-ma/' %}
+{% assign native_data = site.data.site %}
+{% if include.kind == 'projects' %}
+  <section class="native-section native-records" id="projects" aria-labelledby="native-projects-title">
+    <header class="native-section-head">
+      <h2 id="native-projects-title">{% if native_locale == 'zh' %}设计作品{% else %}Design projects{% endif %}</h2>
+    </header>
+    <div class="native-projects" id="portfolio">
+      {% for work in native_data.portfolio %}
+        {% assign native_work_title = work.title[native_locale] | default: work.title.en %}
+        <details class="native-project" id="work-{{ work.id | escape }}">
+          <summary class="native-project-summary">
+            {% if work.images.first %}
+              <img class="native-project-cover" src="{{ work.images.first | prepend: native_asset_root | relative_url | escape }}" alt="" loading="lazy" decoding="async">
+            {% endif %}
+            <span class="native-project-preview">
+              <span class="native-project-meta">{{ work.category[native_locale] | default: work.category.en | escape }}{% if work.year %} · {{ work.year }}{% endif %}</span>
+              <strong class="native-project-title">{{ native_work_title | escape }}</strong>
+              <span>{{ work.text[native_locale] | default: work.text.en | escape }}</span>
+            </span>
+          </summary>
+          <div class="native-project-detail">
+            {% for paragraph in work.detail %}
+              <p>{{ paragraph[native_locale] | default: paragraph.en | escape }}</p>
+            {% endfor %}
+            {% if work.images.size > 0 %}
+              <ul class="native-project-images" aria-label="{% if native_locale == 'zh' %}项目图片{% else %}Project images{% endif %}">
+                {% for image in work.images %}
+                  {% assign native_image_url = image | prepend: native_asset_root | relative_url %}
+                  <li><a href="{{ native_image_url | escape }}"><img src="{{ native_image_url | escape }}" alt="{{ native_work_title | escape }} — {% if native_locale == 'zh' %}图片{% else %}image{% endif %} {{ forloop.index }}" loading="lazy" decoding="async"></a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if work.source %}
+              <a class="native-project-source" href="{{ work.source | escape }}">{% if native_locale == 'zh' %}查看项目记录{% else %}Project record{% endif %} <span aria-hidden="true">↗</span></a>
+            {% endif %}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </section>
+{% elsif include.kind == 'publications' %}
+  {% assign native_record_types = 'journal,conference,patent,working' | split: ',' %}
+  {% if native_locale == 'zh' %}
+    {% assign native_record_labels = '期刊论文,会议论文,专利,工作论文' | split: ',' %}
+  {% else %}
+    {% assign native_record_labels = 'Journal articles,Conference papers,Patents,Working papers' | split: ',' %}
+  {% endif %}
+  <section class="native-section native-records" id="publications" aria-labelledby="native-publications-title">
+    <header class="native-section-head">
+      <h2 id="native-publications-title">{% if native_locale == 'zh' %}学术成果{% else %}Publications{% endif %}</h2>
+    </header>
+    <label class="native-publication-search">{{ ui.publication_search }}<input type="search" data-native-publication-search></label>
+    <p data-native-publication-empty role="status" hidden>{{ ui.no_results }}</p>
+    <div class="native-publication-groups">
+      {% for native_type in native_record_types %}
+        {% assign native_records = native_data.publications | where: 'type', native_type %}
+        {% if native_records.size > 0 %}
+          <section class="native-publication-group" id="{{ native_type }}" aria-labelledby="native-{{ native_type }}-title">
+            <h3 id="native-{{ native_type }}-title">{{ native_record_labels[forloop.index0] | escape }}</h3>
+            <ul class="native-publications">
+              {% for paper in native_records %}
+                {% assign native_paper_title = paper.title[native_locale] | default: paper.title.en %}
+                <li class="native-publication" id="paper-{{ paper.id | escape }}">
+                  {% if paper.year %}<time class="native-pub-year" datetime="{{ paper.year }}">{{ paper.year }}</time>{% endif %}
+                  <div class="native-pub-entry">
+                    <h4 class="native-pub-title">{% if paper.url %}<a href="{{ paper.url | escape }}">{{ native_paper_title | escape }} <span aria-hidden="true">↗</span></a>{% else %}{{ native_paper_title | escape }}{% endif %}</h4>
+                    {% if native_locale == 'zh' and paper.originalTitle and paper.originalTitle != native_paper_title %}<p class="native-pub-original" lang="en">{{ paper.originalTitle | escape }}</p>{% endif %}
+                    <p class="native-pub-meta">{{ paper.authors | escape }}{% if paper.venue and paper.venue != '' %} · {{ paper.venue | escape }}{% endif %}</p>
+                    {% if paper.text %}<p class="native-pub-note">{{ paper.text[native_locale] | default: paper.text.en | escape }}</p>{% endif %}
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

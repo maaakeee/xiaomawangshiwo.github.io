@@ -1,5 +1,3 @@
-import './site-companion.js';
-
 const pageLanguage = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
 const text = (locale, en, zh) => locale === 'zh' ? zh : en;
 const label = (value, locale) => typeof value === 'string' ? value : value?.[locale] ?? value?.en ?? '';

@@ -1,6 +1,6 @@
 # 马可个人主页初稿
 
-马可的中英文主页资料、媒体和预览入口在 [ke-ma/](ke-ma/README.md)。
+首页由 Jekyll 从 [_pages/about.md](_pages/about.md) 生成。中英文资料、媒体和本机预览步骤见 [ke-ma/](ke-ma/README.md)。
 
 ## 上游项目说明
 

@@ -1,0 +1,54 @@
+en:
+  home: About
+  research: Research
+  publications: Publications
+  projects: Projects
+  teaching: Teaching
+  cv: CV
+  contact: Contact
+  headline: Designing around how people actually use technology.
+  field: Interaction design and user experience
+  note: How people adopt and continue to use interactive products
+  statement: Research perspective
+  publication_cta: Browse publications
+  projects_cta: Explore projects
+  portrait: Portrait
+  portrait_depth: Depth view
+  teaching_section: Teaching and mentoring
+  academic: Academic experience
+  research_projects: Research projects
+  news: Recent activity
+  contact_note: For questions about my research or potential collaborations, please get in touch.
+  chinese_cv: Chinese CV
+  english_cv: English CV
+  publication_search: Search by title, author, venue or year
+  no_results: No matching publications.
+  nav: Site navigation
+  skip: Skip to content
+zh:
+  home: 关于
+  research: 研究
+  publications: 学术成果
+  projects: 设计项目
+  teaching: 教学
+  cv: 简历
+  contact: 联系
+  headline: 从真实使用出发，设计更易用的交互。
+  field: 交互设计与用户体验
+  note: 人们如何接受并持续使用交互产品
+  statement: 研究视角
+  publication_cta: 查看学术成果
+  projects_cta: 浏览设计项目
+  portrait: 肖像
+  portrait_depth: 立体肖像
+  teaching_section: 课程与教学
+  academic: 学术经历
+  research_projects: 研究项目
+  news: 近期动态
+  contact_note: 欢迎就人机交互、适老技术和设计研究联系交流。
+  chinese_cv: 中文简历
+  english_cv: 英文简历
+  publication_search: 按标题、作者、来源或年份搜索
+  no_results: 未找到匹配的成果。
+  nav: 网站导航
+  skip: 跳转到正文

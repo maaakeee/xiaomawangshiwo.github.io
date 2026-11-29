@@ -1,0 +1,93 @@
+{% assign locale = page.lang | default: 'en' %}
+{% assign ui = site.data.ke_ma_ui[locale] %}
+{% assign data = site.data.site %}
+{% assign profile = data.profile %}
+{% assign media = '/assets/ke-ma/' %}
+{% assign mark = media | append: 'images/ke-ma-mark.svg' | relative_url %}
+{% assign home_url = '/' | relative_url %}
+{% assign zh_url = '/zh/' | relative_url %}
+<!doctype html>
+<html lang="{% if locale == 'zh' %}zh-CN{% else %}en{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ profile.intro[locale] | escape }}">
+  <link rel="canonical" href="https://maaakeee.github.io/xiaomawangshiwo.github.io{{ page.url }}">
+  <link rel="icon" href="{{ mark }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/css/ke-ma-home.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/ke-ma-duh.css' | relative_url }}">
+  <script type="module" src="{{ '/assets/js/ke-ma-home.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/ke-ma/site.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/ke-ma-duh-audio.mjs' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/companion/duh-page.mjs' | relative_url }}"></script>
+</head>
+<body{% if locale == 'zh' %} data-single-page{% endif %} data-site-base="{{ site.baseurl }}">
+  <a class="native-skip" href="#main">{{ ui.skip }}</a>
+  <header class="native-header site-header">
+    <div class="native-wrap native-header-row">
+      <a class="native-brand" href="#profile"><img src="{{ mark }}" width="29" height="29" alt=""><span>{{ profile.name[locale] }}</span></a>
+      <nav class="native-nav" aria-label="{{ ui.nav }}">
+        <a href="#profile">{{ ui.home }}</a><a href="#research">{{ ui.research }}</a><a href="#publications">{{ ui.publications }}</a><a href="#projects">{{ ui.projects }}</a><a href="#teaching">{{ ui.teaching }}</a><a href="#cv">{{ ui.cv }}</a>
+      </nav>
+      <button type="button" class="native-ask" data-open-assistant>{% if locale == 'zh' %}学术助手{% else %}Ask{% endif %}</button>
+      <button type="button" class="native-ask" data-duh-audio aria-pressed="true">{% if locale == 'zh' %}挂件音效{% else %}Companion sound{% endif %}</button>
+      <a class="native-language" href="{% if locale == 'zh' %}{{ home_url }}{% else %}{{ zh_url }}{% endif %}" hreflang="{% if locale == 'zh' %}en{% else %}zh-CN{% endif %}">{% if locale == 'zh' %}EN{% else %}中文{% endif %}</a>
+    </div>
+  </header>
+  <main class="native-wrap" id="main">
+    <section id="profile" class="native-hero" aria-labelledby="native-title">
+      <div class="native-hero-copy">
+        <p class="native-field">{{ ui.field }}</p>
+        <h1 id="native-title">{{ ui.headline }}</h1>
+        <p class="native-summary">{{ profile.intro[locale] }}</p>
+        <p class="native-role">{{ profile.affiliation[locale] }}<br>{{ profile.role[locale] }}</p>
+        <div class="native-cta"><a class="native-primary" href="#publications">{{ ui.publication_cta }} <span aria-hidden="true">↗</span></a><a href="#projects">{{ ui.projects_cta }}</a><a href="#contact">{{ ui.contact }}</a></div>
+      </div>
+      <aside class="native-hero-side">
+        <figure class="native-portrait" data-view="photo">
+          <div class="native-portrait-top"><span>{{ profile.name[locale] }}</span><div class="native-views" aria-label="{{ ui.portrait }}"><button type="button" data-portrait-mode="photo" aria-pressed="true">{{ ui.portrait }}</button><button type="button" data-portrait-mode="depth" aria-pressed="false">{{ ui.portrait_depth }}</button></div></div>
+          <div class="native-portrait-plane"><img src="{{ media | append: profile.photo.zh | relative_url }}" alt="{{ profile.name[locale] | escape }}" width="960" height="1440" fetchpriority="high"></div>
+          <figcaption>{{ profile.affiliation[locale] }}</figcaption>
+        </figure>
+        <div class="native-hero-note"><span>{{ ui.statement }}</span><strong>{{ ui.note }}</strong></div>
+      </aside>
+    </section>
+    <section class="native-section" id="research" aria-labelledby="native-research-title">
+      <h2 id="native-research-title">{{ ui.research }}</h2>
+      <div class="native-grid">
+      {% for item in data.research %}
+        <article><h3>{{ item.title[locale] }}</h3><p>{{ item.text[locale] }}</p></article>
+      {% endfor %}
+      </div>
+      <div class="native-research-work" id="research-projects"><h3>{{ ui.research_projects }}</h3>
+        {% for item in data.projects %}
+        <article><strong>{{ item.title[locale] }}</strong>{% if item.year %} <span>{{ item.year }}</span>{% endif %}<p>{{ item.text[locale] }}</p></article>
+        {% endfor %}
+      </div>
+    </section>
+    {% include ke-ma-native-records.liquid kind='publications' assets_prefix='/assets/ke-ma/' %}
+    {% include ke-ma-native-records.liquid kind='projects' assets_prefix='/assets/ke-ma/' %}
+    <section id="teaching" class="native-section" aria-labelledby="native-teaching-title"><h2 id="native-teaching-title">{{ ui.teaching_section }}</h2>
+      <div class="native-grid">{% for item in data.teaching %}<article><h3>{{ item.title[locale] }}</h3>{% if item.term %}<p>{{ item.term }}</p>{% endif %}<p>{{ item.text[locale] }}</p></article>{% endfor %}</div>
+    </section>
+    <section id="cv" class="native-section" aria-labelledby="native-cv-title"><h2 id="native-cv-title">{{ ui.academic }}</h2>
+      <p class="native-prose">{{ profile.bio[locale] }}</p>
+      <div class="native-cta"><a href="{{ media | append: profile.cv.zh | relative_url }}">{{ ui.chinese_cv }} ↗</a><a href="{{ media | append: profile.cv.en | relative_url }}">{{ ui.english_cv }} ↗</a></div>
+      <div class="native-timeline" id="awards">
+        {% for item in data.education %}<article><time>{{ item.date }}</time><div><strong>{{ item.school[locale] }}</strong><p>{{ item.detail[locale] }}</p></div></article>{% endfor %}
+        {% for item in data.awards %}<article><time>{{ item.date }}</time><div><strong>{{ item.title[locale] }}</strong><p>{{ item.text[locale] }}</p></div></article>{% endfor %}
+      </div>
+    </section>
+    {% if locale == 'zh' %}<section id="news" class="native-section" aria-labelledby="native-news-title"><h2 id="native-news-title">{{ ui.news }}</h2>
+      <div class="native-timeline">{% assign news = data.homepageZh.news | sort:'date' | reverse %}{% for item in news %}<article><time datetime="{{ item.date }}">{{ item.date }}</time><a href="{{ item.url | escape }}">{{ item.text }}</a></article>{% endfor %}</div>
+    </section>{% endif %}
+    <section id="contact" class="native-section native-contact" aria-labelledby="native-contact-title"><h2 id="native-contact-title">{{ ui.contact }}</h2><p>{{ ui.contact_note }}</p>
+      <a class="native-email" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      <ul>{% for link in profile.links %}<li><a href="{{ link.url | escape }}">{{ link.label[locale] }} ↗</a></li>{% endfor %}</ul>
+    </section>
+  </main>
+  <footer class="native-footer"><div class="native-wrap native-footer-row"><span>{{ profile.name[locale] }} · {{ profile.affiliation[locale] }}</span><a href="https://dylantao.github.io/projects/p/">duh · Sirui Tao</a></div></footer>
+  {% include ke-ma-assistant.liquid %}
+</body>
+</html>

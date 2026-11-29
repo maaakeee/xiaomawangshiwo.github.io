@@ -287,6 +287,7 @@ ${production ? '' : '<meta name="robots" content="noindex, nofollow">'}
 <link rel="stylesheet" href="${base}/assets/site-companion.css">
 ${locale === 'zh' ? `<link rel="stylesheet" href="${base}/assets/site-zh.css"><link rel="stylesheet" href="${base}/assets/site-zh-inner.css">` : ''}
 <script type="module" src="${base}/assets/site.js"></script>
+<script type="module" src="${base}/assets/site-companion.js"></script>
 </head>
 <body${locale === 'zh' ? ` class="site-zh${singlePage ? ' zh-home" data-single-page' : '"'}` : ''} data-assistant-endpoint="${escape(assistantEndpoint)}" data-site-base="${escape(base)}">
 <a class="skip-link" href="#main">${text(locale, 'Skip to content', '跳转到正文')}</a>

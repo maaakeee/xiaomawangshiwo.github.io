@@ -1,0 +1,25 @@
+{% if locale == 'zh' %}
+<dialog class="assistant-dialog" aria-labelledby="assistant-title">
+  <div class="dialog-header"><div><span class="assistant-mark" aria-hidden="true">✦</span> <h2 id="assistant-title">AI 学术助手</h2></div><button type="button" data-close-dialog aria-label="关闭">×</button></div>
+  <div class="dialog-content">
+    <p class="dialog-notice">预览模式 · 当前按网站资料匹配回答。接入服务后将启用 AI 回答。</p>
+    <div class="quick-questions dialog-questions"><button type="button" data-question="马可的研究方向是什么？">马可的研究方向是什么？</button><button type="button" data-question="有哪些代表性论文可以先读？">有哪些代表性论文可以先读？</button><button type="button" data-question="有哪些设计项目可以了解？">有哪些设计项目可以了解？</button></div>
+    <div class="conversation" role="log" aria-live="polite" aria-label="对话"></div>
+  </div>
+  <form class="assistant-form"><label class="visually-hidden" for="assistant-input">你的问题</label>
+  <input id="assistant-input" name="question" maxlength="500" required autocomplete="off" placeholder="输入你的问题…">
+  <button type="submit" class="button primary">发送</button></form>
+</dialog>
+{% else %}
+<dialog class="assistant-dialog" aria-labelledby="assistant-title">
+  <div class="dialog-header"><div><span class="assistant-mark" aria-hidden="true">✦</span> <h2 id="assistant-title">AI Academic Assistant</h2></div><button type="button" data-close-dialog aria-label="Close">×</button></div>
+  <div class="dialog-content">
+    <p class="dialog-notice">Preview · Answers are matched to website content. AI responses will be available when the assistant is connected.</p>
+    <div class="quick-questions dialog-questions"><button type="button" data-question="What does Ke Ma research?">What does Ke Ma research?</button><button type="button" data-question="Which papers should I start with?">Which papers should I start with?</button><button type="button" data-question="What design projects can I explore?">What design projects can I explore?</button></div>
+    <div class="conversation" role="log" aria-live="polite" aria-label="Conversation"></div>
+  </div>
+  <form class="assistant-form"><label class="visually-hidden" for="assistant-input">Your question</label>
+  <input id="assistant-input" name="question" maxlength="500" required autocomplete="off" placeholder="Ask a question…">
+  <button type="submit" class="button primary">Send</button></form>
+</dialog>
+{% endif %}
