@@ -37,6 +37,42 @@ html {
 .native-header-tools .theme-menu .coastal-media-piece { min-width: 0; }
 .native-header-tools .theme-menu .coastal-media-cover { object-fit: contain; padding: 3px; }
 
+html[data-theme-mode='evening'] {
+  .native-header {
+    --accent: var(--global-primary-color);
+    color: var(--global-text-color);
+  }
+
+  .native-site-search-trigger,
+  .theme-menu {
+    color: var(--global-text-color);
+  }
+
+  .native-site-search-trigger:is(:hover, :focus-visible) {
+    border-color: var(--global-outline-color);
+    background: var(--global-primary-container-color);
+  }
+
+  .native-header :is(.native-nav a, .native-language, .native-format a, .native-brand-home, .native-brand-label, .native-site-search-trigger):focus-visible {
+    outline-color: var(--global-primary-color);
+  }
+
+  .native-header-tools .theme-menu .coastal-media-cover {
+    filter: invert(.9);
+  }
+
+  :is(.native-publication-search input, .native-site-search-field input, .assistant-form input) {
+    color-scheme: light;
+    background: var(--surface);
+    color: var(--ink);
+
+    &::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+  }
+}
+
 .theme-mode-control .sr-only {
   position: absolute;
   width: 1px;
