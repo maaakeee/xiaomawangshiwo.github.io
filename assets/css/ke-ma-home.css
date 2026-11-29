@@ -28,10 +28,9 @@ img { display: block; max-width: 100%; }
 .native-header-row { display: flex; gap: 24px; align-items: center; min-height: 68px; }
 .native-brand { display: flex; align-items: center; gap: 8px; flex: none; font-weight: 690; text-decoration: none; }
 .native-nav { display: flex; flex-wrap: wrap; gap: clamp(13px, 2.4vw, 30px); margin-inline-start: auto; }
-.native-nav a, .native-language { font-size: .92rem; font-weight: 590; text-decoration: none; }
+.native-nav a { font-size: .92rem; font-weight: 590; text-decoration: none; }
 .native-nav a { padding-block: 4px; border-bottom: 1px solid transparent; }
 .native-nav a:hover, .native-nav a[aria-current='location'] { border-bottom-color: var(--accent); }
-.native-language { border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; }
 .native-hero { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(280px, .9fr); gap: clamp(32px, 8vw, 110px); align-items: center; min-height: 535px; padding-block: clamp(45px, 7vw, 94px) 65px; }
 .native-hero-copy { min-width: 0; }
 .native-hero-icons { width: 112px; height: auto; margin-block-end: 12px; }
@@ -117,7 +116,6 @@ img { display: block; max-width: 100%; }
 .native-email { font-weight: 680; }
 .native-footer { color: var(--muted); border-top: 1px solid var(--line); padding-block: 24px 65px; font-size: .85rem; }
 .native-footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 15px; }
-.native-ask[aria-pressed='false'] { background: var(--surface); }
 @media (max-width: 760px) {
   .native-header-row { min-height: 0; padding-block: 11px; flex-wrap: wrap; gap: 9px; justify-content: space-between; }
   .native-nav { order: 2; width: 100%; margin: 0; gap: 5px 14px; }
@@ -132,7 +130,6 @@ img { display: block; max-width: 100%; }
 }
 @media(prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 
-.native-ask { padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--accent-soft); color: var(--deep); cursor: pointer; font-size: .8rem; }
 .quick-questions { display: flex; flex-wrap: wrap; gap: 6px; }
 .quick-questions button { border: 1px solid var(--line); border-radius: 5px; background: var(--surface); padding: 6px 9px; cursor: pointer; font-size: .8rem; }
 .assistant-form input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; }

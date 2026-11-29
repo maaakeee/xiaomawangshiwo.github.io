@@ -25,6 +25,47 @@ html {
   backdrop-filter: blur(14px);
 }
 
+.native-header-shortcuts { display: inline-flex; flex: none; align-items: center; gap: 2px; }
+
+.native-header-action {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 .55rem;
+  border: 0;
+  border-radius: var(--md-lite-shape-full);
+  background: transparent;
+  color: var(--md-lite-on-surface);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+
+  &::before {
+    position: absolute;
+    inset: .25rem 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: transparent;
+    content: '';
+    transition:
+      background-color 160ms var(--md-lite-easing-standard),
+      transform var(--spring-morph-duration) var(--spring-morph);
+  }
+
+  &:hover { color: var(--md-lite-on-surface); }
+  &:hover::before { background-color: color-mix(in srgb, var(--md-lite-on-surface) var(--md-lite-state-hover-opacity), transparent); }
+  &:active::before { transform: scale(.94); }
+  &:focus-visible { outline: none; }
+  &:focus-visible::before { outline: var(--md-lite-focus-ring); outline-offset: 2px; }
+}
+
 .native-header-tools { display: flex; flex: none; align-items: center; gap: 4px; }
 .native-format { display: flex; align-items: center; padding: 3px; border-radius: 99px; background: var(--global-surface-container-color); }
 .native-format a { padding: 4px 10px; border-radius: inherit; text-decoration: none; font-size: .83rem; font-weight: 630; }
@@ -53,7 +94,7 @@ html[data-theme-mode='evening'] {
     background: var(--global-primary-container-color);
   }
 
-  .native-header :is(.native-nav a, .native-language, .native-format a, .native-brand-home, .native-brand-label, .native-site-search-trigger):focus-visible {
+  .native-header :is(.native-nav a, .native-format a, .native-brand-home, .native-brand-label, .native-site-search-trigger):focus-visible {
     outline-color: var(--global-primary-color);
   }
 
@@ -82,7 +123,7 @@ html[data-theme-mode='evening'] {
   white-space: nowrap;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .native-header-row { gap: 12px; }
   .native-nav { gap: 12px; }
 }
