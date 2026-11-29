@@ -119,6 +119,7 @@ function mountCampus(intro, canvas) {
       canvas.width = 0;
       canvas.height = 0;
       context = null;
+      seconds = 0;
     }
     if (inView && !intro.hidden && !document.hidden) {
       const width = canvas.clientWidth;

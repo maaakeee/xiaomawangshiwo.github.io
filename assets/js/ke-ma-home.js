@@ -75,13 +75,14 @@ function scheduleReadingPosition() {
 }
 
 function activateAnchor() {
+  if (document.documentElement.hasAttribute('data-campus-entry')) return;
+  updateReadingLayout();
   const target = document.getElementById(location.hash.slice(1) || 'profile');
   if (target?.matches('.native-project')) {
     target.open = true;
     target.scrollIntoView();
   }
   markSection(target?.closest('#main > section[id]'));
-  scheduleReadingPosition();
 }
 
 function updateReadingLayout() {
@@ -104,5 +105,4 @@ if ('ResizeObserver' in window) {
   }
 }
 window.addEventListener('hashchange', activateAnchor);
-updateReadingLayout();
 activateAnchor();

@@ -1,6 +1,6 @@
 .campus-entry { display: none; }
 
-html[data-campus-entry] [data-profile-site] { display: none; }
+html[data-campus-entry] :is([data-profile-site], .duh-companion) { display: none; }
 
 html[data-campus-entry] .campus-entry:not([hidden]) {
   --entry-paper: #f0e2dc;
