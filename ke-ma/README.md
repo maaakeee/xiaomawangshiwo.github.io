@@ -16,6 +16,17 @@ python3 -m http.server 4182 --bind 127.0.0.1 --directory /path/from/build
 
 右下角挂件沿用 fork 自带的 `duh` 渲染、交互与动作音效。页头太阳图标打开原时间与样式面板，播放键使用程序合成的环境声，音量同时调整环境声和交互音效。上游署名见页面底部。
 
+## 页脚城市微缩景观
+
+[城市底图](images/footer-city.webp)用内置 ImageGen 生成。行人、车流和窗灯由浏览器绘制，复用设置面板的暂停动效开关。视觉参考包括 [Myles Zhang 的纽约微缩城市](https://myleszhang.org/2014/06/01/new-york-in-miniature/)和 [AppCode 的 Tiny Town](https://appcode.solutions/showcase/isometric-diorama)。
+
+<details>
+<summary>图像生成提示词</summary>
+
+Create one original ultra-wide 3:1 landscape raster for the full-bleed footer of a refined design researcher's personal website. A convincing shallow-elevation view of a handcrafted 3D architectural scale model of a modern East Asian downtown, full of high-rise office buildings and varied glass skyscrapers, with a clearly visible human-scale contemporary city street. Main visual language: warm ivory and pale concrete, soft desaturated teal architectural glass, clay-colored small accents, detailed clean matte surfaces, slight geometric faceting, softly lit and gently hazy. Use clean facades with natural repeated window grids that are readable enough for later animated lights. Image spans from edge to edge, no model base and no floating island. Framing: high-rise cluster centered and additional tower groups on both sides; camera looks slightly down across a straight broad boulevard in the foreground, with the street horizontally continuous across the entire image at about 83% of the frame height and a visible horizontal traffic lane. Surround with sidewalks and little crosswalks. Add a number of distinct miniature human figurines clearly visible at the foot of the towers on the sidewalks, waiting and walking on crosswalks, some in muted rust and blue clothes, in realistic size relative to doors but readable as people, with a slightly zoomed ground-level foreground. Also include a few tiny model cars staying within the street and spaced out. The tops of all central skyscrapers below the upper 12% of the image, with near-blank warm light gray sky above so it blends into a light webpage. Modern everyday urban life, atmospheric architectural miniature model photography, sunlit ivory light, straight lines and reasonable proportions. Strong overall geometric skyline, variation in building height; warm people retain visibility at footer scale. No mountains, hills, rivers, sea, natural landscape, bridges over water, temples, historic wooden buildings, typography, logos, watermarks, labels, or interface mockup. No dark dramatic sky. No giant people filling the composition.
+
+</details>
+
 ## 补充资料
 
 编辑 [中英文数据](web/content/site.json)，肖像和作品图片放在 `images/`，公开简历放在 `files/`。

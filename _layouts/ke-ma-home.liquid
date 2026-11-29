@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-duh.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-theme.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-site-search.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/ke-ma-city.css' | relative_url }}">
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/ke-ma-theme-init.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/site-motion.mjs' | relative_url }}"></script>
@@ -29,6 +30,7 @@
   <script type="module" src="{{ '/assets/js/ke-ma-duh-audio.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/site-media.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/companion/duh-page.mjs' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/ke-ma-city.mjs' | relative_url }}"></script>
 </head>
 <body{% if locale == 'zh' %} data-single-page{% endif %} data-site-base="{{ site.baseurl }}">
   <a class="native-skip" href="#main">{{ ui.skip }}</a>
@@ -102,7 +104,20 @@
       <ul>{% for link in profile.links %}<li><a href="{{ link.url | escape }}">{{ link.label[locale] }} ↗</a></li>{% endfor %}</ul>
     </section>
   </main>
-  <footer class="native-footer"><div class="native-wrap native-footer-row"><span>{{ profile.name[locale] }} · {{ profile.affiliation[locale] }}</span><a href="https://dylantao.github.io/">duh &amp; theme controls · Sirui Tao</a></div></footer>
+  <footer class="native-footer native-city-footer" id="city-footer">
+    <div class="city-scene" data-city-scene>
+      <div class="city-art">
+        <img class="city-illustration" src="{{ media | append: 'images/footer-city.webp' | relative_url }}"
+          alt="{% if locale == 'zh' %}现代城市的微缩全景，高楼下的街道上有行人和车辆。{% else %}Miniature panorama of modern towers, with pedestrians and cars on the streets below.{% endif %}"
+          width="2172" height="724" loading="lazy" decoding="async">
+        <canvas class="city-activity" data-city-canvas aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="native-wrap native-footer-row city-footer-credit">
+      <span>{{ profile.name[locale] }} · {{ profile.affiliation[locale] }}</span>
+      <a href="https://dylantao.github.io/">duh &amp; theme controls · Sirui Tao</a>
+    </div>
+  </footer>
   {% include ke-ma-assistant.liquid %}
 </body>
 </html>
