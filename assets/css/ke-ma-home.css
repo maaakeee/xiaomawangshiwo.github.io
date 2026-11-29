@@ -32,7 +32,7 @@ img { display: block; max-width: 100%; }
 .native-nav a { padding-block: 4px; border-bottom: 1px solid transparent; }
 .native-nav a:hover, .native-nav a[aria-current='location'] { border-bottom-color: var(--accent); }
 .native-language { border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; }
-.native-hero { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(280px, .9fr); gap: clamp(24px, 3.5vw, 40px) clamp(32px, 8vw, 110px); align-items: center; min-height: 535px; padding-block: clamp(45px, 7vw, 94px) clamp(26px, 3.5vw, 42px); }
+.native-hero { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(280px, .9fr); gap: clamp(32px, 8vw, 110px); align-items: center; min-height: 535px; padding-block: clamp(45px, 7vw, 94px) 65px; }
 .native-field { margin: 0 0 16px; color: var(--rust); font-size: .87rem; font-weight: 720; }
 .native-hero h1 { max-width: 18ch; margin: 0; font-size: clamp(2.8rem, 4.2vw, 3.65rem); font-weight: 690; line-height: 1.08; letter-spacing: -.06em; text-wrap: balance; }
 :lang(zh-CN) .native-hero h1 { max-width: 10em; font-size: clamp(2.4rem, 4.7vw, 4.1rem); line-height: 1.18; letter-spacing: -.04em; }
@@ -56,32 +56,6 @@ img { display: block; max-width: 100%; }
 .native-hero-note { display: grid; padding: 11px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 3px 9px 9px 3px; background: var(--surface); }
 .native-hero-note span { color: var(--muted); font-size: .77rem; }
 .native-hero-note strong { font-size: .94rem; }
-.native-campus {
-  position: relative;
-  grid-column: 1 / -1;
-  min-width: 0;
-  height: clamp(156px, 33vw, 345px);
-  margin: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: #f1eee2;
-}
-.native-campus img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
-.native-campus figcaption {
-  position: absolute;
-  inset: clamp(13px, 2.15vw, 32px) auto auto clamp(15px, 2.4vw, 36px);
-  display: grid;
-  gap: .3rem;
-  padding: .55rem .85rem .7rem;
-  border-inline-start: 2px solid #71877b;
-  border-radius: 0 6px 6px 0;
-  background: #faf6ebed;
-  color: #243d36;
-  line-height: 1.16;
-}
-.native-campus figcaption span { color: #475e52; font-size: clamp(.71rem, 1.35vw, .97rem); font-weight: 680; letter-spacing: .12em; }
-.native-campus figcaption strong { font-size: clamp(1.2rem, 3.15vw, 2.5rem); font-weight: 730; letter-spacing: .09em; }
 .native-section { border-top: 1px solid var(--line); padding-block: clamp(32px, 5vw, 68px); }
 .native-section h2 { margin: 0 0 24px; font-size: clamp(1.75rem, 3.5vw, 2.8rem); font-weight: 660; letter-spacing: -.04em; line-height: 1.18; }
 .native-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -129,7 +103,6 @@ img { display: block; max-width: 100%; }
   .native-hero h1 { font-size: clamp(2.35rem, 8vw, 3.4rem); }
   :lang(zh-CN) .native-hero h1 { font-size: clamp(2.1rem, 7.4vw, 3.5rem); }
   .native-portrait-plane { width: min(71%, 216px); }
-  .native-campus { height: clamp(156px, 32vw, 245px); }
   .native-grid { grid-template-columns: 1fr; }
   .native-project-summary { gap: 10px; }
   .native-project-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }

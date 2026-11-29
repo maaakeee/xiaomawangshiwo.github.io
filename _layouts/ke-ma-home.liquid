@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-theme.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-site-search.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-city.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/ke-ma-entry.css' | relative_url }}">
+  <script src="{{ '/assets/js/ke-ma-entry.js' | relative_url }}" data-companion-src="{{ '/assets/js/companion/duh-page.mjs' | relative_url }}"></script>
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   <script src="{{ '/assets/js/ke-ma-theme-init.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/site-motion.mjs' | relative_url }}"></script>
@@ -29,10 +31,27 @@
   <script type="module" src="{{ '/assets/js/ke-ma-site-search.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/ke-ma-duh-audio.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/site-media.mjs' | relative_url }}"></script>
-  <script type="module" src="{{ '/assets/js/companion/duh-page.mjs' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/ke-ma-campus.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/ke-ma-city.mjs' | relative_url }}"></script>
 </head>
 <body{% if locale == 'zh' %} data-single-page{% endif %} data-site-base="{{ site.baseurl }}">
+  <section class="campus-entry" id="intro" data-campus-intro aria-labelledby="campus-title">
+    <div class="campus-entry-landscape" aria-hidden="true">
+      <div class="campus-entry-art">
+        <img src="{{ media | append: 'images/home-campus-entrance.webp' | relative_url }}" alt=""
+          width="2172" height="724" loading="lazy" decoding="async" fetchpriority="high">
+        <canvas data-campus-motion></canvas>
+      </div>
+    </div>
+    <div class="campus-entry-title" lang="zh-CN">
+      <p>重庆设计之都</p>
+      <h1 id="campus-title">重庆大学</h1>
+    </div>
+    <button class="campus-entry-open" type="button" data-campus-enter>
+      <span>{% if locale == 'zh' %}进入主页{% else %}Enter homepage{% endif %} <span aria-hidden="true">↗</span></span>
+    </button>
+  </section>
+  <div data-profile-site>
   <a class="native-skip" href="#main">{{ ui.skip }}</a>
   <header class="native-header site-header">
     <div class="native-wrap native-header-row">
@@ -41,10 +60,10 @@
         <a href="#profile">{{ ui.home }}</a><a href="#research">{{ ui.research }}</a><a href="#publications">{{ ui.publications }}</a><a href="#projects">{{ ui.projects }}</a><a href="#teaching">{{ ui.teaching }}</a><a href="#news">{% if locale == 'zh' %}动态{% else %}Blog{% endif %}</a><a href="#cv">{{ ui.cv }}</a>
       </nav>
       <button type="button" class="native-ask" data-open-assistant>{% if locale == 'zh' %}学术助手{% else %}Ask{% endif %}</button>
-      <a class="native-language" href="{% if locale == 'zh' %}{{ home_url }}{% else %}{{ zh_url }}{% endif %}" hreflang="{% if locale == 'zh' %}en{% else %}zh-CN{% endif %}">{% if locale == 'zh' %}EN{% else %}中文{% endif %}</a>
+      <a class="native-language" href="{% if locale == 'zh' %}{{ home_url }}{% else %}{{ zh_url }}{% endif %}#profile" hreflang="{% if locale == 'zh' %}en{% else %}zh-CN{% endif %}">{% if locale == 'zh' %}EN{% else %}中文{% endif %}</a>
       <div class="native-header-tools">
         <nav class="native-format" aria-label="{% if locale == 'zh' %}查看方式{% else %}Site format{% endif %}">
-          <a href="{% if locale == 'zh' %}{{ zh_url }}{% else %}{{ home_url }}{% endif %}" aria-current="page">Human</a>
+          <a href="#profile" aria-current="page">Human</a>
           <a href="{{ '/ai/' | relative_url }}{% if locale == 'zh' %}#zh{% endif %}">AI</a>
         </nav>
         {% include ke-ma-site-search.liquid %}
@@ -56,7 +75,7 @@
     <section id="profile" class="native-hero" aria-labelledby="native-title">
       <div class="native-hero-copy">
         <p class="native-field">{{ ui.field }}</p>
-        <h1 id="native-title">{{ ui.headline }}</h1>
+        <h1 id="native-title" tabindex="-1">{{ ui.headline }}</h1>
         <p class="native-summary">{{ profile.intro[locale] }}</p>
         <p class="native-role">{{ profile.affiliation[locale] }}<br>{{ profile.role[locale] }}</p>
         <div class="native-cta"><a class="native-primary" href="#publications">{{ ui.publication_cta }} <span aria-hidden="true">↗</span></a><a href="#projects">{{ ui.projects_cta }}</a><a href="#contact">{{ ui.contact }}</a></div>
@@ -69,15 +88,6 @@
         </figure>
         <div class="native-hero-note"><span>{{ ui.statement }}</span><strong>{{ ui.note }}</strong></div>
       </aside>
-      <figure class="native-campus" id="campus-illustration">
-        <img src="{{ media | append: 'images/hero-campus-cqu.webp' | relative_url }}"
-          alt="{% if locale == 'zh' %}重庆大学 A 校园微缩插画，学生走过石柱校门和教学楼前的步道。{% else %}A miniature illustration of Chongqing University's A Campus, with students walking past its stone gate and teaching buildings.{% endif %}"
-          width="2172" height="724" loading="lazy" decoding="async">
-        <figcaption lang="zh-CN">
-          <span>重庆设计之都</span>
-          <strong>重庆大学</strong>
-        </figcaption>
-      </figure>
     </section>
     <section class="native-section" id="research" aria-labelledby="native-research-title">
       <h2 id="native-research-title">{{ ui.research }}</h2>
@@ -128,5 +138,6 @@
     </div>
   </footer>
   {% include ke-ma-assistant.liquid %}
+  </div>
 </body>
 </html>
