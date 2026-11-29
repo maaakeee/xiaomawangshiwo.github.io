@@ -18,6 +18,9 @@ en:
   academic: Academic experience
   research_projects: Research projects
   news: Recent activity
+  campus_city: Chongqing, City of Design
+  campus_university: Chongqing University
+  campus_enter: Enter homepage
   contact_note: For questions about my research or potential collaborations, please get in touch.
   chinese_cv: Chinese CV
   english_cv: English CV
@@ -45,6 +48,9 @@ zh:
   academic: 学术经历
   research_projects: 研究项目
   news: 近期动态
+  campus_city: 重庆设计之都
+  campus_university: 重庆大学
+  campus_enter: 进入主页
   contact_note: 欢迎就人机交互、适老技术和设计研究联系交流。
   chinese_cv: 中文简历
   english_cv: 英文简历

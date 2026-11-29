@@ -76,6 +76,13 @@ html[data-campus-entry] .campus-entry:not([hidden]) {
   letter-spacing: .11em;
 }
 
+.campus-entry-title:lang(en) p { letter-spacing: .12em; }
+
+.campus-entry-title:lang(en) h1 {
+  font-size: clamp(1.6rem, 7.6vw, 5.35rem);
+  letter-spacing: -.025em;
+}
+
 .campus-entry-open {
   position: absolute;
   z-index: 2;

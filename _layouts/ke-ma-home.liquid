@@ -46,12 +46,12 @@
         <canvas data-campus-motion></canvas>
       </div>
     </div>
-    <div class="campus-entry-title" lang="zh-CN">
-      <p>重庆设计之都</p>
-      <h1 id="campus-title">重庆大学</h1>
+    <div class="campus-entry-title">
+      <p>{{ ui.campus_city }}</p>
+      <h1 id="campus-title">{{ ui.campus_university }}</h1>
     </div>
     <button class="campus-entry-open" type="button" data-campus-enter>
-      <span>{% if locale == 'zh' %}进入主页{% else %}Enter homepage{% endif %} <span aria-hidden="true">↗</span></span>
+      <span>{{ ui.campus_enter }} <span aria-hidden="true">↗</span></span>
     </button>
   </section>
   <div data-profile-site>
@@ -74,7 +74,8 @@
         <a href="#profile">{{ ui.home }}</a><a href="#research">{{ ui.research }}</a><a href="#publications">{{ ui.publications }}</a><a href="#projects">{{ ui.projects }}</a><a href="#teaching">{{ ui.teaching }}</a><a href="#news">{% if locale == 'zh' %}动态{% else %}Blog{% endif %}</a><a href="#cv">{{ ui.cv }}</a>
       </nav>
       <button type="button" class="native-ask" data-open-assistant>{% if locale == 'zh' %}学术助手{% else %}Ask{% endif %}</button>
-      <a class="native-language" data-profile-transition href="{% if locale == 'zh' %}{{ home_url }}{% else %}{{ zh_url }}{% endif %}#profile" hreflang="{% if locale == 'zh' %}en{% else %}zh-CN{% endif %}">{% if locale == 'zh' %}EN{% else %}中文{% endif %}</a>
+      {% if locale == 'zh' %}{% assign switch_url = home_url %}{% assign switch_lang = 'en' %}{% assign switch_label = 'EN' %}{% else %}{% assign switch_url = zh_url %}{% assign switch_lang = 'zh-CN' %}{% assign switch_label = '中文' %}{% endif %}
+      <a class="native-language" data-profile-transition href="{{ switch_url }}#profile" hreflang="{{ switch_lang }}" lang="{{ switch_lang }}">{{ switch_label }}</a>
       <div class="native-header-tools">
         <nav class="native-format" aria-label="{% if locale == 'zh' %}查看方式{% else %}Site format{% endif %}">
           <a href="#profile" aria-current="page">Human</a>
@@ -140,7 +141,15 @@
       </div>
     </section>
     <section id="news" class="native-section" aria-labelledby="native-news-title"><h2 id="native-news-title">{{ ui.news }}</h2>
-      <div class="native-timeline">{% assign news = data.homepageZh.news | sort:'date' | reverse %}{% for item in news %}<article><time datetime="{{ item.date }}">{{ item.date }}</time><a lang="zh-CN" href="{{ item.url | escape }}">{{ item.text }}</a></article>{% endfor %}</div>
+      <div class="native-timeline">
+        {% assign news = data.homepageZh.news | sort: 'date' | reverse %}
+        {% for item in news %}
+          {% if locale == 'zh' %}{% assign news_text = item.text %}{% else %}{% assign news_text = item.textEn %}{% endif %}
+          {% if news_text and news_text != empty %}
+            <article><time datetime="{{ item.date }}">{{ item.date }}</time><a href="{{ item.url | escape }}">{{ news_text | escape }}</a></article>
+          {% endif %}
+        {% endfor %}
+      </div>
     </section>
     <section id="contact" class="native-section native-contact" aria-labelledby="native-contact-title"><h2 id="native-contact-title">{{ ui.contact }}</h2><p>{{ ui.contact_note }}</p>
       <a class="native-email" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
