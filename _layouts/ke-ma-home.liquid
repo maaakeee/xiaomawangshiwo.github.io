@@ -69,6 +69,15 @@
         </figure>
         <div class="native-hero-note"><span>{{ ui.statement }}</span><strong>{{ ui.note }}</strong></div>
       </aside>
+      <figure class="native-campus" id="campus-illustration">
+        <img src="{{ media | append: 'images/hero-campus-cqu.webp' | relative_url }}"
+          alt="{% if locale == 'zh' %}重庆大学 A 校园微缩插画，学生走过石柱校门和教学楼前的步道。{% else %}A miniature illustration of Chongqing University's A Campus, with students walking past its stone gate and teaching buildings.{% endif %}"
+          width="2172" height="724" loading="lazy" decoding="async">
+        <figcaption lang="zh-CN">
+          <span>重庆设计之都</span>
+          <strong>重庆大学</strong>
+        </figcaption>
+      </figure>
     </section>
     <section class="native-section" id="research" aria-labelledby="native-research-title">
       <h2 id="native-research-title">{{ ui.research }}</h2>

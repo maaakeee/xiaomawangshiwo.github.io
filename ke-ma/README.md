@@ -27,6 +27,17 @@ Create one original ultra-wide 3:1 landscape raster for the full-bleed footer of
 
 </details>
 
+## 首页重庆大学插画
+
+[校园底图](images/hero-campus-cqu.webp)用内置 ImageGen 生成，参考了[重庆大学 A 校园建筑与地标](https://www.cqu.edu.cn/zjzd/gyzd/jz_db/3.htm)和[七七抗战大礼堂的修缮资料](https://news.cqu.edu.cn/info/1002/1063291.htm)。插画以校园建筑为素材，组合场景为艺术创作。「重庆设计之都」和「重庆大学」由页面文字叠加。
+
+<details>
+<summary>校园图生成提示词</summary>
+
+Use case: stylized-concept. Produce one original ultra-wide 3:1 panoramic raster of Chongqing University A Campus, China, as a handcrafted architectural miniature for a design academic's website. Calm aesthetic of a miniature architectural model photographed straight across from slightly above eye level. Campus buildings and human lives dominate the picture. Key real-world architectural cues, composed together freely: an A-campus entrance with two independent massive pale-gray rectangular stone pillars, open wrought-iron fencing with no arch connecting the pillars, a paved walkway and potted greenery; the historic low pale ochre auditorium with a simple dark slate-gray pitched tile roof and light stone details; a compact cream-colored teaching building and a taller sophisticated, restrained modern teaching tower on the right behind the campus trees. No mountains, no lake or river, no city towers unrelated to the university, no traditional pagoda, no bridge, no freestanding model slab. Main palette soft limestone, desaturated sage and teal, custard-cream walls, clay touches and matte stone. Warm daylight like an architecture studio rendering, subtle realistic shadows, quiet lightly textured materials and detailed figurines. Include small distinct university students, faculty and backpacks, individually and in small walking groups at a human scale along the plaza and sidewalks, a few miniature parked bicycles. The main gate pillars and the immediate plaza should be readable even if displayed on a narrow phone using the middle part of the image. Composition: show buildings below the top sky band; the interesting architectural faces are centered and right-weighted, and the upper left to left-center above the trees is a clear light warm-grey sky space in which true web text will be placed separately. Footpaths remain visible along the lower edge. Soft ivory paper horizon, full-width landscape with no frame. No graphic badges, no typography or writing anywhere (leave the pillar surface plain for the site to add Chinese text outside of the artwork), no arbitrary logos or marks, no watermark. Show modern campus everyday life and its historic architecture.
+
+</details>
+
 ## 补充资料
 
 编辑 [中英文数据](web/content/site.json)，肖像和作品图片放在 `images/`，公开简历放在 `files/`。
