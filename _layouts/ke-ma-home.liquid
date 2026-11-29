@@ -12,7 +12,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }}</title>
-  <meta name="description" content="{{ profile.hero.research[locale] | escape }}">
+  <meta name="description" content="{{ profile.hero.focus[locale] | escape }}">
   <link rel="canonical" href="https://maaakeee.github.io/xiaomawangshiwo.github.io{{ page.url }}">
   <link rel="icon" href="{{ mark }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-home.css' | relative_url }}">
@@ -99,31 +99,27 @@
   <main class="native-wrap" id="main">
     <section id="profile" class="native-hero" aria-labelledby="native-title">
       <div class="native-hero-copy">
-        <div class="native-hero-icons" role="img" aria-label="{{ ui.hero_icons | escape }}">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="7.5" r="3.5" />
-            <path d="M5 21v-1a7 7 0 0 1 14 0v1" />
-          </svg>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="5" y="8" width="14" height="12" rx="3" />
-            <path d="M12 4v4M2 13v2m20-2v2m-13-2v1m6-1v1" />
-          </svg>
-        </div>
+        <img class="native-hero-icons" src="{{ media | append: 'images/hero-human-and-robot.png' | relative_url }}"
+          width="320" height="160" alt="{{ ui.hero_icons | escape }}">
         <h1 id="native-title" tabindex="-1">{{ profile.hero.research[locale] | escape }}</h1>
+        <p class="native-hero-focus">{{ profile.hero.focus[locale] | escape }}</p>
         <p class="native-summary">{{ profile.hero.education[locale] | escape }}</p>
         <div class="native-cta native-hero-actions">
-          <div class="native-hero-stat native-hero-stat-publications"><strong>20+</strong><span>{{ ui.hero_publication_count }}</span></div>
-          <div class="native-hero-stat native-hero-stat-review"><strong>10+</strong><span>{{ ui.hero_review_count }}</span></div>
+          <div class="native-hero-stat"><strong>20+</strong><span>{{ ui.hero_publication_count }}</span></div>
+          <div class="native-hero-stat"><strong>10+</strong><span>{{ ui.hero_review_count }}</span></div>
           <a class="native-primary" href="#publications">{{ ui.publication_cta }} <span aria-hidden="true">↗</span></a>
-          <a href="#projects">{{ ui.projects_cta }}</a>
-          <a href="#contact">{{ ui.contact }}</a>
+          <div class="native-hero-secondary-actions"><a href="#projects">{{ ui.projects_cta }}</a><a href="#contact">{{ ui.contact }}</a></div>
         </div>
       </div>
       <aside class="native-hero-side">
         <figure class="native-portrait" data-view="photo">
           <div class="native-portrait-top"><span>{{ profile.name[locale] }}</span><div class="native-views" aria-label="{{ ui.portrait }}"><button type="button" data-portrait-mode="photo" aria-pressed="true">{{ ui.portrait }}</button><button type="button" data-portrait-mode="depth" aria-pressed="false">{{ ui.portrait_depth }}</button></div></div>
           <div class="native-portrait-plane"><img src="{{ media | append: profile.photo.zh | relative_url }}" alt="{{ profile.name[locale] | escape }}" width="960" height="1440" fetchpriority="high"></div>
-          <figcaption>{{ profile.hero.credentials[locale] | escape }}</figcaption>
+          <figcaption>
+            <ul class="native-portrait-credentials" role="list">
+              {% for credential in profile.hero.credentials[locale] %}<li>{{ credential | escape }}</li>{% endfor %}
+            </ul>
+          </figcaption>
         </figure>
       </aside>
     </section>

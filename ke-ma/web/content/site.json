@@ -18,16 +18,28 @@
     },
     "hero": {
       "research": {
-        "en": "I study human–computer interaction, user experience, and user behavior in the context of AI. I focus on how design variables in interactive products and services built around AI agents act as stimuli that shape users’ perceptions, acceptance, and trust.",
-        "zh": "我关注人工智能背景下的人机交互与用户体验以及用户行为，重点研究在基于 AI 智能体（AI Agent）的交互产品与服务中，不同设计变量如何作为刺激因素，影响用户对产品与服务的感知、接受与信任。"
+        "en": "I study how people interact with AI agents",
+        "zh": "我研究人与 AI 智能体的交互"
+      },
+      "focus": {
+        "en": "I examine how design choices in AI agent products and services shape users’ perceptions, acceptance, and trust.",
+        "zh": "我关注不同的设计要素如何影响用户对智能体产品与服务的感知、接受与信任。"
       },
       "education": {
         "en": "I earned my PhD in Design at Hunan University under Professor Renke He. With funding from the China Scholarship Council, I spent a year at Politecnico di Milano in Italy as part of a joint doctoral program.",
         "zh": "我在湖南大学获得设计学博士学位，师从何人可教授，并获国家留学基金委资助赴意大利米兰理工大学进行为期一年的博士联合培养。"
       },
       "credentials": {
-        "en": "PhD in Design. Lecturer in the Department of Design, School of Arts, Chongqing University. Deputy Director of the Chongqing University Industrial Design Center.",
-        "zh": "设计学博士、重庆大学艺术学院设计学系讲师、重庆大学工业设计中心副主任"
+        "en": [
+          "PhD in Design",
+          "Lecturer in the Department of Design, School of Arts, Chongqing University",
+          "Deputy Director of the Chongqing University Industrial Design Center"
+        ],
+        "zh": [
+          "设计学博士",
+          "重庆大学艺术学院设计学系讲师",
+          "重庆大学工业设计中心副主任"
+        ]
       }
     },
     "bio": {
