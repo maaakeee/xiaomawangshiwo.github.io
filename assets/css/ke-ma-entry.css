@@ -16,6 +16,20 @@ html[data-campus-entry] .campus-entry:not([hidden]) {
   color: var(--entry-ink);
 }
 
+html[data-campus-entry][data-theme='dark'] .campus-entry:not([hidden]) {
+  --entry-paper: var(--paper);
+  --entry-ink: var(--ink);
+}
+
+html[data-theme='dark'] .campus-entry-art { filter: brightness(.53) saturate(.74) hue-rotate(12deg); }
+html[data-theme='dark'] .campus-entry-title p { color: var(--muted); }
+html[data-theme='dark'] .campus-entry-open > span {
+  border-color: var(--line);
+  background: var(--md-lite-surface-container);
+  box-shadow: 0 5px 23px var(--global-shadow-strong-color);
+}
+html[data-theme='dark'] .campus-entry-open:where(:hover, :focus-visible) > span { background: var(--md-lite-surface-container-high); }
+
 .campus-entry-landscape {
   position: absolute;
   inset: auto 0 0;

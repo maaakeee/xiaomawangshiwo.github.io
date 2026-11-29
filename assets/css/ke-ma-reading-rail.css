@@ -25,6 +25,16 @@
 
   .native-reading-rail[data-over-footer]:not(:focus-within) { visibility: hidden; }
 
+  html[data-theme='dark'] .native-reading-rail {
+    --rail-line: color-mix(in srgb, var(--line) 58%, transparent);
+    --rail-text: var(--muted);
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / .07), rgb(255 255 255 / .018) 48%, transparent),
+      color-mix(in srgb, var(--rail-surface) 52%, transparent);
+    backdrop-filter: blur(18px) saturate(1.03);
+    box-shadow: 0 .62rem 1.38rem rgba(var(--global-shadow-rgb), .28), inset 0 1px 0 rgb(255 255 255 / .06);
+  }
+
   .native-reading-rail ol {
     position: relative;
     margin: 0;
@@ -44,6 +54,14 @@
     transition: transform .26s cubic-bezier(.22, .8, .3, 1);
     pointer-events: none;
     content: '';
+  }
+
+  html[data-theme='dark'] .native-reading-rail ol::before {
+    border-color: color-mix(in srgb, var(--rail-accent) 22%, transparent);
+    background:
+      linear-gradient(140deg, rgb(255 255 255 / .16), rgb(255 255 255 / .04) 40%, transparent 68%),
+      color-mix(in srgb, var(--accent-soft) 36%, transparent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .10);
   }
 
   .native-reading-rail a {
@@ -75,6 +93,9 @@
   .native-reading-rail a[aria-current='location']::before { opacity: .85; height: 15px; }
   .native-reading-rail a:focus-visible { outline-offset: -1px; }
   .native-reading-rail a:is(:hover, :focus-visible) { color: var(--rail-accent); }
+  html[data-theme='dark'] .native-reading-rail a:is([aria-current='location'], :hover, :focus-visible) {
+    color: color-mix(in srgb, var(--global-hover-color) 82%, var(--ink));
+  }
 
   .native-reading-rail a span {
     position: absolute;
@@ -91,12 +112,13 @@
 }
 
 @media (min-width: 1430px) {
-  .native-reading-rail:is(:hover, :focus-within) { width: 110px; }
+  .native-reading-rail:is(:hover, :focus-within) { width: 120px; }
   .native-reading-rail a span {
     inset-inline-start: 19px;
     padding: 0;
     border: 0;
     background: transparent;
+    font-size: .62rem;
     text-transform: uppercase;
     transition: opacity .16s ease;
   }
