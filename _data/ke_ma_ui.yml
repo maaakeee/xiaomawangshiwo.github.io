@@ -6,10 +6,9 @@ en:
   teaching: Teaching
   cv: CV
   contact: Contact
-  headline: Designing around how people actually use technology.
-  field: Interaction design and user experience
-  note: How people adopt and continue to use interactive products
-  statement: Research perspective
+  hero_icons: Human and robot
+  hero_publication_count: Publications
+  hero_review_count: Reviewer for SCI-, SSCI-, and AHCI-indexed journals
   publication_cta: Browse publications
   projects_cta: Explore projects
   portrait: Portrait
@@ -36,10 +35,9 @@ zh:
   teaching: 教学
   cv: 简历
   contact: 联系
-  headline: 从真实使用出发，设计更易用的交互。
-  field: 交互设计与用户体验
-  note: 人们如何接受并持续使用交互产品
-  statement: 研究视角
+  hero_icons: 人和机器人
+  hero_publication_count: 出版物
+  hero_review_count: 担任 10 余种 SCI、SSCI、AHCI 期刊的审稿人
   publication_cta: 查看学术成果
   projects_cta: 浏览设计项目
   portrait: 肖像
