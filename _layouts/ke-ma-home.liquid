@@ -71,7 +71,7 @@
         </a>
       </div>
       <nav class="native-nav" aria-label="{{ ui.nav }}">
-        <a href="#profile">{{ ui.home }}</a><a href="#research">{{ ui.research }}</a><a href="#publications">{{ ui.publications }}</a><a href="#projects">{{ ui.projects }}</a><a href="#teaching">{{ ui.teaching }}</a><a href="#news">{% if locale == 'zh' %}动态{% else %}Blog{% endif %}</a><a href="#cv">{{ ui.cv }}</a>
+        <a href="#profile" aria-current="location">{{ ui.home }}</a><a href="#research">{{ ui.research }}</a><a href="#publications">{{ ui.publications }}</a><a href="#projects">{{ ui.projects }}</a><a href="#teaching">{{ ui.teaching }}</a><a href="#news">{% if locale == 'zh' %}动态{% else %}Blog{% endif %}</a><a href="#cv">{{ ui.cv }}</a>
       </nav>
       {% if locale == 'zh' %}{% assign switch_url = home_url %}{% assign switch_lang = 'en' %}{% assign switch_label = 'EN' %}{% else %}{% assign switch_url = zh_url %}{% assign switch_lang = 'zh-CN' %}{% assign switch_label = '中文' %}{% endif %}
       <div class="native-header-shortcuts">
