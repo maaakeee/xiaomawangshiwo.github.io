@@ -75,15 +75,16 @@
 .native-portrait { background: radial-gradient(ellipse at 65% 25%, var(--accent-soft), var(--surface) 77%); }
 .native-views { background: var(--surface); }
 .native-hero-actions {
+  --hero-control-height: 2.75rem;
   column-gap: .75rem;
 
   .native-hero-secondary-actions { gap: .75rem; }
 
   :is(a, .native-hero-stat) {
-    min-height: 2.75rem;
+    min-height: var(--hero-control-height);
     padding: .6rem 1.05rem;
     border-color: var(--global-divider-color);
-    border-radius: var(--md-lite-shape-full);
+    border-radius: calc(var(--hero-control-height) / 2);
     background: var(--md-lite-surface-tonal);
     color: var(--global-hover-color);
   }
