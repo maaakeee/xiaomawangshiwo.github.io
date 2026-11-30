@@ -2,6 +2,10 @@
 {% assign title = entry.title[locale] | default: entry.school[locale] %}
 {% assign institution = entry.institution[locale] | default: entry.school[locale] | default: entry.text[locale] %}
 {% assign period = entry.period | default: entry.date %}
+{% if entry.startDate and period == nil %}
+  {% assign period = entry.startDate | replace: '-', '.' %}
+  {% if entry.current %}{% assign period = period | append: '–' | append: ui.cv_present %}{% endif %}
+{% endif %}
 <article class="native-cv-entry">
   <div class="native-cv-entry-meta">
     {% if period or entry.current %}<span class="native-cv-date">{{ period | default: ui.cv_current | escape }}</span>{% endif %}

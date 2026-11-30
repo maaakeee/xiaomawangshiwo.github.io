@@ -22,8 +22,8 @@
         "zh": "我研究人与 AI 智能体的交互"
       },
       "focus": {
-        "en": "I examine how design choices in AI agent products and services shape users’ perceptions, acceptance, and trust.",
-        "zh": "我关注不同的设计要素如何影响用户对智能体产品与服务的感知、接受与信任。"
+        "en": "I examine how design choices, technical characteristics, individual differences, and social contexts shape how people perceive, accept, and trust AI agent products and services. My work draws on design, social psychology, information systems, and behavioral science.",
+        "zh": "我关注设计选择、技术特性、用户差异和社会情境如何影响人们对 AI 智能体产品与服务的感知、接受与信任。我的研究融合设计学、社会心理学、信息系统与行为科学。"
       },
       "education": {
         "en": "I earned my PhD in Design at Hunan University under Professor Renke He. With funding from the China Scholarship Council, I spent a year at Politecnico di Milano in Italy as part of a joint doctoral program.",
@@ -308,6 +308,7 @@
         "en": "Department of Design, School of Arts",
         "zh": "艺术学院设计学系"
       },
+      "startDate": "2024-11",
       "current": true
     },
     {
@@ -327,6 +328,7 @@
         "en": "Industrial Design Center",
         "zh": "工业设计中心"
       },
+      "startDate": "2025-11",
       "current": true
     }
   ],

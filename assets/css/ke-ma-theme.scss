@@ -88,7 +88,11 @@ body {
 .native-portrait { background: radial-gradient(ellipse at 65% 25%, var(--accent-soft), var(--surface) 77%); }
 .native-portrait-top { justify-content: flex-end; }
 .native-portrait figcaption { border-radius: var(--hero-corner-radius); }
-.native-portrait-credentials { font-weight: 700; }
+.native-portrait-credentials {
+  row-gap: 6px;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
 .native-hero :is(.native-summary, .native-portrait-credentials) a {
   color: inherit;
   text-decoration: none;
@@ -126,6 +130,7 @@ body {
   }
 
   a[href='#contact'] {
+    margin-inline-start: auto;
     border-color: color-mix(in srgb, var(--global-theme-color) 34%, var(--global-divider-color));
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--global-card-bg-color) 78%, transparent);
   }
