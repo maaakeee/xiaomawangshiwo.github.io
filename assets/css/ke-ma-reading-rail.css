@@ -11,7 +11,7 @@
     position: fixed;
     z-index: 8;
     inset-block-start: var(--rail-center, 50%);
-    inset-inline-start: clamp(4px, calc((100vw - 1180px) / 2 - 140px), 36px);
+    inset-inline-start: clamp(4px, calc((100% - var(--native-wrap-width)) / 2 - 140px), 36px);
     display: block;
     width: 32px;
     padding: 3px;
@@ -115,7 +115,7 @@
   .native-reading-rail a:is(:hover, :focus-visible) span { opacity: 1; }
 }
 
-@media (min-width: 1430px) {
+@media (min-width: 1600px) {
   .native-reading-rail:is(:hover, :focus-within) { width: 120px; }
   .native-reading-rail a span {
     inset-inline-start: 19px;
