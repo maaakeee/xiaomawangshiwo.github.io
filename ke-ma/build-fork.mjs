@@ -21,6 +21,7 @@ const files = [
   ['_pages/ke-ma-ai.md', '_pages/ke-ma-ai.md'],
   ['_layouts/ke-ma-home.liquid', '_layouts/ke-ma-home.liquid'],
   ['_layouts/ke-ma-ai.liquid', '_layouts/ke-ma-ai.liquid'],
+  ['_includes/ke-ma-inline-links.liquid', '_includes/ke-ma-inline-links.liquid'],
   ['_includes/ke-ma-native-records.liquid', '_includes/ke-ma-native-records.liquid'],
   ['_includes/ke-ma-assistant.liquid', '_includes/ke-ma-assistant.liquid'],
   ['_sass/_duh.scss', '_sass/_duh.scss'],

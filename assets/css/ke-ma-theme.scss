@@ -81,6 +81,20 @@ body {
 .native-format [aria-current='page'] { background: var(--md-lite-tonal); color: var(--md-lite-on-tonal); }
 .native-hero h1, .native-section h2 { font-family: var(--font-display); }
 .native-portrait { background: radial-gradient(ellipse at 65% 25%, var(--accent-soft), var(--surface) 77%); }
+.native-portrait-top { justify-content: flex-end; }
+.native-portrait-credentials { font-weight: 700; }
+.native-hero :is(.native-summary, .native-portrait-credentials) a {
+  color: inherit;
+  text-decoration: none;
+  text-decoration-color: rgba(var(--global-accent-rgb), .28);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .16em;
+
+  &:is(:hover, :focus-visible) {
+    color: var(--global-hover-color);
+    text-decoration-line: underline;
+  }
+}
 .native-views { background: var(--surface); }
 .native-hero-actions {
   --hero-control-height: 2.75rem;

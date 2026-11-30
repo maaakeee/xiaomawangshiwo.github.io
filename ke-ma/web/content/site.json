@@ -29,6 +29,30 @@
         "en": "I earned my PhD in Design at Hunan University under Professor Renke He. With funding from the China Scholarship Council, I spent a year at Politecnico di Milano in Italy as part of a joint doctoral program.",
         "zh": "我在湖南大学获得设计学博士学位，师从何人可教授，并获国家留学基金委资助赴意大利米兰理工大学进行为期一年的博士联合培养。"
       },
+      "educationLinks": [
+        {
+          "label": { "en": "Hunan University", "zh": "湖南大学" },
+          "url": "https://design.hnu.edu.cn/"
+        },
+        {
+          "label": { "en": "Professor Renke He", "zh": "何人可教授" },
+          "url": "https://design.hnu.edu.cn/info/1023/2729.htm"
+        },
+        {
+          "label": { "en": "Politecnico di Milano", "zh": "意大利米兰理工大学" },
+          "url": "https://www.dipartimentodesign.polimi.it/en/"
+        }
+      ],
+      "appointmentLinks": [
+        {
+          "label": { "en": "Lecturer", "zh": "讲师" },
+          "url": "https://arts.cqu.edu.cn/info/1232/7815.htm"
+        },
+        {
+          "label": { "en": "Chongqing University", "zh": "重庆大学" },
+          "url": "https://www.cqu.edu.cn/"
+        }
+      ],
       "credentials": {
         "en": [
           "PhD in Design",

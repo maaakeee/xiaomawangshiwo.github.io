@@ -2,6 +2,9 @@
 {% assign ui = site.data.ke_ma_ui[locale] %}
 {% assign data = site.data.site %}
 {% assign profile = data.profile %}
+{% assign education_text = profile.hero.education[locale] %}
+{% assign lecturer_link = profile.hero.appointmentLinks | first %}
+{% assign lecturer_label = lecturer_link.label[locale] %}
 {% assign media = '/assets/ke-ma/' %}
 {% assign mark = media | append: 'images/ke-ma-mark.svg' | relative_url %}
 {% assign home_url = '/' | relative_url %}
@@ -105,7 +108,7 @@
           width="320" height="160" alt="{{ ui.hero_icons | escape }}">
         <h1 id="native-title" tabindex="-1">{{ profile.hero.research[locale] | escape }}</h1>
         <p class="native-hero-focus">{{ profile.hero.focus[locale] | escape }}</p>
-        <p class="native-summary">{{ profile.hero.education[locale] | escape }}</p>
+        <p class="native-summary">{% include ke-ma-inline-links.liquid text=education_text links=profile.hero.educationLinks locale=locale %}</p>
         <div class="native-cta native-hero-actions">
           <div class="native-hero-stat"><strong>20+</strong><span>{{ ui.hero_publication_count }}</span></div>
           <div class="native-hero-stat"><strong>10+</strong><span>{{ ui.hero_review_count }}</span></div>
@@ -115,11 +118,20 @@
       </div>
       <aside class="native-hero-side">
         <figure class="native-portrait" data-view="photo">
-          <div class="native-portrait-top"><span>{{ profile.name[locale] }}</span><div class="native-views" aria-label="{{ ui.portrait }}"><button type="button" data-portrait-mode="photo" aria-pressed="true">{{ ui.portrait }}</button><button type="button" data-portrait-mode="depth" aria-pressed="false">{{ ui.portrait_depth }}</button></div></div>
+          <div class="native-portrait-top"><div class="native-views" aria-label="{{ ui.portrait }}"><button type="button" data-portrait-mode="photo" aria-pressed="true">{{ ui.portrait }}</button><button type="button" data-portrait-mode="depth" aria-pressed="false">{{ ui.portrait_depth }}</button></div></div>
           <div class="native-portrait-plane"><img src="{{ media | append: profile.photo.zh | relative_url }}" alt="{{ profile.name[locale] | escape }}" width="960" height="1440" fetchpriority="high"></div>
           <figcaption>
             <ul class="native-portrait-credentials" role="list">
-              {% for credential in profile.hero.credentials[locale] %}<li>{{ credential | escape }}</li>{% endfor %}
+              {% for credential in profile.hero.credentials[locale] %}
+                <li>
+                  {%- if forloop.first -%}{{ profile.name[locale] | escape }} · {% endif -%}
+                  {%- if credential contains lecturer_label -%}
+                    {%- include ke-ma-inline-links.liquid text=credential links=profile.hero.appointmentLinks locale=locale -%}
+                  {%- else -%}
+                    {{- credential | escape -}}
+                  {%- endif -%}
+                </li>
+              {% endfor %}
             </ul>
           </figcaption>
         </figure>

@@ -1,0 +1,7 @@
+{%- assign linked_text = include.text | escape -%}
+{%- for link in include.links -%}
+  {%- assign label = link.label[include.locale] | escape -%}
+  {%- capture anchor -%}<a href="{{ link.url | escape }}">{{ label }}</a>{%- endcapture -%}
+  {%- assign linked_text = linked_text | replace: label, anchor -%}
+{%- endfor -%}
+{{- linked_text -}}
