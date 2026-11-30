@@ -41,7 +41,11 @@ const header = document.querySelector('.native-header');
 const rail = document.querySelector('[data-reading-rail]');
 const links = [...document.querySelectorAll('.native-nav a, [data-reading-rail] a')];
 const sections = [...main.querySelectorAll(':scope > section[id]')];
+const cvSections = [...main.querySelectorAll('.native-cv-content > section[id]')];
+const cvLinks = [...main.querySelectorAll('.native-cv-links a')];
+const cvMenu = main.querySelector('.native-cv-menu');
 let current;
+let currentCv;
 let scrollFrame = 0;
 
 function markSection(section) {
@@ -54,12 +58,24 @@ function markSection(section) {
   rail.style.setProperty('--reading-index', sections.indexOf(section));
 }
 
+function markCvSection(section) {
+  if (!section || section === currentCv) return;
+  currentCv = section;
+  for (const link of cvLinks) {
+    if (link.hash === `#${section.id}`) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
 function followReadingPosition() {
   scrollFrame = 0;
   if (document.documentElement.hasAttribute('data-campus-entry')) return;
   const headerEdge = header.getBoundingClientRect().bottom;
   const line = headerEdge + Math.min(140, (innerHeight - headerEdge) * .28);
   markSection(sections.findLast(section => section.getBoundingClientRect().top <= line) || sections[0]);
+  if (current?.id === 'cv') {
+    markCvSection(cvSections.findLast(section => section.getBoundingClientRect().top <= line) || cvSections[0]);
+  }
 
   const railSize = rail.offsetHeight;
   if (!railSize) return;
@@ -83,6 +99,7 @@ function activateAnchor() {
     target.scrollIntoView();
   }
   markSection(target?.closest('#main > section[id]'));
+  markCvSection(target?.closest('.native-cv-content > section[id]'));
 }
 
 function updateReadingLayout() {
@@ -96,6 +113,9 @@ for (const link of links) {
     markSection(document.getElementById(link.hash.slice(1)));
   });
 }
+cvMenu?.addEventListener('click', event => {
+  if (event.target.closest('a')) cvMenu.open = false;
+});
 window.addEventListener('scroll', scheduleReadingPosition, { passive: true });
 window.addEventListener('resize', updateReadingLayout);
 if ('ResizeObserver' in window) {

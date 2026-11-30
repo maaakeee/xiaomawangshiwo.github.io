@@ -31,7 +31,7 @@
   <script src="{{ '/assets/js/ke-ma-theme-init.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/site-motion.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/sun-arc.mjs' | relative_url }}"></script>
-  <script type="module" src="{{ '/assets/js/ke-ma-home.js' | relative_url }}"></script>
+  <script type="module" src="{{ '/assets/js/ke-ma-home.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
   <script type="module" src="{{ '/assets/js/ke-ma-brand.mjs' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/ke-ma/site.js' | relative_url }}"></script>
   <script type="module" src="{{ '/assets/js/ke-ma-site-search.mjs' | relative_url }}"></script>
@@ -155,14 +155,7 @@
     <section id="teaching" class="native-section" aria-labelledby="native-teaching-title"><h2 id="native-teaching-title">{{ ui.teaching_section }}</h2>
       <div class="native-grid">{% for item in data.teaching %}<article><h3>{{ item.title[locale] }}</h3>{% if item.term %}<p>{{ item.term }}</p>{% endif %}<p>{{ item.text[locale] }}</p></article>{% endfor %}</div>
     </section>
-    <section id="cv" class="native-section" aria-labelledby="native-cv-title"><h2 id="native-cv-title">{{ ui.academic }}</h2>
-      <p class="native-prose">{{ profile.bio[locale] }}</p>
-      <div class="native-cta"><a href="{{ media | append: profile.cv.zh | relative_url }}">{{ ui.chinese_cv }} ↗</a><a href="{{ media | append: profile.cv.en | relative_url }}">{{ ui.english_cv }} ↗</a></div>
-      <div class="native-timeline" id="awards">
-        {% for item in data.education %}<article><time>{{ item.date }}</time><div><strong>{{ item.school[locale] }}</strong><p>{{ item.detail[locale] }}</p></div></article>{% endfor %}
-        {% for item in data.awards %}<article><time>{{ item.date }}</time><div><strong>{{ item.title[locale] }}</strong><p>{{ item.text[locale] }}</p></div></article>{% endfor %}
-      </div>
-    </section>
+    {% include ke-ma-cv.liquid %}
     <section id="news" class="native-section" aria-labelledby="native-news-title"><h2 id="native-news-title">{{ ui.news }}</h2>
       <div class="native-timeline">
         {% assign news = data.homepageZh.news | sort: 'date' | reverse %}

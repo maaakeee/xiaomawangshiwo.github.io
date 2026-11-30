@@ -15,6 +15,13 @@ en:
   portrait_depth: Depth view
   teaching_section: Teaching and mentoring
   academic: Academic experience
+  cv_sections: Sections
+  cv_summary: Professional summary
+  cv_education: Education
+  cv_exchanges: Visiting study and exchange
+  cv_appointments: Academic appointments
+  cv_awards: Honors and awards
+  cv_current: Present
   research_projects: Research projects
   news: Recent activity
   campus_city: Chongqing, City of Design
@@ -56,6 +63,13 @@ zh:
   portrait_depth: 立体肖像
   teaching_section: 课程与教学
   academic: 学术经历
+  cv_sections: 简历目录
+  cv_summary: 职业简介
+  cv_education: 教育经历
+  cv_exchanges: 访学与交流
+  cv_appointments: 任职经历
+  cv_awards: 荣誉与奖励
+  cv_current: 现任
   research_projects: 研究项目
   news: 近期动态
   campus_city: 重庆设计之都

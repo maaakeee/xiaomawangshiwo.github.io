@@ -1,0 +1,55 @@
+{% assign exchanges = data.education | where: 'kind', 'exchange' %}
+{% capture cv_links %}
+  <ul class="native-cv-links">
+    <li><a href="#cv-summary" aria-current="location">{{ ui.cv_summary }}</a></li>
+    <li><a href="#education">{{ ui.cv_education }}</a></li>
+    <li><a href="#cv-exchanges">{{ ui.cv_exchanges }}</a></li>
+    <li><a href="#cv-appointments">{{ ui.cv_appointments }}</a></li>
+    <li><a href="#awards">{{ ui.cv_awards }}</a></li>
+  </ul>
+{% endcapture %}
+<section id="cv" class="native-section native-cv" aria-labelledby="native-cv-title">
+  <div class="native-cv-heading">
+    <h2 id="native-cv-title">{{ ui.academic }}</h2>
+    <div class="native-cta native-cv-downloads">
+      <a href="{{ media | append: profile.cv.zh | relative_url }}">{{ ui.chinese_cv }} <span aria-hidden="true">↗</span></a>
+      <a href="{{ media | append: profile.cv.en | relative_url }}">{{ ui.english_cv }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="native-cv-layout">
+    <nav class="native-cv-sidebar" aria-label="{{ ui.cv_sections }}">
+      <p>{{ ui.cv_sections }}</p>
+      {{ cv_links }}
+    </nav>
+    <details class="native-cv-menu">
+      <summary>{{ ui.cv_sections }}</summary>
+      <nav aria-label="{{ ui.cv_sections }}">{{ cv_links }}</nav>
+    </details>
+    <div class="native-cv-content">
+      <section id="cv-summary" class="native-cv-group">
+        <h3>{{ ui.cv_summary }}</h3>
+        <p>{{ profile.bio[locale] | escape }}</p>
+      </section>
+      <section id="education" class="native-cv-group">
+        <h3>{{ ui.cv_education }}</h3>
+        {% for record in data.education %}
+          {% unless record.kind == 'exchange' %}
+            {% include ke-ma-cv-entry.liquid entry=record %}
+          {% endunless %}
+        {% endfor %}
+      </section>
+      <section id="cv-exchanges" class="native-cv-group">
+        <h3>{{ ui.cv_exchanges }}</h3>
+        {% for record in exchanges %}{% include ke-ma-cv-entry.liquid entry=record %}{% endfor %}
+      </section>
+      <section id="cv-appointments" class="native-cv-group">
+        <h3>{{ ui.cv_appointments }}</h3>
+        {% for record in data.cvAppointments %}{% include ke-ma-cv-entry.liquid entry=record %}{% endfor %}
+      </section>
+      <section id="awards" class="native-cv-group">
+        <h3>{{ ui.cv_awards }}</h3>
+        {% for record in data.awards %}{% include ke-ma-cv-entry.liquid entry=record %}{% endfor %}
+      </section>
+    </div>
+  </div>
+</section>

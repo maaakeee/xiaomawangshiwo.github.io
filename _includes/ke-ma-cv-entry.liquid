@@ -1,0 +1,28 @@
+{% assign entry = include.entry %}
+{% assign title = entry.title[locale] | default: entry.school[locale] %}
+{% assign institution = entry.institution[locale] | default: entry.school[locale] | default: entry.text[locale] %}
+{% assign period = entry.period | default: entry.date %}
+<article class="native-cv-entry">
+  <div class="native-cv-entry-meta">
+    {% if period or entry.current %}<span class="native-cv-date">{{ period | default: ui.cv_current | escape }}</span>{% endif %}
+    {% if entry.location[locale] %}
+      <p class="native-cv-location">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+          <path d="M8 14c2.6-2.8 4.4-5.1 4.4-7.6a4.4 4.4 0 1 0-8.8 0C3.6 8.9 5.4 11.2 8 14Z"/>
+          <circle cx="8" cy="6.4" r="1.5"/>
+        </svg>
+        {{ entry.location[locale] | escape }}
+      </p>
+    {% endif %}
+  </div>
+  <div class="native-cv-entry-body">
+    <h4>{{ title | escape }}</h4>
+    {% if institution and institution != title %}<p>{{ institution | escape }}</p>{% endif %}
+    {% if entry.unit[locale] %}<p class="native-cv-unit">{{ entry.unit[locale] | escape }}</p>{% endif %}
+    {% assign note = entry.note[locale] %}
+    {% unless entry.title[locale] %}{% assign note = entry.detail[locale] %}{% endunless %}
+    {% if note %}
+      <ul class="native-cv-notes"><li>{% include ke-ma-inline-links.liquid text=note links=profile.hero.educationLinks locale=locale %}</li></ul>
+    {% endif %}
+  </div>
+</article>

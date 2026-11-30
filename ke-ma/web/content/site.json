@@ -153,7 +153,25 @@
         "en": "PhD in Design, supervised by Professor Renke He.",
         "zh": "设计学博士，导师何人可教授。"
       },
-      "source": "https://www.arts.cqu.edu.cn/info/1321/7817.htm"
+      "source": "https://www.arts.cqu.edu.cn/info/1321/7817.htm",
+      "period": "2018.09–2024.06",
+      "kind": "degree",
+      "title": {
+        "en": "PhD in Design",
+        "zh": "设计学博士"
+      },
+      "location": {
+        "en": "Changsha, China",
+        "zh": "长沙"
+      },
+      "unit": {
+        "en": "School of Design",
+        "zh": "设计艺术学院"
+      },
+      "note": {
+        "en": "Supervised by Professor Renke He.",
+        "zh": "师从何人可教授。"
+      }
     },
     {
       "date": "2020–2021",
@@ -165,7 +183,25 @@
         "en": "Visiting scholar in the Design Department through a China Scholarship Council-supported joint doctoral program.",
         "zh": "国家留学基金委公派博士联合培养，在设计学院访学一年。"
       },
-      "source": "https://www.arts.cqu.edu.cn/info/1321/7817.htm"
+      "source": "https://www.arts.cqu.edu.cn/info/1321/7817.htm",
+      "period": "2020.11–2021.11",
+      "kind": "exchange",
+      "title": {
+        "en": "Joint Doctoral Training",
+        "zh": "博士联合培养"
+      },
+      "location": {
+        "en": "Milan, Italy",
+        "zh": "意大利米兰"
+      },
+      "unit": {
+        "en": "Department of Design",
+        "zh": "设计学院"
+      },
+      "note": {
+        "en": "Funded by the China Scholarship Council and supervised by Professor Carlo Vezzoli.",
+        "zh": "获国家留学基金委公派资助，导师为 Carlo Vezzoli 教授。"
+      }
     },
     {
       "date": "2014–2018",
@@ -177,7 +213,25 @@
         "en": "MEng in Industrial Design Engineering, supervised by Professor Renke He.",
         "zh": "工业设计工程硕士，导师何人可教授。"
       },
-      "source": "https://maaaakeeee.com/cv/"
+      "source": "https://maaaakeeee.com/cv/",
+      "period": "2014.09–2018.06",
+      "kind": "degree",
+      "title": {
+        "en": "MEng in Industrial Design Engineering",
+        "zh": "工业设计工程硕士"
+      },
+      "location": {
+        "en": "Changsha, China",
+        "zh": "长沙"
+      },
+      "unit": {
+        "en": "School of Design",
+        "zh": "设计艺术学院"
+      },
+      "note": {
+        "en": "Supervised by Professor Renke He.",
+        "zh": "师从何人可教授。"
+      }
     },
     {
       "date": "2016",
@@ -189,7 +243,25 @@
         "en": "Academic exchange in product design at the College of Design during the master’s program.",
         "zh": "硕士期间在设计学院进行产品设计交流学习。"
       },
-      "source": "https://www.arts.cqu.edu.cn/info/1321/7817.htm"
+      "source": "https://www.arts.cqu.edu.cn/info/1321/7817.htm",
+      "period": "2016.01–2016.07",
+      "kind": "exchange",
+      "title": {
+        "en": "Product Design Exchange",
+        "zh": "产品设计交流访问"
+      },
+      "location": {
+        "en": "Taiwan",
+        "zh": "台湾"
+      },
+      "unit": {
+        "en": "College of Design",
+        "zh": "设计学院"
+      },
+      "note": {
+        "en": "Completed during the master’s program under the supervision of Professor Wanru Chou.",
+        "zh": "硕士期间赴访，由丑宛如教授指导。"
+      }
     },
     {
       "date": "2010–2014",
@@ -201,7 +273,61 @@
         "en": "BA in Industrial Design.",
         "zh": "工业设计学士。"
       },
-      "source": "https://maaaakeeee.com/cv/"
+      "source": "https://maaaakeeee.com/cv/",
+      "period": "2010.09–2014.06",
+      "kind": "degree",
+      "title": {
+        "en": "BA in Industrial Design",
+        "zh": "工业设计学士"
+      },
+      "location": {
+        "en": "Changsha, China",
+        "zh": "长沙"
+      },
+      "unit": {
+        "en": "School of Design",
+        "zh": "设计艺术学院"
+      }
+    }
+  ],
+  "cvAppointments": [
+    {
+      "title": {
+        "en": "Lecturer",
+        "zh": "讲师"
+      },
+      "institution": {
+        "en": "Chongqing University",
+        "zh": "重庆大学"
+      },
+      "location": {
+        "en": "Chongqing, China",
+        "zh": "重庆"
+      },
+      "unit": {
+        "en": "Department of Design, School of Arts",
+        "zh": "艺术学院设计学系"
+      },
+      "current": true
+    },
+    {
+      "title": {
+        "en": "Deputy Director",
+        "zh": "副主任"
+      },
+      "institution": {
+        "en": "Chongqing University",
+        "zh": "重庆大学"
+      },
+      "location": {
+        "en": "Chongqing, China",
+        "zh": "重庆"
+      },
+      "unit": {
+        "en": "Industrial Design Center",
+        "zh": "工业设计中心"
+      },
+      "current": true
     }
   ],
   "research": [
