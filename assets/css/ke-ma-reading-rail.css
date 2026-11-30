@@ -3,6 +3,7 @@
 @media (min-width: 800px) {
   .native-reading-rail {
     --reading-step: 32px;
+    --rail-gutter: calc((100% - var(--native-wrap-width)) / 2);
     --rail-accent: var(--global-primary-color);
     --rail-line: color-mix(in srgb, var(--global-divider-color) 58%, transparent);
     --rail-text: var(--global-text-color-light);
@@ -11,9 +12,9 @@
     position: fixed;
     z-index: 8;
     inset-block-start: var(--rail-center, 50%);
-    inset-inline-start: clamp(4px, calc((100% - var(--native-wrap-width)) / 2 - 140px), 36px);
+    inset-inline-start: clamp(0px, calc(var(--rail-gutter) - 32px), 4px);
     display: block;
-    width: 32px;
+    width: min(32px, var(--rail-gutter));
     padding: 3px;
     border: 1px solid var(--rail-line);
     border-radius: 12px;
@@ -87,7 +88,7 @@
 
   .native-reading-rail a::before {
     position: absolute;
-    inset-inline-start: 11px;
+    inset-inline-start: calc(50% - 1px);
     width: 2px;
     height: 7px;
     border-radius: 1px;
@@ -116,6 +117,7 @@
 }
 
 @media (min-width: 1600px) {
+  .native-reading-rail { inset-inline-start: clamp(4px, calc(var(--rail-gutter) - 140px), 36px); }
   .native-reading-rail:is(:hover, :focus-within) { width: 120px; }
   .native-reading-rail a span {
     inset-inline-start: 19px;

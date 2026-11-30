@@ -14,6 +14,7 @@
   --native-gutters: clamp(36px, 9vw, 128px);
   --native-wrap-width: min(1180px, calc(100% - var(--native-gutters)));
 }
+[data-profile-site] { --native-wrap-width: min(1330px, calc(100% - min(6.25vw, 64px))); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: var(--profile-anchor-offset, 100px); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); }
@@ -30,8 +31,14 @@ img { display: block; max-width: 100%; }
 .native-header-row { display: flex; gap: 24px; align-items: center; min-height: 68px; }
 .native-brand { display: flex; align-items: center; gap: 8px; flex: none; font-weight: 690; text-decoration: none; }
 .native-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .1rem; margin-inline-start: auto; }
-.native-hero { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(280px, .9fr); gap: clamp(32px, 8vw, 110px); align-items: center; min-height: 535px; padding-block: clamp(45px, 7vw, 94px) 65px; }
-.native-hero-copy { min-width: 0; }
+.native-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 27px;
+  align-items: center;
+  padding-block: clamp(45px, 7vw, 94px) 65px;
+}
+.native-hero-copy { min-width: 0; max-width: 40rem; }
 .native-hero-icons { width: 112px; height: auto; margin-block-end: 12px; }
 .native-hero h1 { margin: 0; font-size: clamp(1.4rem, 2.9vw, 2.1rem); font-weight: 690; line-height: 1.38; letter-spacing: -.02em; text-wrap: pretty; }
 :lang(zh-CN) .native-hero h1 { text-wrap: balance; }
@@ -64,7 +71,7 @@ img { display: block; max-width: 100%; }
   line-height: 1.4;
 }
 .native-hero-stat strong { font-size: clamp(1.28rem, 2.3vw, 1.65rem); line-height: 1.1; }
-.native-hero-side { display: grid; gap: 12px; }
+.native-hero-side { display: grid; gap: 12px; justify-self: center; width: min(100%, 32.8rem); }
 .native-portrait { margin: 0; padding: 17px 21px 22px; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(ellipse at 65% 25%, #e3eee5 0%, #edf2eb 44%, #f6f6ee 100%); perspective: 720px; }
 .native-portrait-top { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; align-items: center; color: var(--deep); font-size: .85rem; font-weight: 670; }
 .native-views { display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: #ffffff94; }
@@ -114,35 +121,31 @@ img { display: block; max-width: 100%; }
 .native-footer { color: var(--muted); border-top: 1px solid var(--line); padding-block: 24px 65px; font-size: .85rem; }
 .native-footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 15px; }
 
-@media (min-width: 1200px) {
-  [data-profile-site] { --native-wrap-width: min(1330px, calc(100% - var(--native-gutters))); }
-
-  .native-hero { padding-block: 3.75rem 3.15rem; }
-  .native-hero-copy { width: min(100%, 40rem); }
+@media (min-width: 992px) {
+  .site-header .native-header-row { min-height: 59px; }
+  .native-hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    column-gap: 3rem;
+    min-height: 42.25rem;
+    padding-block: 5.85rem 2.35rem;
+  }
   .native-hero-focus, .native-hero-copy .native-summary { text-wrap: pretty; }
   .native-hero-focus:lang(zh-CN) { text-wrap: balance; }
-  .native-hero-side { justify-self: center; width: min(100%, 32.8rem); }
+  .native-hero-side { align-content: center; min-height: 33.9rem; }
   .native-portrait { padding: 22px 26px 25px; }
-  .native-portrait-plane { width: min(82%, 19rem); margin-block: 1.6rem 1.4rem; }
+  .native-portrait-plane { width: min(100%, 19rem); margin-block: 1.6rem 1.4rem; }
   .native-grid { column-gap: clamp(1.5rem, 1.8vw, 2rem); }
 }
 
 @media (min-width: 1600px) {
   [data-profile-site] { --native-wrap-width: calc(min(100% - 10rem, clamp(1360px, 76vw, 2240px)) - 30px); }
-  .site-header .native-header-row { min-height: 59px; }
-  .native-hero {
-    grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
-    column-gap: 3rem;
-    min-height: 42.25rem;
-    padding-block: 5.85rem 2.35rem;
-  }
-  .native-hero-side { min-height: 33.9rem; align-content: center; }
 }
 
 @media (max-width: 760px) {
+  [data-profile-site] { --native-wrap-width: calc(100% - var(--native-gutters)); }
   .native-header-row { min-height: 0; padding-block: 11px; flex-wrap: wrap; gap: 9px; justify-content: space-between; }
   .native-nav { order: 2; width: 100%; margin: 0; }
-  .native-hero { grid-template-columns: 1fr; gap: 27px; min-height: 0; padding-block: 39px 32px; }
+  .native-hero { padding-block: 39px 32px; }
   .native-hero-side { width: min(100%, 410px); }
   .native-hero h1 { font-size: clamp(1.35rem, 4.2vw, 1.75rem); }
   .native-portrait-plane { width: min(71%, 216px); }
