@@ -9,9 +9,17 @@
 @use 'coastal-media';
 @use 'ke-ma-assistant';
 
+body {
+  background-color: var(--global-bg-color);
+  background-repeat: no-repeat;
+  background-size: 100% min(64rem, 100vh);
+}
+
 .native-header {
-  background: var(--global-nav-bg-color);
-  backdrop-filter: blur(14px);
+  background-color: var(--global-nav-bg-color);
+  border-bottom-color: var(--md-lite-glass-rim);
+  -webkit-backdrop-filter: blur(var(--md-lite-glass-blur)) saturate(var(--md-lite-glass-saturate));
+  backdrop-filter: blur(var(--md-lite-glass-blur)) saturate(var(--md-lite-glass-saturate));
 }
 
 .native-header-shortcuts { display: inline-flex; flex: none; align-items: center; gap: 2px; }
@@ -130,7 +138,6 @@ html[data-theme='dark'] {
   --accent-soft: var(--global-primary-container-color);
   --line: var(--global-divider-color);
 
-  body { background-repeat: no-repeat; background-size: 100% min(64rem, 100vh); }
   :focus-visible { outline-color: var(--md-lite-focus-color); }
 
   .native-site-search-trigger,
