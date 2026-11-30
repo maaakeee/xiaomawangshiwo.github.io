@@ -9,6 +9,14 @@ en:
   hero_icons: A person and a robot waving to each other
   hero_publication_count: Publications
   hero_review_count: Reviewer for SCI-, SSCI-, and AHCI-indexed journals
+  review_title: Journal peer review
+  review_open: View journals
+  review_close: Close journal list
+  review_journals: journals
+  review_single: review
+  review_multiple: reviews
+  review_as_of: ORCID records as of
+  review_source: View ORCID record
   publication_cta: Browse publications
   projects_cta: Explore projects
   portrait: Portrait
@@ -58,6 +66,14 @@ zh:
   hero_icons: 互相招手的微缩人物和机器人
   hero_publication_count: 出版物
   hero_review_count: 担任 10 余种 SCI、SSCI、AHCI 期刊的审稿人
+  review_title: 期刊审稿
+  review_open: 查看期刊
+  review_close: 关闭期刊列表
+  review_journals: 本期刊
+  review_single: 次审稿
+  review_multiple: 次审稿
+  review_as_of: ORCID 记录截至
+  review_source: 查看 ORCID 档案
   publication_cta: 查看学术成果
   projects_cta: 浏览设计项目
   portrait: 肖像

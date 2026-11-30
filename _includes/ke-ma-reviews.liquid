@@ -1,0 +1,37 @@
+{% assign review_data = site.data.ke_ma_reviews %}
+{% assign journal_count = 0 %}
+{% assign review_count = 0 %}
+{% for publisher in review_data.publishers %}
+  {% assign journal_count = journal_count | plus: publisher.journals.size %}
+  {% for journal in publisher.journals %}
+    {% assign review_count = review_count | plus: journal.reviews %}
+  {% endfor %}
+{% endfor %}
+<dialog class="native-review-dialog" id="native-review-dialog" aria-labelledby="native-review-title" aria-describedby="native-review-description">
+  <header class="native-review-header">
+    <div>
+      <h2 id="native-review-title">{{ ui.review_title }}</h2>
+      <p id="native-review-description">{{ journal_count }} {{ ui.review_journals }} · {{ review_count }} {{ ui.review_multiple }}</p>
+    </div>
+    <form method="dialog">
+      <button class="native-review-close" type="submit" aria-label="{{ ui.review_close }}" autofocus>×</button>
+    </form>
+  </header>
+  <div class="native-review-body">
+    <ul class="native-review-grid" role="list">
+      {% for publisher in review_data.publishers %}
+        {% for journal in publisher.journals %}
+          <li class="native-review-card">
+            <span class="native-review-publisher">{{ publisher.name | escape }}</span>
+            <h3>{{ journal.name | escape }}</h3>
+            <span class="native-review-count">{{ journal.reviews }} {% if journal.reviews == 1 %}{{ ui.review_single }}{% else %}{{ ui.review_multiple }}{% endif %}</span>
+          </li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+  <footer class="native-review-footer">
+    <span>{{ ui.review_as_of }} <time datetime="{{ review_data.as_of }}">{{ review_data.as_of }}</time></span>
+    <a href="{{ review_data.source | escape }}">{{ ui.review_source }} <span aria-hidden="true">↗</span></a>
+  </footer>
+</dialog>

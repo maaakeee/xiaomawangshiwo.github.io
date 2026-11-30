@@ -111,7 +111,11 @@
         <p class="native-summary">{% include ke-ma-inline-links.liquid text=education_text links=profile.hero.educationLinks locale=locale %}</p>
         <div class="native-cta native-hero-actions">
           <div class="native-hero-stat"><strong>20+</strong><span>{{ ui.hero_publication_count }}</span></div>
-          <div class="native-hero-stat"><strong>10+</strong><span>{{ ui.hero_review_count }}</span></div>
+          <button type="button" class="native-hero-stat native-review-trigger" data-review-open
+            aria-controls="native-review-dialog" aria-haspopup="dialog" aria-label="{{ ui.review_open | escape }} · {{ ui.hero_review_count | escape }}">
+            <strong>10+</strong><span>{{ ui.hero_review_count }}</span>
+            <span class="native-review-open-label" aria-hidden="true"><span>{{ ui.review_open }}</span> ↗</span>
+          </button>
           <a class="native-primary" href="#publications">{{ ui.publication_cta }} <span aria-hidden="true">→</span></a>
           <div class="native-hero-secondary-actions"><a href="#projects">{{ ui.projects_cta }}</a><a href="#contact">{{ ui.contact }}</a></div>
         </div>
@@ -187,6 +191,7 @@
     </div>
   </footer>
   {% include ke-ma-assistant.liquid %}
+  {% include ke-ma-reviews.liquid %}
   </div>
 </body>
 </html>

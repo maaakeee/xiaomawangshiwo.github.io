@@ -1,4 +1,14 @@
 const portrait = document.querySelector('.native-portrait');
+const reviewTrigger = document.querySelector('[data-review-open]');
+const reviewDialog = document.querySelector('#native-review-dialog');
+if (reviewTrigger && typeof reviewDialog?.showModal === 'function') {
+  reviewTrigger.addEventListener('click', () => reviewDialog.showModal());
+  reviewDialog.addEventListener('click', event => {
+    if (event.target === reviewDialog) reviewDialog.close();
+  });
+  reviewDialog.addEventListener('close', () => reviewTrigger.focus({ preventScroll: true }));
+}
+
 const views = [...document.querySelectorAll('[data-portrait-mode]')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 for (const view of views) {

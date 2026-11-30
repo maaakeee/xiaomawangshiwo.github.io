@@ -16,6 +16,7 @@ const files = [
   ['LICENSE', 'LICENSE'],
   ['_config.ke-ma.yml', '_config.yml'],
   ['_data/ke_ma_ui.yml', '_data/ke_ma_ui.yml'],
+  ['_data/ke_ma_reviews.yml', '_data/ke_ma_reviews.yml'],
   ['_pages/about.md', '_pages/about.md'],
   ['_pages/ke-ma-zh.md', '_pages/ke-ma-zh.md'],
   ['_pages/ke-ma-ai.md', '_pages/ke-ma-ai.md'],
@@ -26,13 +27,14 @@ const files = [
   ['_includes/ke-ma-cv-entry.liquid', '_includes/ke-ma-cv-entry.liquid'],
   ['_includes/ke-ma-native-records.liquid', '_includes/ke-ma-native-records.liquid'],
   ['_includes/ke-ma-assistant.liquid', '_includes/ke-ma-assistant.liquid'],
+  ['_includes/ke-ma-reviews.liquid', '_includes/ke-ma-reviews.liquid'],
   ['_sass/_duh.scss', '_sass/_duh.scss'],
   ...[
     '_includes/ke-ma-theme-panel.liquid', '_includes/theme_mode_icon.liquid',
     '_includes/ke-ma-site-search.liquid',
     'assets/css/ke-ma-theme.scss', 'assets/css/ke-ma-site-search.css',
     'assets/js/ke-ma-theme-init.js', 'assets/js/ke-ma-site-search.mjs',
-    ...['themes', 'material-lite', 'navbar', 'md-lite-mixins', 'variables', 'sun-arc', 'coastal-media', 'springs', 'transitions', 'ke-ma-assistant', 'ke-ma-cv']
+    ...['themes', 'material-lite', 'navbar', 'md-lite-mixins', 'variables', 'sun-arc', 'coastal-media', 'springs', 'transitions', 'ke-ma-assistant', 'ke-ma-cv', 'ke-ma-reviews']
       .map(name => `_sass/_${name}.scss`),
     'assets/js/theme.js',
     ...['sun-arc', 'sun-arc-math', 'la-jolla-sun', 'site-media', 'media-miniatures', 'coastal-control-art', 'site-motion', 'card-ink']
