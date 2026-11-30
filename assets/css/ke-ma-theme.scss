@@ -79,9 +79,14 @@ body {
 .native-format { display: flex; align-items: center; padding: 3px; border-radius: 99px; background: var(--global-surface-container-color); }
 .native-format a { padding: 4px 10px; border-radius: inherit; text-decoration: none; font-size: .83rem; font-weight: 630; }
 .native-format [aria-current='page'] { background: var(--md-lite-tonal); color: var(--md-lite-on-tonal); }
+.native-hero {
+  --hero-control-height: 2.75rem;
+  --hero-corner-radius: calc(var(--hero-control-height) / 2);
+}
 .native-hero h1, .native-section h2 { font-family: var(--font-display); }
 .native-portrait { background: radial-gradient(ellipse at 65% 25%, var(--accent-soft), var(--surface) 77%); }
 .native-portrait-top { justify-content: flex-end; }
+.native-portrait figcaption { border-radius: var(--hero-corner-radius); }
 .native-portrait-credentials { font-weight: 700; }
 .native-hero :is(.native-summary, .native-portrait-credentials) a {
   color: inherit;
@@ -97,7 +102,6 @@ body {
 }
 .native-views { background: var(--surface); }
 .native-hero-actions {
-  --hero-control-height: 2.75rem;
   column-gap: .75rem;
 
   .native-hero-secondary-actions { gap: .75rem; }
@@ -106,7 +110,7 @@ body {
     min-height: var(--hero-control-height);
     padding: .6rem 1.05rem;
     border-color: var(--global-divider-color);
-    border-radius: calc(var(--hero-control-height) / 2);
+    border-radius: var(--hero-corner-radius);
     background: var(--md-lite-surface-tonal);
     color: var(--global-hover-color);
   }
