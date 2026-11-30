@@ -103,14 +103,12 @@
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--global-card-bg-color) 78%, transparent);
   }
 
-  .native-primary, .native-hero-stat-primary {
+  .native-primary {
     border-color: var(--md-lite-filled);
     background: var(--md-lite-filled);
     box-shadow: var(--md-lite-orange-shadow-1);
     color: var(--md-lite-on-filled);
-  }
 
-  .native-primary {
     &:is(:hover, :focus-visible) {
       border-color: var(--global-primary-fill-hover-color);
       background: var(--global-primary-fill-hover-color);
