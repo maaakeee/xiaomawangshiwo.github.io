@@ -18,12 +18,12 @@
     },
     "hero": {
       "research": {
-        "en": "I study how people interact with AI agents",
-        "zh": "我研究人与 AI 智能体的交互"
+        "en": "I study how interactions between people and AI agents unfold",
+        "zh": "我研究人与 AI 智能体的交互过程"
       },
       "focus": {
-        "en": "I examine how design choices, technical characteristics, individual differences, and social contexts shape how people perceive, accept, and trust AI agent products and services. My work draws on design, social psychology, information systems, and behavioral science.",
-        "zh": "我关注设计选择、技术特性、用户差异和社会情境如何影响人们对 AI 智能体产品与服务的感知、接受与信任。我的研究融合设计学、社会心理学、信息系统与行为科学。"
+        "en": "I study human–computer interaction, user experience, and user behavior in the context of AI. My recent work spans intelligent vehicle cabins, XR, robotics, design education, and AI-enabled health management, among other application areas. I examine how different types of variables, especially design variables, act as stimuli that shape how users perceive, accept, and trust products and services. My work draws on design, psychology, information systems, industrial engineering, and behavioral science.",
+        "zh": "我关注人工智能背景下的人机交互与用户体验以及用户行为，近期关注的应用情境包括但不限于智能座舱、XR、机器人、设计教育、AI健康管理等。我主要探究不同类型的变量，尤其是设计变量，它们作为刺激因素之后，如何影响用户对产品与服务的感知、接受与信任。我的研究融合设计学、心理学、信息系统、工业工程与行为科学。"
       },
       "education": {
         "en": "I earned my PhD in Design at Hunan University under Professor Renke He. With funding from the China Scholarship Council, I spent a year at Politecnico di Milano in Italy as part of a joint doctoral program.",
