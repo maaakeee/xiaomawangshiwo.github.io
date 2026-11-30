@@ -133,6 +133,18 @@ body {
     margin-inline-start: auto;
     border-color: color-mix(in srgb, var(--global-theme-color) 34%, var(--global-divider-color));
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--global-card-bg-color) 78%, transparent);
+
+    &:is(:hover, :focus-visible) {
+      box-shadow: var(--md-lite-orange-shadow-2);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html:not([data-motion='paused']) & {
+        transition: box-shadow 180ms ease, transform var(--spring-confident-duration) var(--spring-confident);
+
+        &:is(:hover, :focus-visible) { transform: translateY(-1px); }
+      }
+    }
   }
 
   .native-primary {
