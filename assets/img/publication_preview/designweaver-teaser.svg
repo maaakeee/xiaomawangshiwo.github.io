@@ -1,4 +1,0 @@
----
-layout: null
----
-{% include figures/designweaver-teaser.svg standalone=true id="dwt-card" %}

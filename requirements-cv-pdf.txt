@@ -1,2 +1,0 @@
-# Reading the published PDF in the source-parity acceptance tests.
-pypdf==6.14.2

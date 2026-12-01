@@ -1,4 +1,0 @@
-*.md text eol=lf
-*.json text eol=lf
-.gitattributes text eol=lf
-*.gz -text

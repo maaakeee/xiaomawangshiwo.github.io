@@ -1,7 +1,0 @@
-title: Ke Ma
-url: https://maaakeee.github.io
-baseurl: /xiaomawangshiwo.github.io
-kramdown:
-  input: GFM
-include:
-  - _pages
