@@ -1,4 +1,4 @@
-import { appendFile, cp, mkdir, mkdtemp, readdir, readFile, realpath, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
@@ -6,6 +6,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const production = process.env.SITE_PRODUCTION === 'true';
+const customDomain = process.env.SITE_CUSTOM_DOMAIN;
+if (customDomain && (!production || new URL(`https://${customDomain}`).hostname !== customDomain)) {
+  throw new Error('SITE_CUSTOM_DOMAIN must be a hostname and requires SITE_PRODUCTION=true.');
+}
+const base = production && !customDomain ? '/xiaomawangshiwo.github.io' : '';
 const configuredEndpoint = process.env.ASSISTANT_ENDPOINT;
 let assistantEndpoint;
 if (configuredEndpoint) {
@@ -91,13 +96,17 @@ for (const [from, to] of files) {
   await cp(path.join(root, from), target, { recursive: true });
 }
 
-if (assistantEndpoint) {
-  await appendFile(path.join(source, '_config.yml'), `\nassistant_endpoint: ${JSON.stringify(assistantEndpoint)}\n`);
-}
 const jekyll = process.env.JEKYLL_BIN || 'jekyll';
 const ruby = process.env.JEKYLL_RUBY;
-const args = ['build', '--safe', '--source', source, '--destination', destination];
-if (!production) args.push('--baseurl', '');
+const args = ['build', '--safe', '--source', source, '--destination', destination, '--baseurl', base];
+const overrides = [];
+if (customDomain) overrides.push(`url: ${JSON.stringify(`https://${customDomain}`)}`);
+if (assistantEndpoint) overrides.push(`assistant_endpoint: ${JSON.stringify(assistantEndpoint)}`);
+if (overrides.length) {
+  const deployConfig = path.join(workspace, 'deploy.yml');
+  await writeFile(deployConfig, `${overrides.join('\n')}\n`);
+  args.push('--config', `${path.join(source, '_config.yml')},${deployConfig}`);
+}
 const build = spawnSync(ruby || jekyll, ruby ? [jekyll, ...args] : args, {
   cwd: source,
   env: { ...process.env, JEKYLL_NO_BUNDLER_REQUIRE: 'true' },
@@ -106,7 +115,6 @@ const build = spawnSync(ruby || jekyll, ruby ? [jekyll, ...args] : args, {
 if (build.error) throw build.error;
 if (build.status !== 0) process.exit(build.status ?? 1);
 
-const base = production ? '/xiaomawangshiwo.github.io' : '';
 const routes = {
   about: 'profile', research: 'research', publications: 'publications', projects: 'projects',
   portfolio: 'projects', teaching: 'teaching', contact: 'contact', cv: 'cv', awards: 'awards', blog: 'news',

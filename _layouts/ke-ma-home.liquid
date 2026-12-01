@@ -21,7 +21,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ profile.hero.focus[locale] | escape }}">
-  <link rel="canonical" href="https://maaakeee.github.io/xiaomawangshiwo.github.io{{ page.url }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
   <link rel="icon" href="{{ mark }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-duh.css' | relative_url }}">
