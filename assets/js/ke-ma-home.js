@@ -1,3 +1,5 @@
+import { initResearchMap } from './ke-ma-research-map.mjs';
+
 const portrait = document.querySelector('.native-portrait');
 const reviewTrigger = document.querySelector('[data-review-open]');
 const reviewDialog = document.querySelector('#native-review-dialog');
@@ -11,6 +13,30 @@ if (reviewTrigger && typeof reviewDialog?.showModal === 'function') {
 
 const views = [...document.querySelectorAll('[data-portrait-mode]')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const portraitSwitch = portrait.querySelector('[data-portrait-switch]');
+
+function showPortrait(photo) {
+  const label = photo === 'casual' ? portraitSwitch.dataset.showFormal : portraitSwitch.dataset.showCasual;
+  portrait.dataset.photo = photo;
+  portraitSwitch.setAttribute('aria-label', label);
+  portraitSwitch.title = label;
+}
+
+function followThemePortrait() {
+  const mode = document.documentElement.dataset.themeMode;
+  showPortrait(mode === 'afternoon' || mode === 'evening' ? 'casual' : 'formal');
+}
+
+portraitSwitch.addEventListener('click', () => {
+  showPortrait(portrait.dataset.photo === 'casual' ? 'formal' : 'casual');
+});
+window.addEventListener('siteThemeChange', followThemePortrait);
+window.addEventListener('siteTimeChange', event => {
+  if (event.detail.committed) followThemePortrait();
+});
+followThemePortrait();
+portraitSwitch.disabled = false;
+
 for (const view of views) {
   view.addEventListener('click', () => {
     portrait.dataset.view = view.dataset.portraitMode;
@@ -27,6 +53,9 @@ portrait.addEventListener('pointerleave', () => {
   portrait.style.removeProperty('--portrait-x');
   portrait.style.removeProperty('--portrait-y');
 });
+
+const researchMap = document.querySelector('[data-research-map]');
+if (researchMap) initResearchMap(researchMap);
 
 const search = document.querySelector('[data-native-publication-search]');
 const groups = [...document.querySelectorAll('.native-publication-group')];

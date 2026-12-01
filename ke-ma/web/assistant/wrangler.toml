@@ -1,0 +1,22 @@
+name = "ke-ma-profile-assistant"
+main = "worker.mjs"
+compatibility_date = "2026-11-28"
+
+[vars]
+SITE_BASE_URL = "https://maaakeee.github.io/xiaomawangshiwo.github.io/"
+ALLOWED_ORIGINS = "https://maaakeee.github.io"
+PER_IP_MINUTE = "4"
+GLOBAL_DAILY_REQUESTS = "60"
+GLOBAL_MONTHLY_REQUESTS = "600"
+MONTHLY_BUDGET_CENTS = "50"
+
+[[durable_objects.bindings]]
+name = "ACADEMIC_QUOTA"
+class_name = "AcademicQuota"
+
+[[migrations]]
+tag = "quota-v1"
+new_sqlite_classes = ["AcademicQuota"]
+
+[observability]
+enabled = true

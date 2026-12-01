@@ -1,6 +1,5 @@
 {% assign search_locale = page.lang | default: 'en' | downcase | slice: 0, 2 %}
 {% assign search_data = site.data.site %}
-{% assign search_sections = 'profile:home,research:research,publications:publications,projects:projects,teaching:teaching,cv:cv,news:news,contact:contact' | split: ',' %}
 {% if search_locale == 'zh' %}
   {% assign search_label = '站内搜索' %}
   {% assign search_prompt = '搜索论文、项目或页面' %}
@@ -35,14 +34,20 @@
   <p class="native-site-search-empty" data-site-search-empty role="status" hidden>{{ search_empty }}</p>
   <ul class="native-site-search-results" data-site-search-results></ul>
   <template data-site-search-index>
-    {% for item in search_sections %}
+    {% for item in page_sections %}
       {% assign search_parts = item | split: ':' %}
       {% assign search_id = search_parts[0] %}
       {% assign search_key = search_parts[1] %}
       {% capture search_terms %}{{ site.data.ke_ma_ui.en[search_key] }} {{ site.data.ke_ma_ui.zh[search_key] }}{% case search_id %}
         {% when 'profile' %} {{ search_data.profile.name.en }} {{ search_data.profile.name.zh }} {{ search_data.profile.affiliation.en }} {{ search_data.profile.affiliation.zh }}
         {% when 'research' %}{% for topic in search_data.research %} {{ topic.title.en }} {{ topic.title.zh }} {{ topic.text.en }} {{ topic.text.zh }}{% endfor %}
-        {% when 'teaching' %}{% for course in search_data.teaching %} {{ course.title.en }} {{ course.title.zh }} {{ course.term }}{% endfor %}
+          {% for context in search_data.researchContexts %} {{ context.title.en }} {{ context.title.zh }} {{ context.question.en }} {{ context.question.zh }}{% endfor %}
+        {% when 'teaching' %}
+          {% for term in search_data.teachingTerms %}
+            {{ term.title.en }} {{ term.title.zh }}
+            {% for course in term.courses %} {{ course.title.en }} {{ course.title.zh }} {{ course.code }} {{ course.groups | join: ' ' }}{% endfor %}
+          {% endfor %}
+          {% for course in search_data.teaching %} {{ course.title.en }} {{ course.title.zh }} {{ course.term }}{% endfor %}
         {% when 'cv' %} curriculum vitae biography awards education 学历 获奖 学术经历
         {% when 'news' %} Blog news updates 新闻 动态 博客
         {% when 'contact' %} {{ search_data.profile.email }} email 邮箱

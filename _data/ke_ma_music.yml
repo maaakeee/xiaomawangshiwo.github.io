@@ -1,0 +1,32 @@
+tracks:
+  charms:
+    title: Charms
+    artist: Abel Korzeniowski
+    file: charms.mp3
+  dawn-of-faith:
+    title: Dawn of Faith
+    artist: Eternal Eclipse
+    file: dawn-of-faith.mp3
+  pov:
+    title: pov
+    artist: Strings From Paris
+    file: pov.mp3
+  bad-behaviour:
+    title: Bad Behaviour
+    artist: Caitlin Yeo
+    file: bad-behaviour.mp3
+  zisa:
+    title: Zisa
+    artist: Power-Haus, Christian Reindl & Lucie Paradis
+    file: zisa.mp3
+  loom:
+    title: Loom
+    artist: Ólafur Arnalds, Reykjavík Recording Orchestra
+    file: loom.mp3
+styles:
+  realistic: charms
+  cosmic: dawn-of-faith
+  field-guide: pov
+  pencil: bad-behaviour
+  paint: zisa
+  thermal: loom

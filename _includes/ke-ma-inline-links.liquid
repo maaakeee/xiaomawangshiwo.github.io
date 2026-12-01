@@ -4,4 +4,9 @@
   {%- capture anchor -%}<a href="{{ link.url | escape }}">{{ label }}</a>{%- endcapture -%}
   {%- assign linked_text = linked_text | replace: label, anchor -%}
 {%- endfor -%}
+{%- for phrase in include.highlights -%}
+  {%- assign highlight = phrase | escape -%}
+  {%- capture span -%}<span class="native-hero-highlight">{{ highlight }}</span>{%- endcapture -%}
+  {%- assign linked_text = linked_text | replace: highlight, span -%}
+{%- endfor -%}
 {{- linked_text -}}

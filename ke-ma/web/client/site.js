@@ -228,7 +228,34 @@ function previewAnswer(data, question, locale) {
   return { answer: text(locale, 'The materials on this website do not provide an answer to that question.', '网站资料中没有提供这个问题的答案。'), sources: [] };
 }
 
+function conversationReply(question, locale) {
+  const phrase = question.normalize('NFKC').trim().toLowerCase()
+    .replaceAll('’', "'").replace(/[!?.。！？~～…]+$/u, '').trim();
+  const introduction = text(locale,
+    'I’m the AI Academic Assistant for Ke Ma’s website.',
+    '我是马可个人主页的 AI 学术助手。');
+  const capabilities = endpoint
+    ? text(locale,
+      'Ask me a general question, or ask about Ke Ma’s research, papers, design projects, teaching, and contact information.',
+      '可以问我通用问题，也可以查询马可的研究、论文、设计项目、教学和联系信息。')
+    : text(locale,
+      'I can help you find Ke Ma’s research, papers, design projects, teaching, and contact information.',
+      '我可以帮你了解马可的研究方向、论文、设计项目和教学，也可以帮你找到她的联系方式。');
+
+  if (/^(?:你好(?:呀|啊)?|您好|嗨|哈喽|早上好|下午好|晚上好|(?:hi|hello|hey)(?: there)?|good (?:morning|afternoon|evening))$/u.test(phrase)) {
+    return text(locale, 'Hello! ', '你好！') + introduction + text(locale, ' How can I help?', '有什么想了解的吗？');
+  }
+  if (/^(?:你叫什么(?:名字)?|你是谁|你的名字(?:是什么)?|介绍一下你自己|请?自我介绍(?:一下)?|who are you|what(?: is|'s) your name|introduce yourself)$/u.test(phrase)) {
+    return introduction + text(locale, ' ', '') + capabilities;
+  }
+  if (/^(?:你(?:能|可以)(?:做什么|回答什么(?:问题)?|帮我什么|帮我做什么)|你会做什么|what can you (?:do|answer|help (?:me )?with)|what (?:questions|topics) can you answer)$/u.test(phrase)) {
+    return capabilities;
+  }
+}
+
 async function ask(question, locale) {
+  const reply = conversationReply(question, locale);
+  if (reply) return { answer: reply, sources: [] };
   if (!endpoint) return previewAnswer(await previewContent(), question, locale);
   const response = await fetch(endpoint, {
     method: 'POST',
@@ -265,7 +292,7 @@ if (dialog) {
       const anchor = document.createElement('a');
       anchor.href = link.href;
       anchor.textContent = source.label;
-      if (singlePage && link.origin === location.origin && link.pathname === location.pathname && link.hash) {
+      if (link.origin === location.origin && link.pathname === location.pathname && link.hash) {
         anchor.addEventListener('click', event => {
           if (followsLink(event)) dialog.close();
         });
@@ -286,7 +313,10 @@ if (dialog) {
     input.value = '';
     send.disabled = true;
     showMessage(question, 'question');
-    const waiting = showMessage(text(locale, 'Looking up website sources…', '正在查找网站资料…'), 'waiting');
+    const waitingText = endpoint
+      ? text(locale, 'Thinking…', '正在思考…')
+      : text(locale, 'Looking up website sources…', '正在查找网站资料…');
+    const waiting = showMessage(waitingText, 'waiting');
     try {
       const result = await ask(question, locale);
       waiting.remove();

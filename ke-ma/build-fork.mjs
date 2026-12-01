@@ -1,10 +1,22 @@
-import { cp, mkdir, mkdtemp, readdir, readFile, realpath, writeFile } from 'node:fs/promises';
+import { appendFile, cp, mkdir, mkdtemp, readdir, readFile, realpath, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const production = process.env.SITE_PRODUCTION === 'true';
+const configuredEndpoint = process.env.ASSISTANT_ENDPOINT;
+let assistantEndpoint;
+if (configuredEndpoint) {
+  const endpoint = new URL(configuredEndpoint);
+  const local = !production && endpoint.protocol === 'http:' && endpoint.hostname === '127.0.0.1';
+  if ((!local && endpoint.protocol !== 'https:') ||
+      endpoint.username || endpoint.password || endpoint.search || endpoint.hash || endpoint.pathname !== '/ask') {
+    throw new Error('ASSISTANT_ENDPOINT must be an HTTPS /ask URL, or a loopback /ask URL for preview.');
+  }
+  assistantEndpoint = endpoint.href;
+}
 const workspace = await mkdtemp(path.join(await realpath(tmpdir()), 'ke-ma-jekyll-'));
 const source = path.join(workspace, 'source');
 const destination = process.env.SITE_OUTPUT ? path.resolve(process.env.SITE_OUTPUT) : path.join(workspace, 'site');
@@ -17,6 +29,10 @@ const files = [
   ['_config.ke-ma.yml', '_config.yml'],
   ['_data/ke_ma_ui.yml', '_data/ke_ma_ui.yml'],
   ['_data/ke_ma_reviews.yml', '_data/ke_ma_reviews.yml'],
+  ['_data/ke_ma_publication_details.yml', '_data/ke_ma_publication_details.yml'],
+  ['_data/ke_ma_publication_metrics.yml', '_data/ke_ma_publication_metrics.yml'],
+  ['_data/ke_ma_publication_figures.json', '_data/ke_ma_publication_figures.json'],
+  ['_data/ke_ma_music.yml', '_data/ke_ma_music.yml'],
   ['_pages/about.md', '_pages/about.md'],
   ['_pages/ke-ma-zh.md', '_pages/ke-ma-zh.md'],
   ['_pages/ke-ma-ai.md', '_pages/ke-ma-ai.md'],
@@ -24,8 +40,12 @@ const files = [
   ['_layouts/ke-ma-ai.liquid', '_layouts/ke-ma-ai.liquid'],
   ['_includes/ke-ma-inline-links.liquid', '_includes/ke-ma-inline-links.liquid'],
   ['_includes/ke-ma-cv.liquid', '_includes/ke-ma-cv.liquid'],
+  ['_includes/ke-ma-teaching.liquid', '_includes/ke-ma-teaching.liquid'],
+  ['_includes/ke-ma-research-map.liquid', '_includes/ke-ma-research-map.liquid'],
   ['_includes/ke-ma-cv-entry.liquid', '_includes/ke-ma-cv-entry.liquid'],
   ['_includes/ke-ma-native-records.liquid', '_includes/ke-ma-native-records.liquid'],
+  ['_includes/ke-ma-publication-row.liquid', '_includes/ke-ma-publication-row.liquid'],
+  ['_includes/ke-ma-publication-indexing.liquid', '_includes/ke-ma-publication-indexing.liquid'],
   ['_includes/ke-ma-assistant.liquid', '_includes/ke-ma-assistant.liquid'],
   ['_includes/ke-ma-reviews.liquid', '_includes/ke-ma-reviews.liquid'],
   ['_sass/_duh.scss', '_sass/_duh.scss'],
@@ -34,7 +54,7 @@ const files = [
     '_includes/ke-ma-site-search.liquid',
     'assets/css/ke-ma-theme.scss', 'assets/css/ke-ma-site-search.css',
     'assets/js/ke-ma-theme-init.js', 'assets/js/ke-ma-site-search.mjs',
-    ...['themes', 'material-lite', 'navbar', 'md-lite-mixins', 'variables', 'sun-arc', 'coastal-media', 'springs', 'transitions', 'ke-ma-assistant', 'ke-ma-cv', 'ke-ma-reviews']
+    ...['themes', 'material-lite', 'navbar', 'md-lite-mixins', 'variables', 'sun-arc', 'coastal-media', 'springs', 'transitions', 'ke-ma-assistant', 'ke-ma-cv', 'ke-ma-reviews', 'ke-ma-publications', 'ke-ma-projects', 'ke-ma-teaching', 'ke-ma-research-map']
       .map(name => `_sass/_${name}.scss`),
     'assets/js/theme.js',
     ...['sun-arc', 'sun-arc-math', 'la-jolla-sun', 'site-media', 'media-miniatures', 'coastal-control-art', 'site-motion', 'card-ink']
@@ -47,6 +67,7 @@ const files = [
   ['assets/css/ke-ma-reading-rail.css', 'assets/css/ke-ma-reading-rail.css'],
   ['assets/css/ke-ma-duh.scss', 'assets/css/ke-ma-duh.scss'],
   ['assets/js/ke-ma-home.js', 'assets/js/ke-ma-home.js'],
+  ['assets/js/ke-ma-research-map.mjs', 'assets/js/ke-ma-research-map.mjs'],
   ['assets/js/ke-ma-city.mjs', 'assets/js/ke-ma-city.mjs'],
   ['assets/js/ke-ma-campus.mjs', 'assets/js/ke-ma-campus.mjs'],
   ['assets/js/ke-ma-entry.js', 'assets/js/ke-ma-entry.js'],
@@ -57,6 +78,7 @@ const files = [
   ['ke-ma/web/content/site.json', 'assets/content.json'],
   ['ke-ma/images', 'assets/ke-ma/images'],
   ['ke-ma/files', 'assets/ke-ma/files'],
+  ['ke-ma/audio', 'assets/ke-ma/audio'],
   ['ke-ma/web/client/site.js', 'assets/ke-ma/site.js'],
   ...['duh-page', 'duh-motion', 'duh-portrait', 'duh-body', 'behaviour', 'duh-viewport', 'bridge', 'motion'].map(name => {
     const file = `assets/js/companion/${name}.mjs`;
@@ -69,7 +91,9 @@ for (const [from, to] of files) {
   await cp(path.join(root, from), target, { recursive: true });
 }
 
-const production = process.env.SITE_PRODUCTION === 'true';
+if (assistantEndpoint) {
+  await appendFile(path.join(source, '_config.yml'), `\nassistant_endpoint: ${JSON.stringify(assistantEndpoint)}\n`);
+}
 const jekyll = process.env.JEKYLL_BIN || 'jekyll';
 const ruby = process.env.JEKYLL_RUBY;
 const args = ['build', '--safe', '--source', source, '--destination', destination];

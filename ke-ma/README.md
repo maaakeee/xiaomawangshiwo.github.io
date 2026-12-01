@@ -14,7 +14,7 @@ python3 -m http.server 4182 --bind 127.0.0.1 --directory /path/from/build
 - [中文](http://127.0.0.1:4182/zh/)
 - [English](http://127.0.0.1:4182/)
 
-右下角挂件沿用 fork 自带的 `duh` 渲染、交互与动作音效。页头太阳图标打开原时间与样式面板，播放键使用程序合成的环境声，音量同时调整环境声和交互音效。上游署名见页面底部。
+右下角挂件沿用 fork 自带的 `duh` 渲染、交互与动作音效。页头太阳图标打开时间与样式面板。各样式的播放曲目在 `_data/ke_ma_music.yml` 配置，音频放在 `ke-ma/audio/`。点击播放后才读取音频，音量同时调整音乐和交互音效。上游署名见页面底部。
 
 ## 页脚城市微缩景观
 
@@ -34,14 +34,33 @@ undefined
 
 </details>
 
-## 首页重庆大学开场
+## 首页未来重庆开场
 
-[开场底图](images/home-campus-entrance.webp)用内置 ImageGen 生成，采用页脚城市图的建筑模型质感和色彩。校园建筑参考了[重庆大学 A 校园建筑与地标](https://www.cqu.edu.cn/zjzd/gyzd/jz_db/3.htm)和[七七抗战大礼堂的修缮资料](https://news.cqu.edu.cn/info/1002/1063291.htm)。「重庆设计之都」和「重庆大学」以页面文字叠加，校园行人在浏览器里绘制。新打开或刷新首页时先显示开场。点按场景任意位置或用键盘按下进入按钮，可继续访问链接指向的资料。同一标签页内的章节或语言切换、从 AI 版返回，以及浏览器前进、后退时直接显示资料。
+横版与竖版底图由内置 ImageGen 生成，分别用于桌面和平板、手机。「重庆设计之都」和「重庆大学」是随画面定位的网页文字。Canvas 绘制低空飞行器、火箭尾焰，以及沿广场路径走动的行人和双足机器人。重新打开或刷新首页可看开场，点按画面或用键盘进入后会继续访问原链接的章节。系统减少动态效果与站内暂停设置也适用于开场。
+
+- [横版底图](images/home-future-chongqing-wide.webp)
+- [竖版底图](images/home-future-chongqing-portrait.webp)
 
 <details>
-<summary>开场底图生成提示词</summary>
+<summary>ImageGen 提示词</summary>
 
-Edit the campus panorama in image 2 into an original stylized scale-model artwork for a personal website entrance. Image 1 (the city footer) is the definitive visual style and camera reference, not a content source: match its shallow-elevated panning view, compressed architectural elevation, pastel teal glazing, warm ivory concrete, clay beige, soft warm taupe sky haze, muted sage geometric little trees, cast-resin model surfaces and evenly diffused studio lighting. Image 2 is the content reference only: Chongqing University A Campus double stone posts and campus walkway, low ochre hall with a tiled gray roof, a few modern academic buildings; do not preserve its close framing, photoreal foliage, large detailed people or dramatic contrast. Pull the camera significantly back and up to the same scale as image 1. Render tiny discrete scale-model students in muted green, teal and burnt orange with backpacks and a few little bicycles, all far smaller than the two stone gate posts. They should read as simple figurines with no facial details. Use fewer, smaller stylized trees so pale facades and low university buildings are clearly visible. University structures spread out in a continuous, believable miniature campus street. Put the recognizable double gate and slate-gray roof hall in the central third so they remain visible on phone. Keep center path and a near, horizontal connected light-stone pedestrian sidewalk clear across the bottom 12-17 percent for separately animated students. Balance across a 3:1 horizontal panorama. Use a softly hazy plain light warm ivory sky, marginally lighter than the buildings, no hills, no water, no gritty shadows, no camera lens effects, no high-gloss realism, no added car traffic, no text or glyphs, no logo, no floating base or borders. Match image 1 strongly enough to look like the same architectural scale model set, with campus as the subject.
+两版使用以下场景描述，并分别追加横版或竖版构图。
+
+```text
+Use case: stylized-concept. Asset for a full-viewport opening animation on a Chongqing-based design researcher's academic website. One coherent architecture visualization of an optimistic near-future Chongqing at blue hour, anchored in the steep river valley and terraced hills. Build a layered skyline with sleek towers, a campus forecourt, and a few everyday people wearing believable XR visors interacting with a compact, friendly service robot. One silver reusable orbital rocket lifting off in the distance with a bright amber exhaust plume, separate small civilian eVTOL or quadcopter traffic, and one rooftop landing pad suggest a low-altitude urban economy. Cinematic, sophisticated architectural concept art with real-looking materials, elegant navy, ultramarine, soft cyan lights and restrained warm orange illumination. Atmospheric river fog and strong visual depth. Optimistic, luminous and legible, a world that feels like a functioning city. No warfare, celebrity, branding, letters, text, logos, watermarks or graphic UI. The campus entrance and design district tower each need one clear, wide blank sign surface to receive exact Chinese type later.
+```
+
+**横版构图**
+
+```text
+Very wide landscape, 16:9 panoramic composition. Camera is beside the pedestrian plaza, looking across the city rather than down from the sky. Put the upper face of the most prominent tall glass design tower LEFT of center, visible against the sky, with a blank dark rectangular sign panel inset horizontally around the high floors, facing camera. Put a distinct university entrance RIGHT of center at street level, with a broad, horizontally front-facing stone lintel over a walk-through gate. Pale modern university walls, warm amber campus lights, clearly visible architectural entrance. Populate the middle/left foreground with a few walkers in XR visors and a robot. Place the launch rocket in the upper right corner near the smaller skyline, away from the tower face, and give it plenty of sky. A few drone silhouettes further back. Strong asymmetrical composition, nuanced reflections, preserve some calmer dark space at the bottom center for a button.
+```
+
+**竖版构图**
+
+```text
+Portrait 9:16 composition intended to remain readable on a phone. Look up gently from a walkable campus plaza with 2–4 clearly visible small people in XR visors and one compact silver service robot. Layer a tall glass tower behind and left, with a dark wide blank rectangular horizontal sign on a clean front-facing high facade at one-third of the way down the portrait frame. Put a broad pale-stone university gate in the middle-lower area, architecture distinctly unlike the glass tower, with a clear horizontal blank sign above the opening. Place the flying reusable rocket with amber plume in the upper right against restrained luminous navy sky. Include a couple of small civil drones further away. Keep the most important buildings and people readable with generous breathing room; the entire art should almost fill a dark mobile screen. Leave quieter dark pavement along the bottom for a small interface button.
+```
 
 </details>
 

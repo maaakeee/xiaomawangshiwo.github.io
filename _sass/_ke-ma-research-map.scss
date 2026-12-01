@@ -1,0 +1,324 @@
+.native-research-explorer {
+  display: grid;
+  grid-template-areas: 'map' 'context';
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding-block: .15rem 1rem;
+
+  @media (min-width: 52rem) {
+    grid-template-columns: minmax(15rem, .72fr) minmax(0, 1.35fr);
+    grid-template-areas: 'context map';
+  }
+}
+
+.native-research-reading {
+  grid-area: context;
+  min-inline-size: 0;
+  padding-inline-start: 1.05rem;
+  border-inline-start: 2px solid var(--global-divider-color);
+}
+
+.native-research-context-label {
+  margin: 0 0 .65rem;
+  color: var(--global-hover-color);
+  font-size: .82rem;
+  font-weight: 680;
+}
+
+.native-research-contexts { min-block-size: 9rem; }
+
+.native-research-context {
+  h3 {
+    margin: 0 0 .65rem;
+    color: var(--global-text-color);
+    font: 630 clamp(1.45rem, 2.8vw, 2.2rem) / 1.2 var(--font-display);
+    text-wrap: pretty;
+  }
+
+  p {
+    max-inline-size: 37ch;
+    margin: 0;
+    color: var(--global-text-color-light);
+    font-size: clamp(.95rem, 1.35vw, 1.06rem);
+    line-height: 1.65;
+  }
+}
+
+.native-research-instruction {
+  margin: .4rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: .79rem;
+}
+
+.native-research-orbit {
+  --map-aspect: 1.52;
+  --map-signal: var(--global-theme-color);
+  --map-echo: #3b8990;
+  --map-grid: color-mix(in srgb, var(--map-signal) 20%, transparent);
+  position: relative;
+  isolation: isolate;
+  grid-area: map;
+  min-inline-size: 0;
+  container-type: inline-size;
+  aspect-ratio: var(--map-aspect);
+  border: 1px solid var(--global-divider-color);
+  border-radius: var(--md-lite-shape-lg);
+  background:
+    radial-gradient(ellipse at 30% 16%, color-mix(in srgb, var(--map-signal) 8%, transparent), transparent 67%),
+    radial-gradient(ellipse at 72% 84%, color-mix(in srgb, var(--map-echo) 11%, transparent), transparent 61%),
+    var(--global-surface-container-low-color);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: radial-gradient(circle, var(--map-grid) .7px, transparent .8px) center / 1.2rem 1.2rem;
+    mask-image: radial-gradient(ellipse, #0000 12%, #000a 64%, #0000 93%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 38rem) { --map-aspect: 1.05; }
+}
+
+html[data-theme='dark'] .native-research-orbit { --map-echo: #82c1c6; }
+
+.native-research-field {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--map-signal);
+  pointer-events: none;
+}
+
+.native-research-orbit[data-field-ready] .native-research-path { display: none; }
+
+.native-research-legend {
+  position: absolute;
+  inset: auto .6rem .8rem;
+  display: flex;
+  justify-content: center;
+  gap: .45rem 1rem;
+  color: var(--global-text-color-light);
+  font-size: clamp(.64rem, 1vw, .75rem);
+  line-height: 1.25;
+  pointer-events: none;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+  }
+
+  span::before {
+    content: '';
+    inline-size: .85em;
+    block-size: 2px;
+    border-radius: 2px;
+    background: var(--map-signal);
+  }
+
+  span + span::before { background: var(--map-echo); }
+}
+
+.native-research-core {
+  position: absolute;
+  z-index: 1;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: .6rem;
+  inline-size: min(43%, 14rem);
+  padding: clamp(.65rem, 1.6vw, 1.1rem) .55rem;
+  border: 1px solid color-mix(in srgb, var(--map-signal) 32%, var(--global-divider-color));
+  border-radius: var(--md-lite-shape-lg);
+  background: var(--global-surface-color);
+  box-shadow: 0 .45rem 1.4rem var(--global-shadow-color), 0 0 0 5px color-mix(in srgb, var(--map-signal) 7%, transparent);
+  color: var(--global-text-color);
+  text-align: center;
+
+  strong {
+    font-size: clamp(.82rem, 1.45vw, 1.12rem);
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+}
+
+.native-research-axis {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: clamp(.2rem, .85vw, .65rem);
+  color: var(--md-lite-on-tonal);
+  font-size: clamp(.65rem, 1.2vw, .87rem);
+  font-weight: 650;
+
+  > span:not(.native-research-axis-arrow) {
+    display: grid;
+    place-items: center;
+    min-inline-size: 1.5rem;
+    padding: .24rem .42rem;
+    border-radius: var(--md-lite-shape-full);
+    background: var(--md-lite-tonal);
+  }
+
+  > span:last-child {
+    background: color-mix(in srgb, var(--map-echo) 18%, var(--global-surface-color));
+    color: var(--global-text-color);
+  }
+}
+
+.native-research-axis-arrow { color: var(--global-hover-color); font-size: 1.1rem; }
+
+@container (max-width: 19rem) {
+  .native-research-axis {
+    gap: .12rem;
+    font-size: .6rem;
+
+    > span:not(.native-research-axis-arrow) { padding-inline: .16rem; }
+  }
+
+  .native-research-axis-arrow { font-size: .85rem; }
+}
+
+
+.native-research-branches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    --dx: calc(var(--x) - 50);
+    --dy: calc((var(--y) - 50) / var(--map-aspect));
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  [data-research-branch='cockpit'] { --x: 50; --y: 15; }
+  [data-research-branch='xr'] { --x: 82; --y: 34; }
+  [data-research-branch='robots'] { --x: 74; --y: 81; }
+  [data-research-branch='education'] { --x: 26; --y: 81; }
+  [data-research-branch='health'] { --x: 18; --y: 34; }
+
+  @container (max-width: 35rem) {
+    [data-research-branch='xr'] { --x: 83; --y: 26; }
+    [data-research-branch='health'] { --x: 17; --y: 26; }
+  }
+
+  @container (max-width: 22rem) {
+    :is([data-research-branch='xr'], [data-research-branch='health']) { --y: 19; }
+  }
+
+  button {
+    position: absolute;
+    z-index: 2;
+    inset: calc(var(--y) * 1%) auto auto calc(var(--x) * 1%);
+    translate: -50% -50%;
+    inline-size: min(29%, 9rem);
+    min-block-size: 2.75rem;
+    padding: .43rem .32rem;
+    border: 1px solid color-mix(in srgb, var(--global-theme-color) 33%, var(--global-divider-color));
+    border-radius: var(--md-lite-shape-md);
+    background: var(--global-surface-color);
+    color: var(--global-text-color);
+    font-size: clamp(.72rem, 1.25vw, .96rem);
+    font-weight: 635;
+    line-height: 1.15;
+    text-wrap: balance;
+    cursor: pointer;
+    pointer-events: auto;
+
+    &:focus-visible {
+      background: var(--md-lite-tonal);
+      color: var(--md-lite-on-tonal);
+      outline: var(--md-lite-focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--md-lite-tonal);
+        color: var(--md-lite-on-tonal);
+      }
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--global-theme-color);
+      background: var(--md-lite-tonal);
+      color: var(--md-lite-on-tonal);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--map-signal) 13%, transparent);
+    }
+  }
+}
+
+.native-research-path {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: calc(hypot(var(--dx), var(--dy)) * 1%);
+  block-size: 1px;
+  transform-origin: left center;
+  rotate: atan2(var(--dy), var(--dx));
+  color: var(--global-theme-color);
+  background: color-mix(in srgb, currentColor 32%, transparent);
+  pointer-events: none;
+
+  li:has(> button:is(:focus-visible, [aria-pressed='true'])) > & {
+    block-size: 2px;
+    background: currentColor;
+  }
+
+  @media (hover: hover) {
+    li:has(> button:hover) > & {
+      block-size: 2px;
+      background: currentColor;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='paused']) {
+    .native-research-branches button {
+      transition:
+        translate 220ms var(--spring-confident),
+        background-color 180ms var(--md-lite-easing-standard),
+        border-color 180ms var(--md-lite-easing-standard);
+
+      &:focus-visible { translate: -50% calc(-50% - 2px); }
+
+      @media (hover: hover) {
+        &:hover { translate: -50% calc(-50% - 2px); }
+      }
+    }
+
+    .native-research-path {
+      transition: background-color 180ms var(--md-lite-easing-standard);
+    }
+
+    .native-research-context:not([hidden]) {
+      animation: research-context-reveal 320ms var(--spring-confident) both;
+    }
+  }
+}
+
+@keyframes research-context-reveal {
+  from { translate: 0 5px; opacity: .55; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+.native-research-themes {
+  margin-block-start: 1.35rem;
+  border-block: 1px solid var(--global-divider-color);
+
+  summary {
+    padding-block: .68rem;
+    color: var(--global-hover-color);
+    font-size: .91rem;
+    font-weight: 630;
+    cursor: pointer;
+  }
+
+  .native-grid { padding-block-end: .9rem; }
+}

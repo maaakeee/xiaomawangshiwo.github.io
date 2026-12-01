@@ -1,10 +1,12 @@
 {% assign assistant = ui.assistant %}
+{% assign assistant_notice = assistant.notice %}
+{% if site.assistant_endpoint %}{% assign assistant_notice = assistant.connected_notice %}{% endif %}
 <dialog class="assistant-dialog" aria-labelledby="assistant-title" aria-describedby="assistant-notice">
   <header class="dialog-header">
     <span class="assistant-mark" aria-hidden="true">✦</span>
     <div>
       <h2 id="assistant-title">{{ assistant.title | escape }}</h2>
-      <p id="assistant-notice" class="dialog-notice">{{ assistant.notice | escape }}</p>
+      <p id="assistant-notice" class="dialog-notice">{{ assistant_notice | escape }}</p>
     </div>
     <button class="assistant-close" type="button" data-close-dialog aria-label="{{ assistant.close | escape }}">×</button>
   </header>

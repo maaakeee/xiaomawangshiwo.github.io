@@ -1,0 +1,40 @@
+<div class="native-research-explorer" data-research-map>
+  <div class="native-research-orbit">
+    <canvas class="native-research-field" aria-hidden="true"></canvas>
+    <div class="native-research-core">
+      <div class="native-research-axis" aria-hidden="true">
+        <span>{{ ui.research_human | escape }}</span>
+        <span class="native-research-axis-arrow">↔</span>
+        <span>{{ ui.research_machine | escape }}</span>
+      </div>
+      <strong>{{ ui.research_process | escape }}</strong>
+    </div>
+    <ul class="native-research-branches" aria-label="{{ ui.research_contexts | escape }}">
+      {% for context in data.researchContexts %}
+        <li data-research-branch="{{ context.id | escape }}">
+          <span class="native-research-path" aria-hidden="true"></span>
+          <button type="button" data-research-select="{{ context.id | escape }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="research-context-{{ context.id | escape }}">{{ context.title[locale] | escape }}</button>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="native-research-legend">
+      <span>{{ ui.research_action | escape }}</span>
+      <span>{{ ui.research_feedback | escape }}</span>
+    </div>
+  </div>
+  <div class="native-research-reading">
+    <p class="native-research-context-label">{{ ui.research_contexts | escape }}</p>
+    <div class="native-research-contexts" aria-live="polite" aria-atomic="true">
+      {% for context in data.researchContexts %}
+        <section class="native-research-context" data-research-panel="{{ context.id | escape }}"
+          id="research-context-{{ context.id | escape }}"{% unless forloop.first %} hidden{% endunless %}>
+          <h3>{{ context.title[locale] | escape }}</h3>
+          <p>{{ context.question[locale] | escape }}</p>
+        </section>
+      {% endfor %}
+    </div>
+    <p class="native-research-instruction">{{ ui.research_pick_context | escape }}</p>
+  </div>
+</div>

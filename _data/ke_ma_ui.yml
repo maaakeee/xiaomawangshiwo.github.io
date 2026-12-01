@@ -1,11 +1,25 @@
 en:
   home: About
   research: Research
+  research_heading: Research areas
+  research_contexts: Application contexts
+  research_process: Human–machine interaction
+  research_human: Human
+  research_machine: Machine
+  research_action: User action
+  research_feedback: System feedback
+  research_pick_context: Select a context in the diagram to explore a research question.
+  research_themes: Research themes and methods
   publications: Publications
+  publication_groups:
+    journal: Journal articles
+    conference: Conference papers
+    patent: Patents
+    working: Papers in progress
   projects: Projects
   teaching: Teaching
   cv: CV
-  contact: Contact
+  contact: Contact me
   hero_icons: A person and a robot waving to each other
   hero_publication_count: Publications
   hero_review_count: Reviewer for SCI-, SSCI-, and AHCI-indexed journals
@@ -21,22 +35,37 @@ en:
   projects_cta: Explore projects
   portrait: Portrait
   portrait_depth: Depth view
+  portrait_show_casual: Switch to casual photo
+  portrait_show_formal: Switch to formal portrait
   teaching_section: Teaching and mentoring
+  teaching_experience: Other teaching experience
+  teaching_levels:
+    undergraduate: Undergraduate
+    graduate: Graduate
+  teaching_roles:
+    lead: Lead instructor
+    support: Supporting instructor
+    lead_support: Lead and supporting instruction
+  teaching_weeks: Teaching weeks
+  teaching_code: Course code
+  teaching_groups: Class groups
+  teaching_separator: ", "
   academic: Academic experience
   cv_sections: Sections
-  cv_summary: Professional summary
   cv_education: Education
   cv_exchanges: Visiting study and exchange
-  cv_appointments: Academic appointments
+  cv_appointments: Professional experience
   cv_awards: Honors and awards
   cv_current: Present
   cv_present: Present
   research_projects: Research projects
   news: Recent activity
+  news_nav: Blog
+  news_event_source: Forum recap
   campus_city: Chongqing, City of Design
   campus_university: Chongqing University
   campus_enter: Enter homepage
-  contact_note: For questions about my research or potential collaborations, please get in touch.
+  contact_note: Get in touch to discuss human–computer interaction, design research, or design practice.
   chinese_cv: Chinese CV
   english_cv: English CV
   publication_search: Search by title, author, venue or year
@@ -46,6 +75,7 @@ en:
   assistant:
     title: AI Academic Assistant
     notice: Preview · Answers are matched to this website’s public content.
+    connected_notice: Ask about Ke Ma’s work or any other topic.
     close: Close assistant
     conversation: Conversation
     question: Your question
@@ -58,11 +88,25 @@ en:
 zh:
   home: 关于
   research: 研究
+  research_heading: 研究方向
+  research_contexts: 应用情境
+  research_process: 人机交互过程
+  research_human: 人
+  research_machine: 机
+  research_action: 用户行动
+  research_feedback: 系统反馈
+  research_pick_context: 选择图中的情境，查看对应的研究问题。
+  research_themes: 研究议题与方法
   publications: 学术成果
+  publication_groups:
+    journal: 期刊论文
+    conference: 会议论文
+    patent: 专利
+    working: 进展中的论文
   projects: 设计项目
   teaching: 教学
   cv: 简历
-  contact: 联系
+  contact: 联系我
   hero_icons: 互相招手的微缩人物和机器人
   hero_publication_count: 出版物
   hero_review_count: 担任 10 余种 SCI、SSCI、AHCI 期刊的审稿人
@@ -78,10 +122,23 @@ zh:
   projects_cta: 浏览设计项目
   portrait: 肖像
   portrait_depth: 立体肖像
+  portrait_show_casual: 切换到生活照
+  portrait_show_formal: 切换到正式照
   teaching_section: 课程与教学
+  teaching_experience: 其他教学经历
+  teaching_levels:
+    undergraduate: 本科
+    graduate: 研究生
+  teaching_roles:
+    lead: 主讲
+    support: 辅讲
+    lead_support: 主讲 / 辅讲
+  teaching_weeks: 教学周次
+  teaching_code: 课程号
+  teaching_groups: 教学班号
+  teaching_separator: "、"
   academic: 学术经历
   cv_sections: 简历目录
-  cv_summary: 职业简介
   cv_education: 教育经历
   cv_exchanges: 访学与交流
   cv_appointments: 任职经历
@@ -90,10 +147,12 @@ zh:
   cv_present: 至今
   research_projects: 研究项目
   news: 近期动态
+  news_nav: 动态
+  news_event_source: 论坛报道
   campus_city: 重庆设计之都
   campus_university: 重庆大学
   campus_enter: 进入主页
-  contact_note: 欢迎就人机交互、适老技术和设计研究联系交流。
+  contact_note: 欢迎就人机交互、设计研究和设计实践联系交流。
   chinese_cv: 中文简历
   english_cv: 英文简历
   publication_search: 按标题、作者、来源或年份搜索
@@ -103,6 +162,7 @@ zh:
   assistant:
     title: AI 学术助手
     notice: 预览模式 · 按本站公开资料匹配回答。
+    connected_notice: 可以问马可的研究，也可以问其他话题。
     close: 关闭学术助手
     conversation: 对话
     question: 你的问题

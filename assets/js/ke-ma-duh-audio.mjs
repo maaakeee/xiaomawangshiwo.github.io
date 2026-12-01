@@ -2,9 +2,12 @@ import { createGestureFoley } from './sound/gesture-foley.mjs';
 
 const effects = document.querySelector('[data-effects-toggle]');
 const transport = document.querySelector('[data-sound-toggle]');
+const music = document.querySelector('[data-style-music]');
+const tracks = new Map([...document.querySelectorAll('[data-music-style]')].map(({ dataset }) => [dataset.musicStyle, dataset]));
+const art = window.siteArt;
 const muted = new URLSearchParams(location.search).get('sound') === '0';
 const zh = document.documentElement.lang === 'zh-CN';
-const roomTitle = zh ? '静室环境声' : 'Room tone';
+const trackForStyle = () => tracks.get(art.publicId(art.look)) ?? tracks.get('realistic');
 const readPreference = key => {
   try { return localStorage.getItem(key); } catch { return null; }
 };
@@ -17,16 +20,16 @@ let effectsOn = !muted && readPreference('ke-ma-effects') !== 'off';
 let context;
 let master;
 let foley;
-let ambience;
-let wantsMusic = false;
+let track = trackForStyle();
+music.volume = volume;
 
 function reflect() {
+  const musicOn = !music.paused;
   effects.setAttribute('aria-checked', String(effectsOn));
-  transport.setAttribute('aria-pressed', String(wantsMusic));
-  transport.setAttribute('aria-label', wantsMusic
-    ? (zh ? '暂停环境声' : 'Pause ambience')
-    : (zh ? '播放环境声' : 'Play ambience'));
-  window.dispatchEvent(new CustomEvent('siteSoundChange', { detail: { volume, effectsOn, musicOn: wantsMusic } }));
+  transport.setAttribute('aria-pressed', String(musicOn));
+  const action = musicOn ? (zh ? '暂停' : 'Pause') : (zh ? '播放' : 'Play');
+  transport.setAttribute('aria-label', `${action} ${track.recording}`);
+  window.dispatchEvent(new CustomEvent('siteSoundChange', { detail: { volume, effectsOn, musicOn } }));
 }
 
 function audio() {
@@ -44,57 +47,40 @@ function audio() {
   return context;
 }
 
-function startAmbience() {
-  const buffer = context.createBuffer(1, context.sampleRate * 5, context.sampleRate);
-  const samples = buffer.getChannelData(0);
-  let drift = 0;
-  for (let i = 0; i < samples.length; i++) {
-    drift = .993 * drift + .007 * (Math.random() * 2 - 1);
-    const edge = Math.min(1, i / 2048, (samples.length - 1 - i) / 2048);
-    samples[i] = edge * (drift * .85 + (Math.random() * 2 - 1) * .025);
-  }
-  const source = context.createBufferSource();
-  source.buffer = buffer;
-  source.loop = true;
-  const filter = context.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 1020;
-  const level = context.createGain();
-  level.gain.value = 0;
-  level.gain.setTargetAtTime(.7, context.currentTime, .17);
-  source.connect(filter).connect(level).connect(master);
-  source.addEventListener('ended', () => {
-    source.disconnect();
-    filter.disconnect();
-    level.disconnect();
-  }, { once: true });
-  source.start();
-  ambience = { source, level };
+function playMusic() {
+  if (music.getAttribute('src') !== track.src) music.src = track.src;
+  else if (music.error) music.load();
+  void music.play().catch(reflect);
+  reflect();
 }
 
-transport.addEventListener('click', async () => {
-  wantsMusic = !wantsMusic;
-  reflect();
-  if (!wantsMusic) {
-    if (ambience) {
-      ambience.level.gain.setTargetAtTime(0, context.currentTime, .045);
-      ambience.source.stop(context.currentTime + .18);
-      ambience = undefined;
+transport.addEventListener('click', () => {
+  if (muted) return;
+  if (music.paused) playMusic();
+  else music.pause();
+});
+
+window.addEventListener('siteArtChange', () => {
+  const next = trackForStyle();
+  if (next.src === track.src) return;
+  const wasPlaying = !music.paused;
+  track = next;
+  if (wasPlaying) {
+    playMusic();
+  } else {
+    if (music.hasAttribute('src')) {
+      music.removeAttribute('src');
+      music.load();
     }
-    return;
-  }
-  try {
-    const current = audio();
-    if (!current) throw Error('Web Audio unavailable');
-    await current.resume();
-    if (wantsMusic && !ambience) startAmbience();
-  } catch {
-    wantsMusic = false;
     reflect();
   }
 });
 
+for (const event of ['play', 'pause', 'error']) music.addEventListener(event, reflect);
+window.addEventListener('pagehide', () => music.pause());
+
 effects.addEventListener('click', () => {
+  if (muted) return;
   effectsOn = !effectsOn;
   writePreference('ke-ma-effects', effectsOn ? 'on' : 'off');
   if (!effectsOn) foley?.quiet();
@@ -102,10 +88,17 @@ effects.addEventListener('click', () => {
 });
 
 window.siteSound = {
-  evidence: () => ({ volume, effectsOn, musicOn: wantsMusic, recordTitle: roomTitle }),
+  evidence: () => ({
+    volume,
+    effectsOn,
+    musicOn: !music.paused,
+    recordTitle: track.recording,
+    recordArtist: track.artist,
+  }),
   setVolume(value) {
     if (!Number.isFinite(value)) return;
     volume = Math.max(0, Math.min(1, value));
+    music.volume = volume;
     writePreference('ke-ma-volume', volume);
     if (master) master.gain.setTargetAtTime(volume, context.currentTime, .04);
     reflect();

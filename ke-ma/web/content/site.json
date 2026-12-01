@@ -29,6 +29,18 @@
         "en": "I earned my PhD in Design at Hunan University under Professor Renke He. With funding from the China Scholarship Council, I spent a year at Politecnico di Milano in Italy as part of a joint doctoral program.",
         "zh": "我在湖南大学获得设计学博士学位，师从何人可教授，并获国家留学基金委资助赴意大利米兰理工大学进行为期一年的博士联合培养。"
       },
+      "highlights": {
+        "en": {
+          "focus": ["design variables", "perceive, accept, and trust"],
+          "education": ["joint doctoral program"],
+          "credentials": ["PhD in Design", "Lecturer", "Deputy Director"]
+        },
+        "zh": {
+          "focus": ["设计变量", "感知、接受与信任"],
+          "education": ["博士联合培养"],
+          "credentials": ["设计学博士", "讲师", "副主任"]
+        }
+      },
       "educationLinks": [
         {
           "label": { "en": "Hunan University", "zh": "湖南大学" },
@@ -53,6 +65,10 @@
           "url": "https://www.cqu.edu.cn/"
         }
       ],
+      "deputyDirectorLink": {
+        "label": { "en": "Deputy Director", "zh": "副主任" },
+        "url": "https://mp.weixin.qq.com/s/Ag2DnVgq92sR7xtnRpf7Cw"
+      },
       "credentials": {
         "en": [
           "PhD in Design",
@@ -72,7 +88,8 @@
     },
     "photo": {
       "en": "images/LeNS.png",
-      "zh": "images/8G4A1370x.jpg"
+      "zh": "images/8G4A1370x.jpg",
+      "casual": "images/ke-ma-casual-portrait.webp"
     },
     "cv": {
       "en": "files/Ke Ma_CV.pdf",
@@ -112,6 +129,13 @@
           "zh": "ResearchGate"
         },
         "url": "https://www.researchgate.net/profile/Ke-Ma-23"
+      },
+      {
+        "label": {
+          "en": "LinkedIn",
+          "zh": "LinkedIn"
+        },
+        "url": "https://www.linkedin.com/in/ke-ma-4883bb113/"
       }
     ]
   },
@@ -122,6 +146,37 @@
       "我在湖南大学获得设计学博士学位，师从何人可教授。博士期间获国家留学基金委资助，赴意大利米兰理工大学联合培养一年。"
     ],
     "news": [
+      {
+        "date": "2026-10-22",
+        "title": {
+          "en": "Young Scholars Dialogue at the 2026 World Science and Technology Development Forum",
+          "zh": "2026 世界科技与发展论坛 · 青年学者对话"
+        },
+        "event": {
+          "en": "Designing the Future: Shaping the Next Generation of Industries and Experiences",
+          "zh": "「设计驱动未来：塑造下一代产业与体验」平行论坛"
+        },
+        "role": {
+          "en": "Panelist",
+          "zh": "对话嘉宾"
+        },
+        "venue": {
+          "en": "Chongqing Science Hall",
+          "zh": "重庆科学会堂"
+        },
+        "text": "我参与了论坛的青年学者对话。我们讨论了 AI 如何改变设计师的角色、设计教育如何回应技术变化，以及博士研究如何与产业实践衔接。",
+        "textEn": "I joined the panel to discuss how AI is changing the role of designers, how design education can respond, and how doctoral research can engage with industry practice.",
+        "image": {
+          "path": "images/2026-10-22-young-scholars-dialogue.webp",
+          "width": 960,
+          "height": 640,
+          "alt": {
+            "en": "Ke Ma speaking during the Young Scholars Dialogue in Chongqing",
+            "zh": "马可在重庆科学会堂的青年学者对话环节发言"
+          }
+        },
+        "url": "https://www.scfai.edu.cn/info/1125/262704.htm"
+      },
       {
         "date": "2026-05-16",
         "text": "重庆大学艺术学院发布与上汽设计中心的联合工作坊通知，我是「智能座舱交互与服务设计」校内指导导师之一。",
@@ -237,7 +292,7 @@
       "date": "2016",
       "school": {
         "en": "Shih Chien University",
-        "zh": "台湾实践大学"
+        "zh": "中国台湾实践大学"
       },
       "detail": {
         "en": "Academic exchange in product design at the College of Design during the master’s program.",
@@ -251,7 +306,7 @@
         "zh": "产品设计交流访问"
       },
       "location": {
-        "en": "Taiwan",
+        "en": "Taiwan, China",
         "zh": "台湾"
       },
       "unit": {
@@ -330,6 +385,82 @@
       },
       "startDate": "2025-11",
       "current": true
+    },
+    {
+      "title": {
+        "en": "Product Designer (Intern)",
+        "zh": "产品设计师（实习）"
+      },
+      "institution": {
+        "en": "TCL",
+        "zh": "TCL"
+      },
+      "location": {
+        "en": "Shenzhen, China",
+        "zh": "深圳"
+      },
+      "unit": {
+        "en": "Industrial Design Center",
+        "zh": "工业设计中心"
+      },
+      "period": "2014.01–2014.06"
+    }
+  ],
+  "researchContexts": [
+    {
+      "id": "cockpit",
+      "title": {
+        "en": "Smart cockpits",
+        "zh": "智能座舱"
+      },
+      "question": {
+        "en": "How can an in-vehicle agent time its prompts and feedback so drivers and passengers can understand what it is doing and decide when to trust it?",
+        "zh": "车载智能体何时提示、如何反馈，才能让驾驶员和乘客理解它的行为，并判断何时可以信任它？"
+      }
+    },
+    {
+      "id": "xr",
+      "title": {
+        "en": "XR",
+        "zh": "XR"
+      },
+      "question": {
+        "en": "How do the way an agent appears in extended reality and the spatial feedback it provides shape understanding, immersion, and trust?",
+        "zh": "在扩展现实中，智能体的呈现方式和空间反馈如何影响用户的理解、沉浸感与信任？"
+      }
+    },
+    {
+      "id": "robots",
+      "title": {
+        "en": "Robots",
+        "zh": "机器人"
+      },
+      "question": {
+        "en": "How do a robot’s words, movements, and responses communicate its intent and shape people’s acceptance of its behavior?",
+        "zh": "机器人的语言、动作和回应如何表达意图，又如何影响人们对它的行为的理解与接受？"
+      }
+    },
+    {
+      "id": "education",
+      "title": {
+        "en": "Design education",
+        "zh": "设计教育"
+      },
+      "question": {
+        "en": "When AI is part of design education, what kinds of feedback help students understand the design process and develop their own judgment?",
+        "zh": "当 AI 参与设计学习，怎样的反馈能帮助学生理解设计过程，并形成自己的设计判断？"
+      }
+    },
+    {
+      "id": "health",
+      "title": {
+        "en": "AI health management",
+        "zh": "AI 健康管理"
+      },
+      "question": {
+        "en": "How do the explanations and feedback in AI health tools shape whether users understand, trust, and continue using them?",
+        "zh": "AI 健康管理工具的解释和反馈设计，如何影响用户的理解、信任与持续使用？"
+      }
     }
   ],
   "research": [
@@ -862,8 +993,8 @@
       "type": "working",
       "source": "https://maaaakeeee.com/publications/",
       "text": {
-        "en": "Listed as a working paper in the original publication record.",
-        "zh": "原站将该成果列为工作论文。"
+        "en": "This paper is in progress.",
+        "zh": "该论文正在推进中。"
       }
     }
   ],
@@ -1194,6 +1325,122 @@
       },
       "source": "https://maaaakeeee.com/portfolio/portfolio-8/",
       "legacyPath": "portfolio/portfolio-8/"
+    }
+  ],
+  "teachingTerms": [
+    {
+      "id": "2026-fall",
+      "title": {
+        "en": "Fall 2026",
+        "zh": "2026 年秋季"
+      },
+      "courses": [
+        {
+          "title": {
+            "en": "Product Design",
+            "zh": "产品设计"
+          },
+          "level": "undergraduate",
+          "role": "lead_support",
+          "code": "*ED31604",
+          "groups": [
+            "992207-001",
+            "992207-001-001",
+            "992207-001-001E"
+          ],
+          "weeks": [
+            "7",
+            "9",
+            "12–13",
+            "15–16"
+          ]
+        },
+        {
+          "title": {
+            "en": "Product Design 1",
+            "zh": "产品设计1"
+          },
+          "level": "undergraduate",
+          "role": "lead",
+          "code": "ID30031",
+          "groups": [
+            "058396-002"
+          ],
+          "weeks": [
+            "7–12"
+          ]
+        },
+        {
+          "title": {
+            "en": "Design Management",
+            "zh": "设计管理"
+          },
+          "level": "graduate",
+          "role": "lead",
+          "code": "DES6Z002",
+          "groups": [
+            "46911-1"
+          ],
+          "weeks": [
+            "9–11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-spring",
+      "title": {
+        "en": "Spring 2026",
+        "zh": "2026 年春季"
+      },
+      "courses": [
+        {
+          "title": {
+            "en": "Professional Internship",
+            "zh": "专业实习"
+          },
+          "level": "undergraduate",
+          "role": "support",
+          "code": "ID24014",
+          "groups": [
+            "054090-002"
+          ],
+          "weeks": [
+            "17–19"
+          ]
+        },
+        {
+          "title": {
+            "en": "Product Design 3",
+            "zh": "产品设计3"
+          },
+          "level": "undergraduate",
+          "role": "lead",
+          "code": "ID30033",
+          "groups": [
+            "058398-002"
+          ],
+          "weeks": [
+            "12–15"
+          ]
+        },
+        {
+          "title": {
+            "en": "Special Topics in Social and Digital Intelligence Design",
+            "zh": "社会与数智设计研究专题"
+          },
+          "level": "graduate",
+          "role": "lead",
+          "code": "DES6V003",
+          "groups": [
+            "45147-1"
+          ],
+          "weeks": [
+            "4–9",
+            "13"
+          ]
+        }
+      ]
     }
   ],
   "teaching": [

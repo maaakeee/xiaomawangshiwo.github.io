@@ -1,0 +1,66 @@
+# The 2026 JCR release reports Journal Impact Factors for 2025.
+edition: 2026
+jif_year: 2025
+journals:
+  Digital Health:
+    indexes: [SCIE, SSCI]
+    jif: '3.9'
+    categories:
+      Health Care Sciences & Services: Q1
+      Health Policy & Services: Q1
+      Medical Informatics: Q2
+      Public, Environmental & Occupational Health: Q1
+    source: https://lib.nbt.edu.cn/subject/indexed/paper_print.php?sid=15816&son=if&whatdb=scie
+  Frontiers in Psychology:
+    indexes: [SSCI]
+    jif: '3.8'
+    categories:
+      Psychology, Multidisciplinary: Q1
+    source: https://www.frontiersin.org/about/impact
+  BioResources:
+    indexes: [SCIE]
+    jif: '2.2'
+    categories:
+      Materials Science, Paper & Wood: Q2
+    source: https://bioresources.cnr.ncsu.edu/
+  The Design Journal:
+    indexes: [AHCI]
+    jif: '1.7'
+    unranked_category: Art
+    source: https://www.tandfonline.com/journals/rfdj20/about-this-journal
+  Frontiers in Public Health:
+    indexes: [SCIE, SSCI]
+    jif: '4.1'
+    categories:
+      Public, Environmental & Occupational Health: Q1
+    source: https://www.frontiersin.org/about/impact
+  Sustainability:
+    indexes: [SCIE, SSCI]
+    jif: '4.1'
+    categories:
+      Environmental Sciences: Q2
+      Environmental Studies: Q2
+      Green & Sustainable Science & Technology: Q3
+    source: https://www.mdpi.com/journal/sustainability/stats
+  Frontiers in Environmental Science:
+    indexes: [SCIE]
+    jif: '4.4'
+    categories:
+      Environmental Sciences: Q2
+    source: https://www.frontiersin.org/about/impact
+  Packaging Engineering:
+    chinese_core: true
+    source: https://faculty.cqu.edu.cn/make/zh_CN/lwcg/410340/content/224649.htm
+conferences:
+  hcii-2024-social-compensation:
+    scope: proceedings
+    source: https://2024.hci.international/proceedings.html
+  hcii-2023-older-user-experience:
+    scope: proceedings
+    source: https://2023.hci.international/proceedings.html
+  public-health-information-visualization:
+    scope: proceedings
+    source: https://2021.hci.international/proceedings.html
+  distributed-wef-visualization:
+    scope: series
+    source: https://link.springer.com/series/15179

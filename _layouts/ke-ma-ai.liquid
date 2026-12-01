@@ -42,7 +42,6 @@
         {% assign json_label = '查看公开资料 JSON' %}
         {% assign academic_links_label = '学术主页' %}
         {% assign works_label = '设计作品' %}
-        {% assign type_labels = '期刊论文,会议论文,专利,工作论文' | split: ',' %}
       {% else %}
         {% assign language = 'en' %}
         {% assign home_url = '/' | relative_url %}
@@ -50,7 +49,6 @@
         {% assign json_label = 'View public data as JSON' %}
         {% assign academic_links_label = 'Academic profiles' %}
         {% assign works_label = 'Design portfolio' %}
-        {% assign type_labels = 'Journal articles,Conference papers,Patents,Working papers' | split: ',' %}
       {% endif %}
       <article lang="{{ language }}" id="{{ lang }}" aria-labelledby="{{ lang }}-name">
         <header class="native-section">
@@ -70,7 +68,7 @@
           </ul>
         </header>
         <section class="native-section" aria-labelledby="{{ lang }}-research">
-          <h2 id="{{ lang }}-research">{{ ui.research | escape }}</h2>
+          <h2 id="{{ lang }}-research">{{ ui.research_heading | escape }}</h2>
           <dl>
             {% for item in data.research %}
               <dt><strong>{{ item.title[lang] | escape }}</strong></dt>
@@ -83,7 +81,7 @@
           {% for type in publication_types %}
             {% assign items = data.publications | where: 'type', type %}
             <section class="native-publication-group" aria-labelledby="{{ lang }}-{{ type }}">
-              <h3 id="{{ lang }}-{{ type }}">{{ type_labels[forloop.index0] }}</h3>
+              <h3 id="{{ lang }}-{{ type }}">{{ ui.publication_groups[type] | escape }}</h3>
               <ol class="native-publications">
                 {% for item in items %}
                   {% assign publication_url = item.url | default: item.source %}

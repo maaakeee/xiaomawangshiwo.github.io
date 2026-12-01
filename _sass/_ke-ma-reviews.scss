@@ -114,6 +114,15 @@
     font-weight: 650;
     line-height: 1.35;
     overflow-wrap: anywhere;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--global-divider-color);
+      text-underline-offset: .16em;
+
+      &:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+    }
   }
 }
 
@@ -135,5 +144,13 @@
 }
 
 @media (max-width: 760px) {
-  .native-review-trigger .native-review-open-label > span { display: none; }
+  .native-hero-actions .native-review-trigger {
+    grid-template-columns: minmax(0, 1fr);
+
+    .native-review-open-label {
+      grid-column: 1;
+      grid-row: auto;
+      justify-self: start;
+    }
+  }
 }

@@ -1,0 +1,42 @@
+{%- assign metrics = site.data.ke_ma_publication_metrics -%}
+{%- assign journal = metrics.journals[include.paper.venue] -%}
+{%- assign conference = metrics.conferences[include.paper.id] -%}
+{%- if journal.jif -%}
+  {%- assign quartiles = '' | split: ',' -%}
+  {%- for category in journal.categories -%}
+    {%- assign quartiles = quartiles | push: category[1] -%}
+  {%- endfor -%}
+  {%- assign quartiles = quartiles | uniq | sort | join: ' / ' -%}
+  <details class="native-pub-metrics">
+    <summary class="native-pub-metrics-label">
+      {{ journal.indexes | join: ' / ' }}
+      <span aria-hidden="true">·</span>
+      {{ metrics.edition }} JCR{% if quartiles != '' %} {{ quartiles }}{% endif %}
+      <span aria-hidden="true">·</span>
+      JIF {{ journal.jif }}
+    </summary>
+    <div class="native-pub-metrics-panel">
+      <p>{% if native_locale == 'zh' %}{{ metrics.edition }} 版 JCR · {{ metrics.jif_year }} 年影响因子{% else %}{{ metrics.edition }} JCR edition · {{ metrics.jif_year }} Journal Impact Factor{% endif %}</p>
+      {% if journal.unranked_category %}
+        <p>{{ journal.unranked_category | escape }} · {% if native_locale == 'zh' %}JCR 未公布该学科的 JIF 分区{% else %}JCR does not assign a JIF quartile to this category{% endif %}</p>
+      {% else %}
+        <ul>
+          {% for category in journal.categories %}
+            <li>{{ category[0] | escape }} <strong>{{ category[1] }}</strong></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      <a href="{{ journal.source | escape }}">{% if native_locale == 'zh' %}查看指标来源{% else %}View metrics source{% endif %} <span aria-hidden="true">↗</span></a>
+    </div>
+  </details>
+{%- elsif journal.chinese_core -%}
+  <a class="native-pub-metrics-label" href="{{ journal.source | escape }}">{% if native_locale == 'zh' %}中文核心{% else %}Chinese core journal{% endif %} <span aria-hidden="true">↗</span></a>
+{%- elsif conference -%}
+  <a class="native-pub-metrics-label" href="{{ conference.source | escape }}">
+    {%- if conference.scope == 'series' -%}
+      {% if native_locale == 'zh' %}EI 来源丛书{% else %}EI Compendex series{% endif %}
+    {%- else -%}
+      {% if native_locale == 'zh' %}EI 检索（会议录）{% else %}EI-indexed proceedings{% endif %}
+    {%- endif %} <span aria-hidden="true">↗</span>
+  </a>
+{%- endif -%}

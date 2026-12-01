@@ -4,14 +4,16 @@
 {% for publisher in review_data.publishers %}
   {% assign journal_count = journal_count | plus: publisher.journals.size %}
   {% for journal in publisher.journals %}
-    {% assign review_count = review_count | plus: journal.reviews %}
+    {% if journal.reviews %}
+      {% assign review_count = review_count | plus: journal.reviews %}
+    {% endif %}
   {% endfor %}
 {% endfor %}
 <dialog class="native-review-dialog" id="native-review-dialog" aria-labelledby="native-review-title" aria-describedby="native-review-description">
   <header class="native-review-header">
     <div>
       <h2 id="native-review-title">{{ ui.review_title }}</h2>
-      <p id="native-review-description">{{ journal_count }} {{ ui.review_journals }} · {{ review_count }} {{ ui.review_multiple }}</p>
+      <p id="native-review-description">{{ journal_count }} {{ ui.review_journals }} · {{ review_data.count_label[locale] }} {{ review_count }} {{ ui.review_multiple }}</p>
     </div>
     <form method="dialog">
       <button class="native-review-close" type="submit" aria-label="{{ ui.review_close }}" autofocus>×</button>
@@ -23,8 +25,10 @@
         {% for journal in publisher.journals %}
           <li class="native-review-card">
             <span class="native-review-publisher">{{ publisher.name | escape }}</span>
-            <h3>{{ journal.name | escape }}</h3>
-            <span class="native-review-count">{{ journal.reviews }} {% if journal.reviews == 1 %}{{ ui.review_single }}{% else %}{{ ui.review_multiple }}{% endif %}</span>
+            <h3>{% if journal.url %}<a href="{{ journal.url | escape }}">{{ journal.name | escape }}</a>{% else %}{{ journal.name | escape }}{% endif %}</h3>
+            {% if journal.reviews %}
+              <span class="native-review-count">{{ journal.reviews }} {% if journal.reviews == 1 %}{{ ui.review_single }}{% else %}{{ ui.review_multiple }}{% endif %}</span>
+            {% endif %}
           </li>
         {% endfor %}
       {% endfor %}

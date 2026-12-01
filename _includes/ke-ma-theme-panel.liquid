@@ -1,12 +1,14 @@
 {% assign theme_control_id = include.id_prefix | default: 'theme' %}
 {% assign theme_control_class = include.class | default: '' %}
-{% if locale == 'zh' %}{% assign room_title = '静室环境声' %}{% else %}{% assign room_title = 'Room tone' %}{% endif %}
+{% assign music = site.data.ke_ma_music %}
+{% assign default_track_key = music.styles.realistic %}
+{% assign default_track = music.tracks[default_track_key] %}
 
 {% comment %}
   The time-of-day control. The sun-arc slider (assets/js/sun-arc.mjs) chooses any hour; the four
   stops stay as quick choices and as the contrast-checked theme modes the hour maps to. The panel
   also holds "Now" (follow the clock), the sitewide Pause motion switch (assets/js/theme.js) and the
-  independent controls for the music transport and interaction sounds (assets/js/site-sound.mjs).
+  independent controls for the music player and interaction sounds (assets/js/ke-ma-duh-audio.mjs).
 {% endcomment %}
 <div class="theme-mode-control {{ theme_control_class }}" data-theme-control>
   <button
@@ -103,11 +105,19 @@
       </label>
       <div class="coastal-media-footer sun-arc-actions" data-media-footer>
         <img class="coastal-media-cover" width="40" height="40" data-media-cover hidden alt="">
-        <span class="coastal-media-piece"
-          ><strong data-art-piece>{{ room_title }}</strong><span>{% if locale == "zh" %}程序合成环境声{% else %}Synthesized ambience{% endif %}</span></span
-        >
-        <template data-recording="{{ room_title }}" data-cover="{{ mark }}"></template>
-        <button type="button" class="coastal-play" aria-label="Play music" aria-pressed="false" data-sound-toggle hidden>
+        <span class="coastal-media-piece">
+          <strong data-art-piece>{{ default_track.title | escape }}</strong>
+          <span data-media-artist>{{ default_track.artist | escape }}</span>
+        </span>
+        {% for style in music.styles %}
+          {% assign track_key = style[1] %}
+          {% assign track = music.tracks[track_key] %}
+          <template data-music-style="{{ style[0] }}" data-recording="{{ track.title | escape }}"
+            data-artist="{{ track.artist | escape }}" data-src="{{ '/assets/ke-ma/audio/' | append: track.file | relative_url }}"
+            data-cover="{{ mark }}"></template>
+        {% endfor %}
+        <audio data-style-music preload="none" loop></audio>
+        <button type="button" class="coastal-play" aria-label="{% if locale == 'zh' %}播放音乐{% else %}Play music{% endif %}" aria-pressed="false" data-sound-toggle hidden>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path class="coastal-play-triangle" d="M4 2 14 8 4 14Z"/><path class="coastal-play-pause" d="M3 2h4v12H3zm6 0h4v12H9z"/>
           </svg>

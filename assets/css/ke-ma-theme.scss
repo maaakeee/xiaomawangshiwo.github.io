@@ -10,6 +10,10 @@
 @use 'ke-ma-assistant';
 @use 'ke-ma-cv';
 @use 'ke-ma-reviews';
+@use 'ke-ma-publications';
+@use 'ke-ma-projects';
+@use 'ke-ma-teaching';
+@use 'ke-ma-research-map';
 
 body {
   background-color: var(--global-bg-color);
@@ -85,6 +89,18 @@ body {
   --hero-control-height: 2.75rem;
   --hero-corner-radius: calc(var(--hero-control-height) / 2);
 }
+.native-hero-highlight {
+  background: linear-gradient(transparent 68%, var(--hero-highlight-wash) 68% 95%, transparent 95%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.native-hero { --hero-highlight-wash: rgba(207, 115, 136, .28); }
+html:is([data-theme='dark'], [data-theme-mode='evening']) .native-hero {
+  --hero-highlight-wash: rgba(224, 159, 175, .36);
+}
+@media (forced-colors: active) {
+  .native-hero-highlight { text-decoration: underline; }
+}
 .native-hero h1, .native-section h2 { font-family: var(--font-display); }
 .native-portrait { background: radial-gradient(ellipse at 65% 25%, var(--accent-soft), var(--surface) 77%); }
 .native-portrait-top { justify-content: flex-end; }
@@ -112,16 +128,13 @@ body {
 
   .native-hero-secondary-actions { gap: .75rem; }
 
-  :is(a, .native-hero-stat) {
+  a {
     min-height: var(--hero-control-height);
     padding: .6rem 1.05rem;
     border-color: var(--global-divider-color);
     border-radius: var(--hero-corner-radius);
     background: var(--md-lite-surface-tonal);
     color: var(--global-hover-color);
-  }
-
-  a {
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.2;
@@ -131,7 +144,6 @@ body {
   }
 
   a[href='#contact'] {
-    margin-inline-start: auto;
     border-color: color-mix(in srgb, var(--global-theme-color) 34%, var(--global-divider-color));
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--global-card-bg-color) 78%, transparent);
 
@@ -246,6 +258,9 @@ html[data-theme='dark'] {
   .native-header-row { gap: 10px; }
   .native-nav a { padding-inline: .4rem; }
 }
+@media (1000px <= width <= 1240px) {
+  .native-nav a:lang(en) { padding-inline: .32rem; }
+}
 @media (max-width: 760px) {
   .native-header-tools .theme-menu {
     max-height: calc(100dvh - 76px);
@@ -255,6 +270,7 @@ html[data-theme='dark'] {
   .native-header-row { column-gap: 5px; }
   .native-header-tools { margin-inline-start: auto; gap: 1px; }
   .native-nav a { padding-inline: .38rem; }
+  .native-nav a:lang(zh) { padding-inline: .2rem; }
   .native-format a { padding-inline: 7px; }
 }
 @media (max-width: 360px) {

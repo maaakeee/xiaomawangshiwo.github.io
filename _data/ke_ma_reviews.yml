@@ -1,5 +1,8 @@
 as_of: '2026-11-28'
 source: https://orcid.org/0000-0001-7871-2815
+count_label:
+  en: ORCID records
+  zh: ORCID 公开记录
 publishers:
   - name: Elsevier
     journals:
@@ -7,13 +10,21 @@ publishers:
   - name: Springer Nature
     journals:
       - { name: BMC Geriatrics, reviews: 1 }
+      - name: BMC Public Health
+        url: https://link.springer.com/journal/12889
+      - name: Humanities and Social Sciences Communications
+        url: https://www.nature.com/palcomms/
       - { name: Journal of Medical Systems, reviews: 1 }
   - name: Taylor & Francis
     journals:
       - { name: Behaviour & Information Technology, reviews: 1 }
       - { name: International Journal of Human–Computer Interaction, reviews: 1 }
+      - name: The Design Journal
+        url: https://www.tandfonline.com/journals/rfdj20
   - name: Dove Medical Press
     journals:
+      - name: Psychology Research and Behavior Management
+        url: https://www.dovepress.com/psychology-research-and-behavior-management-journal
       - { name: Risk Management and Healthcare Policy, reviews: 1 }
   - name: Sage
     journals:

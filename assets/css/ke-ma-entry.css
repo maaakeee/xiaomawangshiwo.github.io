@@ -3,9 +3,8 @@
 html[data-campus-entry] :is([data-profile-site], .duh-companion) { display: none; }
 
 html[data-campus-entry] .campus-entry:not([hidden]) {
-  --entry-paper: #f0e2dc;
-  --entry-ink: #243e39;
-  --entry-scene-height: clamp(340px, 90svh, 860px);
+  --entry-paper: #081725;
+  --entry-ink: #f3f8ff;
   position: relative;
   display: grid;
   min-height: 100vh;
@@ -16,85 +15,76 @@ html[data-campus-entry] .campus-entry:not([hidden]) {
   color: var(--entry-ink);
 }
 
-html[data-campus-entry][data-theme='dark'] .campus-entry:not([hidden]) {
-  --entry-paper: var(--paper);
-  --entry-ink: var(--ink);
-}
-
-html[data-theme='dark'] .campus-entry-art { filter: brightness(.53) saturate(.74) hue-rotate(12deg); }
-html[data-theme='dark'] .campus-entry-title p { color: var(--muted); }
-html[data-theme='dark'] .campus-entry-open > span {
-  border-color: var(--line);
-  background: var(--md-lite-surface-container);
-  box-shadow: 0 5px 23px var(--global-shadow-strong-color);
-}
-html[data-theme='dark'] .campus-entry-open:where(:hover, :focus-visible) > span { background: var(--md-lite-surface-container-high); }
-
 .campus-entry-landscape {
+  --entry-backdrop: url('../ke-ma/images/home-future-chongqing-wide.webp');
   position: absolute;
-  inset: auto 0 0;
-  height: var(--entry-scene-height);
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
 .campus-entry-landscape::after {
   position: absolute;
-  inset: 0 0 auto;
-  height: 20%;
-  background: linear-gradient(to bottom, var(--entry-paper), transparent);
+  inset: auto 0 0;
+  height: 19%;
+  background: linear-gradient(transparent, #061321ad);
   content: '';
 }
 
 .campus-entry-art {
+  --entry-aspect: 1672 / 941;
+  --entry-anchor-y: 28%;
+  --tower-sign-x: 36.55%;
+  --tower-sign-y: 17.05%;
+  --tower-sign-size: 1.55cqw;
+  --tower-sign-tilt: 14deg;
+  --gate-sign-x: 75%;
+  --gate-sign-y: 52.6%;
+  --gate-sign-size: 2.2cqw;
+  --gate-sign-tilt: -2.8deg;
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: max(100%, calc(var(--entry-scene-height) * 3));
-  aspect-ratio: 3 / 1;
-  transform: translateX(-50%);
+  inset: var(--entry-anchor-y) auto auto 50%;
+  width: min(124vw, max(100vw, calc(100svh * (var(--entry-aspect)))));
+  aspect-ratio: var(--entry-aspect);
+  translate: -50% calc(-1 * var(--entry-anchor-y));
+  container-type: inline-size;
 }
 
+.campus-entry-art picture,
 .campus-entry-art img,
 .campus-entry-art canvas {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
 }
 
-.campus-entry-title {
-  position: relative;
-  z-index: 1;
-  align-self: start;
-  justify-self: center;
-  margin-block-start: clamp(52px, 17svh, 164px);
-  padding-inline: 14px;
-  text-align: center;
-  pointer-events: none;
-}
+.campus-entry-art img { display: block; }
 
-.campus-entry-title p {
-  margin: 0 0 .75rem;
-  color: #55685d;
-  font-size: clamp(.84rem, 1.65vw, 1.13rem);
-  font-weight: 650;
-  letter-spacing: .22em;
-}
-
-.campus-entry-title h1 {
-  margin: 0;
+.campus-entry-sign {
+  position: absolute;
+  translate: -50% -50%;
+  color: #d6f8ff;
   font-family: var(--sans);
-  font-size: clamp(3rem, 7.4vw, 6.1rem);
-  font-weight: 720;
-  line-height: 1.12;
-  letter-spacing: .11em;
+  font-weight: 730;
+  line-height: 1.1;
+  letter-spacing: .09em;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #041727, 0 0 .5em #38afddac;
 }
 
-.campus-entry-title:lang(en) p { letter-spacing: .12em; }
+.campus-entry-tower-sign {
+  inset: var(--tower-sign-y) auto auto var(--tower-sign-x);
+  font-size: clamp(10px, var(--tower-sign-size), 30px);
+  transform: skewY(var(--tower-sign-tilt));
+}
 
-.campus-entry-title:lang(en) h1 {
-  font-size: clamp(1.6rem, 7.6vw, 5.35rem);
-  letter-spacing: -.025em;
+.campus-entry-gate-sign {
+  inset: var(--gate-sign-y) auto auto var(--gate-sign-x);
+  font-size: clamp(14px, var(--gate-sign-size), 42px);
+  transform: skewY(var(--gate-sign-tilt));
+  color: #3d302a;
+  text-shadow: 0 1px 1px #fff0d6b0;
 }
 
 .campus-entry-open {
@@ -102,35 +92,35 @@ html[data-theme='dark'] .campus-entry-open:where(:hover, :focus-visible) > span 
   z-index: 2;
   inset: 0;
   display: grid;
-  justify-items: end;
+  justify-items: center;
   align-content: end;
   width: 100%;
-  padding: 0 clamp(24px, 6vw, 96px) clamp(25px, 5.2svh, 54px);
+  padding: 0 1rem calc(clamp(24px, 4.8svh, 46px) + env(safe-area-inset-bottom, 0px));
   border: 0;
   background: transparent;
   color: var(--entry-ink);
   cursor: pointer;
 }
 
-.campus-entry-open:focus-visible { outline-offset: -8px; }
+.campus-entry-open:focus-visible { outline: 2px solid #c9f6ff; outline-offset: -8px; }
 
 .campus-entry-open > span {
   display: inline-flex;
   align-items: center;
   gap: 13px;
   min-height: 45px;
-  padding: 9px 18px;
-  border: 1px solid #fff4e7;
+  padding: 9px 21px;
+  border: 1px solid #abdaec9e;
   border-radius: 30px;
-  background: #faf4e9;
-  box-shadow: 0 5px 23px #313f3526;
-  font-size: .88rem;
+  background: #0c2033ea;
+  box-shadow: 0 5px 26px #030a15a8;
+  font-size: .92rem;
   font-weight: 650;
 }
 
 .campus-entry-open:where(:hover, :focus-visible) > span {
-  background: #fff8eb;
-  box-shadow: 0 5px 24px #28372d41;
+  background: #174258;
+  box-shadow: 0 0 24px #4fceec4d;
 }
 
 html[data-campus-entered] [data-profile-site] {
@@ -142,19 +132,39 @@ html[data-campus-entered] [data-profile-site] {
   to { opacity: 1; }
 }
 
-@media (max-width: 600px) {
-  html[data-campus-entry] .campus-entry:not([hidden]) { --entry-scene-height: clamp(300px, 56svh, 530px); }
-  .campus-entry-landscape { bottom: clamp(60px, 11svh, 90px); }
+@media (max-aspect-ratio: 4/5) {
+  .campus-entry-landscape {
+    --entry-backdrop: url('../ke-ma/images/home-future-chongqing-portrait.webp');
+  }
+
+  .campus-entry-art {
+    --entry-aspect: 941 / 1672;
+    --entry-anchor-y: 19%;
+    --tower-sign-x: 21.3%;
+    --tower-sign-y: 18.65%;
+    --tower-sign-size: 3cqw;
+    --tower-sign-tilt: 21deg;
+    --gate-sign-x: 54%;
+    --gate-sign-y: 51.2%;
+    --gate-sign-size: 4.6cqw;
+    --gate-sign-tilt: 4deg;
+  }
+}
+
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 7/5), (max-aspect-ratio: 5/11) {
   .campus-entry-landscape::before {
     position: absolute;
-    z-index: 1;
-    inset: auto 0 0;
-    height: 11%;
-    background: linear-gradient(transparent, var(--entry-paper));
+    inset: -18px;
+    background: var(--entry-backdrop) center / cover;
+    opacity: .55;
+    filter: blur(22px);
     content: '';
   }
-  .campus-entry-title { margin-block-start: clamp(56px, 20svh, 169px); }
-  .campus-entry-open { justify-items: center; padding-block-end: clamp(14px, 3svh, 25px); }
+
+  .campus-entry-art {
+    --entry-anchor-y: 50%;
+    mask-image: linear-gradient(transparent, #000 7%, #000 94%, transparent);
+  }
 }
 
 html[data-motion='paused'][data-campus-entered] [data-profile-site] { animation: none; }

@@ -1,0 +1,174 @@
+{
+  "social-compensation-design-scale": {
+    "caption": {
+      "zh": "图 1 · 量表开发的三个阶段",
+      "en": "Fig. 1 · Three phases of scale development"
+    },
+    "source": "https://journals.sagepub.com/doi/10.1177/20552076251411270",
+    "width": 1200,
+    "height": 509,
+    "license": {
+      "name": "CC BY-NC 4.0",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+    }
+  },
+  "museum-cultural-confidence": {
+    "caption": {
+      "zh": "图 1 · 文创体验与文化自信的概念模型",
+      "en": "Fig. 1 · Conceptual model of cultural confidence"
+    },
+    "source": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1742322/full#fig1",
+    "width": 1200,
+    "height": 741,
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "furniture-eco-design": {
+    "caption": {
+      "zh": "图 1 · 家具生命周期评价的系统边界",
+      "en": "Fig. 1 · System boundary for furniture life cycle assessment"
+    },
+    "source": "https://bioresources.cnr.ncsu.edu/wp-content/uploads/2025/06/BioRes_20_3_6765_Yang_ZLM_Study_Furniture_Product_Eco_Design_LCA_23942.pdf#page=7",
+    "width": 1200,
+    "height": 718,
+    "license": {
+      "name": "BioResources",
+      "url": "https://bioresources.cnr.ncsu.edu/about-the-journal/editorial-policies/"
+    }
+  },
+  "extended-tam-smart-home-displays": {
+    "caption": {
+      "zh": "图 4 · 智能家居显示屏的用户体验设计因素",
+      "en": "Fig. 4 · User experience design factors for smart home displays"
+    },
+    "source": "https://doi.org/10.1080/14606925.2024.2313290",
+    "width": 1200,
+    "height": 898
+  },
+  "older-adults-social-compensation": {
+    "caption": {
+      "zh": "图 8 · 老年用户社交媒体使用的社会补偿机制",
+      "en": "Fig. 8 · Social compensation mechanism in older adults’ social media use"
+    },
+    "source": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2023.1174920/full#fig8",
+    "width": 1200,
+    "height": 716,
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "sustainable-product-design-bibliometrics": {
+    "caption": {
+      "zh": "图 8 · 可持续产品设计方法的研究趋势",
+      "en": "Fig. 8 · Research trends in sustainable product design methods"
+    },
+    "source": "https://www.mdpi.com/2071-1050/15/16/12440",
+    "width": 1095,
+    "height": 464,
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "water-energy-food-nexus": {
+    "caption": {
+      "zh": "图 2 · 水、能源与食物关联的核心与外围要素",
+      "en": "Fig. 2 · Core and peripheral elements of the water–energy–food nexus"
+    },
+    "source": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2022.864281/full#fig2",
+    "width": 1111,
+    "height": 900,
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "robot-vacuum-fault-expression": {
+    "caption": {
+      "zh": "图 7 · 扫地机器人故障提示与处理界面",
+      "en": "Fig. 7 · Robot vacuum error notifications and troubleshooting interfaces"
+    },
+    "source": "https://www.fx361.com/page/2022/0127/11080472.shtml",
+    "width": 1200,
+    "height": 571
+  },
+  "distributed-food-production": {
+    "caption": {
+      "zh": "图 4 · 盒马鲜生的产品服务系统",
+      "en": "Fig. 4 · Freshippo product-service system"
+    },
+    "source": "https://doi.org/10.19554/j.cnki.1001-3563.2021.14.019",
+    "width": 1200,
+    "height": 533
+  },
+  "voice-interaction-robot-vacuum": {
+    "caption": {
+      "zh": "图 8 · 语音交互的用户体验因素演变",
+      "en": "Fig. 8 · Evolution of user experience factors in voice interaction"
+    },
+    "source": "https://doi.org/10.19554/j.cnki.1001-3563.2020.18.014",
+    "width": 1200,
+    "height": 458
+  },
+  "hcii-2024-social-compensation": {
+    "caption": {
+      "zh": "表 5 · 四个质量维度的区分效度",
+      "en": "Table 5 · Discriminant validity for the four quality dimensions"
+    },
+    "source": "https://doi.org/10.1007/978-3-031-61543-6_5",
+    "width": 1422,
+    "height": 466
+  },
+  "hcii-2023-older-user-experience": {
+    "caption": {
+      "zh": "图 1 · 老年用户体验的影响因素模型",
+      "en": "Fig. 1 · Model of factors influencing older adults’ user experience"
+    },
+    "source": "https://re.public.polimi.it/handle/11311/1245857",
+    "width": 1440,
+    "height": 857
+  },
+  "new-fresh-retail": {
+    "caption": {
+      "zh": "图 1 · 生鲜新零售的三维创新设计模型",
+      "en": "Fig. 1 · Three-dimensional design model for fresh-food retail"
+    },
+    "source": "https://openaccess.cms-conferences.org/publications/book/978-1-958651-23-0/article/978-1-958651-23-0_24",
+    "width": 1332,
+    "height": 737
+  },
+  "public-health-information-visualization": {
+    "caption": {
+      "zh": "图 1 · 约翰·斯诺的霍乱地图（论文引用）",
+      "en": "Fig. 1 · John Snow’s cholera map, reproduced in the paper"
+    },
+    "source": "https://doi.org/10.1007/978-3-030-78468-3_22",
+    "width": 675,
+    "height": 642,
+    "license": {
+      "name": "Wellcome Collection",
+      "url": "https://wellcomecollection.org/works/uxgfjt62"
+    }
+  },
+  "distributed-wef-visualization": {
+    "caption": {
+      "zh": "图 1 · 分布式水、能源与食物的概念框架",
+      "en": "Fig. 1 · Framework for distributed water, energy and food"
+    },
+    "source": "https://doi.org/10.1007/978-3-030-79760-7_39",
+    "width": 1440,
+    "height": 442
+  },
+  "cumulus-distributed-economies": {
+    "caption": {
+      "zh": "图 5 · 可持续产品服务系统与分布式经济",
+      "en": "Fig. 5 · Sustainable product-service systems and distributed economies"
+    },
+    "source": "https://cumulusroma2020.org/paper-sessions/",
+    "width": 758,
+    "height": 480
+  }
+}

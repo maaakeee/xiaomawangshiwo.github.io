@@ -33,6 +33,8 @@ if (art && panels.length) {
       const film = filmed && scene.getFilmPlayback?.();
       const title = sound?.recordTitle || (film ? "The Door Is Open" : world.music);
       panel.querySelector("[data-art-piece]").textContent = title;
+      const artist = panel.querySelector("[data-media-artist]");
+      if (artist && sound?.recordArtist) artist.textContent = sound.recordArtist;
       if (!panel.closest("[data-theme-menu]").hidden) {
         if (!panel.hasAttribute("data-dragging-style")) {
           drawMiniature(panel.querySelector("[data-art-rail]"), index);
