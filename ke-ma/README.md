@@ -1,18 +1,18 @@
 # 马可个人主页
 
-这个目录是 `xiaomawangshiwo.github.io` fork 里的个人主页初稿。中英文内容来自马可的现有主页资料，附原有肖像、个人标识、项目图片和简历。研究、论文、作品、教学和联系方式集中在中文单页，英文版可浏览独立栏目。
+这个目录是 `xiaomawangshiwo.github.io` fork 里的个人主页。中英文内容来自马可的现有主页资料，附原有肖像、个人标识、项目图片和简历。研究、论文、作品、教学和联系方式集中在各语言的单页中。
 
 ## 本机预览
 
-fork 的英文首页入口在 [`_pages/about.md`](../_pages/about.md)，中文入口在 [`_pages/ke-ma-zh.md`](../_pages/ke-ma-zh.md)。两者由 Jekyll 加载同一个 Liquid 布局和站点数据。需要 Node.js 22 和 Jekyll 4.4.1。脚本会输出预览目录。
+[`_pages/about.md`](../_pages/about.md) 提供默认中文首页，[`_pages/ke-ma-en.md`](../_pages/ke-ma-en.md) 提供英文版，[`_pages/ke-ma-zh.md`](../_pages/ke-ma-zh.md) 保留已有中文地址。页面由 Jekyll 加载同一个 Liquid 布局和站点数据。需要 Node.js 22 和 Jekyll 4.4.1。脚本会输出预览目录。
 
 ```sh
 node ke-ma/build-fork.mjs
 python3 -m http.server 4182 --bind 127.0.0.1 --directory /path/from/build
 ```
 
-- [中文](http://127.0.0.1:4182/zh/)
-- [English](http://127.0.0.1:4182/)
+- [中文](http://127.0.0.1:4182/)
+- [English](http://127.0.0.1:4182/en/)
 
 右下角挂件沿用 fork 自带的 `duh` 渲染、交互与动作音效。页头太阳图标打开时间与样式面板。各样式的播放曲目在 `_data/ke_ma_music.yml` 配置，音频放在 `ke-ma/audio/`。点击播放后才读取音频，音量同时调整音乐和交互音效。上游署名见页面底部。
 

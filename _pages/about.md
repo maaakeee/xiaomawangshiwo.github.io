@@ -1,8 +1,8 @@
 ---
 layout: ke-ma-home
 permalink: /
-title: Ke Ma
-lang: en
+title: 马可
+lang: zh
 nav: true
 nav_order: 1
 ---

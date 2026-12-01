@@ -77,21 +77,21 @@ test('uses native anchors in both languages and preserves the Pages base path', 
   assert.equal(link('Interview preprint', 'zh'), site + 'zh/#paper-interview-preprint');
   assert.equal(link('Beverage machine', 'zh'), site + 'zh/#work-beverage-machine');
   assert.equal(link('Interview article', 'zh'), 'https://doi.org/10.0000/example');
-  assert.equal(link('Research methods', 'en'), site + '#research');
-  assert.equal(link('Beverage machine', 'en'), site + '#work-beverage-machine');
+  assert.equal(link('Research methods', 'en'), site + 'en/#research');
+  assert.equal(link('Beverage machine', 'en'), site + 'en/#work-beverage-machine');
 });
 
 test('indexes current research contexts, appointments, teaching terms and news', () => {
   const lookup = makeKnowledge(content);
   const xr = lookup('XR spatial feedback', 'en', site).find((record) => record.title === 'XR');
   assert.match(xr.evidence, /Research question.*spatial feedback/);
-  assert.equal(xr.url, site + '#research');
+  assert.equal(xr.url, site + 'en/#research');
   const appointment = lookup('重庆大学工业设计中心副主任任职时间', 'zh', site).find((record) => record.title === '副主任');
   assert.match(appointment.evidence, /2025-11 至今/);
   assert.equal(appointment.url, site + 'zh/#cv-appointments');
   const course = lookup('What are the teaching weeks for ID30031 in Fall 2026?', 'en', site)[0];
   assert.match(course.evidence, /ID30031.*Teaching weeks 7–12/);
-  assert.equal(course.url, site + '#teaching-2026-fall');
+  assert.equal(course.url, site + 'en/#teaching-2026-fall');
   const news = lookup('Young Scholars Dialogue at the World Science and Technology Development Forum', 'en', site)
     .find((record) => record.title.startsWith('Young Scholars Dialogue'));
   assert.match(news.evidence, /Panelist.*Chongqing Science Hall/);
@@ -137,7 +137,7 @@ test('lets a loopback adapter supply identity and cite its own local site base',
   const response = await handle(incoming, localEnv);
   assert.equal(response.status, 200);
   assert.deepEqual((await response.json()).sources, [
-    { label: 'Research methods', url: localSite + '/preview/#research' },
+    { label: 'Research methods', url: localSite + '/preview/en/#research' },
   ]);
 });
 

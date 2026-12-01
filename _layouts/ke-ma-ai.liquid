@@ -37,14 +37,14 @@
       {% assign ui = site.data.ke_ma_ui[lang] %}
       {% if lang == 'zh' %}
         {% assign language = 'zh-CN' %}
-        {% assign home_url = '/zh/' | relative_url %}
+        {% assign home_url = '/' | relative_url %}
         {% assign home_label = '返回中文主页' %}
         {% assign json_label = '查看公开资料 JSON' %}
         {% assign academic_links_label = '学术主页' %}
         {% assign works_label = '设计作品' %}
       {% else %}
         {% assign language = 'en' %}
-        {% assign home_url = '/' | relative_url %}
+        {% assign home_url = '/en/' | relative_url %}
         {% assign home_label = 'Back to English homepage' %}
         {% assign json_label = 'View public data as JSON' %}
         {% assign academic_links_label = 'Academic profiles' %}

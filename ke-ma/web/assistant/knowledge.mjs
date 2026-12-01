@@ -76,7 +76,7 @@ function safeLink(value) {
 function sourceUrl(entry, locale, base) {
   const original = entry.url ? new URL(entry.url) : null;
   if (original && original.origin !== base.origin && original.origin !== formerSiteOrigin) return original.href;
-  const target = new URL(locale === 'zh' ? 'zh/' : './', base);
+  const target = new URL(locale === 'zh' ? 'zh/' : 'en/', base);
   target.hash = entry.anchor;
   return target.href;
 }

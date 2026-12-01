@@ -39,6 +39,7 @@ const files = [
   ['_data/ke_ma_publication_figures.json', '_data/ke_ma_publication_figures.json'],
   ['_data/ke_ma_music.yml', '_data/ke_ma_music.yml'],
   ['_pages/about.md', '_pages/about.md'],
+  ['_pages/ke-ma-en.md', '_pages/ke-ma-en.md'],
   ['_pages/ke-ma-zh.md', '_pages/ke-ma-zh.md'],
   ['_pages/ke-ma-ai.md', '_pages/ke-ma-ai.md'],
   ['_layouts/ke-ma-home.liquid', '_layouts/ke-ma-home.liquid'],
@@ -125,12 +126,14 @@ for (const work of content.portfolio) {
   entries.push([`portfolio/${work.id}`, `work-${work.id}`]);
   if (/^portfolio\/portfolio-\d+\/$/.test(work.legacyPath || '')) entries.push([work.legacyPath.slice(0, -1), `work-${work.id}`]);
 }
-for (const language of ['', 'zh/']) {
+const redirectPrefixes = { '': 'en/', 'en/': 'en/', 'zh/': 'zh/' };
+for (const [prefix, language] of Object.entries(redirectPrefixes)) {
   for (const [route, fragment] of entries) {
     const target = `${base}/${language}#${fragment}`;
-    const directory = path.join(destination, language, route);
+    const directory = path.join(destination, prefix, route);
     await mkdir(directory, { recursive: true });
-    await writeFile(path.join(directory, 'index.html'), `<!doctype html><html lang="${language ? 'zh-CN' : 'en'}"><meta charset="utf-8"><title>Ke Ma</title><script>const next=new URL(${JSON.stringify(target)},location.origin);if(/^#[a-z0-9-]+$/i.test(location.hash))next.hash=location.hash;location.replace(next);</script><noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript><p><a href="${target}">${language ? '继续访问' : 'Continue'}</a></p></html>`);
+    const chinese = language === 'zh/';
+    await writeFile(path.join(directory, 'index.html'), `<!doctype html><html lang="${chinese ? 'zh-CN' : 'en'}"><meta charset="utf-8"><title>Ke Ma</title><script>const next=new URL(${JSON.stringify(target)},location.origin);if(/^#[a-z0-9-]+$/i.test(location.hash))next.hash=location.hash;location.replace(next);</script><noscript><meta http-equiv="refresh" content="0;url=${target}"></noscript><p><a href="${target}">${chinese ? '继续访问' : 'Continue'}</a></p></html>`);
   }
 }
 await writeFile(path.join(destination, '.nojekyll'), '');
