@@ -116,20 +116,35 @@
   .native-reading-rail a:is(:hover, :focus-visible) span { opacity: 1; }
 }
 
-@media (min-width: 1600px) {
-  .native-reading-rail { inset-inline-start: clamp(4px, calc(var(--rail-gutter) - 140px), 36px); }
-  .native-reading-rail:is(:hover, :focus-within) { width: 120px; }
+@media (min-width: 1500px) {
+  .native-reading-rail {
+    --rail-inset: clamp(4px, calc(var(--rail-gutter) - 140px), 36px);
+    inset-inline-start: var(--rail-inset);
+    overflow: clip;
+  }
+
+  .native-reading-rail:is(:hover, :focus-within) {
+    width: clamp(32px, calc(var(--rail-gutter) - var(--rail-inset) - 8px), 120px);
+  }
+
   .native-reading-rail a span {
-    inset-inline-start: 19px;
+    inset-inline: 19px 3px;
     padding: 0;
     border: 0;
     background: transparent;
     font-size: .62rem;
-    text-transform: uppercase;
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: anywhere;
     transition: opacity .16s ease;
   }
+
   .native-reading-rail:is(:hover, :focus-within) a span { opacity: 1; transition-delay: 70ms; }
   .native-reading-rail:is(:hover, :focus-within) a::before { inset-inline-start: 9px; }
+}
+
+@media (min-width: 1600px) {
+  .native-reading-rail a span { text-transform: uppercase; }
 }
 
 html[data-motion='paused'] .native-reading-rail,
