@@ -2,6 +2,12 @@
 edition: 2026
 jif_year: 2025
 journals:
+  Systems:
+    indexes: [SSCI]
+    jif: '3.8'
+    categories:
+      Social Sciences, Interdisciplinary: Q1
+    source: https://www.mdpi.com/journal/systems/news-and-conferences/news/17249
   Digital Health:
     indexes: [SCIE, SSCI]
     jif: '3.9'
@@ -52,6 +58,9 @@ journals:
     chinese_core: true
     source: https://faculty.cqu.edu.cn/make/zh_CN/lwcg/410340/content/224649.htm
 conferences:
+  hcii-2026-social-compensation-tam:
+    scope: series
+    source: https://link.springer.com/series/558
   hcii-2024-social-compensation:
     scope: proceedings
     source: https://2024.hci.international/proceedings.html

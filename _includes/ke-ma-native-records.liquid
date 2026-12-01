@@ -54,7 +54,7 @@
     </div>
   </section>
 {% elsif include.kind == 'publications' %}
-  {% assign native_record_types = 'journal,conference,patent,working' | split: ',' %}
+  {% assign native_record_types = 'journal,conference,thesis,patent,working' | split: ',' %}
   <section class="native-section native-records" id="publications" aria-labelledby="native-publications-title">
     <header class="native-section-head native-publication-head">
       <h2 id="native-publications-title">{% if native_locale == 'zh' %}学术成果{% else %}Publications{% endif %}</h2>

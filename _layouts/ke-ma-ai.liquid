@@ -2,7 +2,7 @@
 {% assign profile = data.profile %}
 {% assign json_url = '/assets/content.json' | relative_url %}
 {% assign languages = 'en,zh' | split: ',' %}
-{% assign publication_types = 'journal,conference,patent,working' | split: ',' %}
+{% assign publication_types = 'journal,conference,thesis,patent,working' | split: ',' %}
 <!doctype html>
 <html lang="{{ page.lang | escape }}">
 <head>
@@ -91,7 +91,9 @@
                     <div class="native-pub-entry">
                       <h4 class="native-pub-title">{% if publication_url != blank %}<a href="{{ publication_url | escape }}">{{ item.title[lang] | escape }}</a>{% else %}{{ item.title[lang] | escape }}{% endif %}</h4>
                       {% if item.originalTitle and item.originalTitle != item.title[lang] %}<p class="native-pub-original">{{ item.originalTitle | escape }}</p>{% endif %}
-                      <p class="native-pub-meta">{{ item.authors | escape }}{% if item.authors and item.venue %} · {% endif %}{{ item.venue | escape }}</p>
+                      {% assign venue = item.venue %}
+                      {% if lang == 'zh' %}{% assign venue = item.venueZh | default: venue %}{% endif %}
+                      <p class="native-pub-meta">{{ item.authors | escape }}{% if item.authors and venue %} · {% endif %}{{ venue | escape }}</p>
                       {% if item.doi %}<p class="native-pub-meta">DOI <a href="https://doi.org/{{ item.doi | escape }}">{{ item.doi | escape }}</a></p>{% endif %}
                     </div>
                   </li>

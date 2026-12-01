@@ -198,12 +198,17 @@
                   <span class="native-news-role">{{ item.role[locale] | escape }}</span>
                 </div>
                 <h3>{{ item.title[locale] | escape }}</h3>
-                <p class="native-news-event">{{ item.event[locale] | escape }}</p>
+                {% if item.event[locale] %}<p class="native-news-event">{{ item.event[locale] | escape }}</p>{% endif %}
                 <p>{{ news_text | escape }}</p>
-                {% if item.url %}<a href="{{ item.url | escape }}">{{ ui.news_event_source }} <span aria-hidden="true">↗</span></a>{% endif %}
+                {% if item.url %}<a href="{{ item.url | escape }}">{{ item.linkLabel[locale] | default: ui.news_event_source | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
               </div>
-              <img src="{{ media | append: item.image.path | relative_url }}" alt="{{ item.image.alt[locale] | escape }}"
-                width="{{ item.image.width }}" height="{{ item.image.height }}" loading="lazy" decoding="async">
+              <figure class="native-news-figure">
+                <img src="{{ media | append: item.image.path | relative_url }}" alt="{{ item.image.alt[locale] | escape }}"
+                  width="{{ item.image.width }}" height="{{ item.image.height }}" loading="lazy" decoding="async">
+                {% if item.image.credit[locale] %}
+                  <figcaption>{{ item.image.credit[locale] | escape }}{% if item.image.license %} · <a href="{{ item.image.license.url | escape }}">{{ item.image.license.name | escape }}</a>{% endif %}</figcaption>
+                {% endif %}
+              </figure>
             </article>
           {% elsif news_text and news_text != empty %}
             <article><time datetime="{{ item.date }}">{{ item.date }}</time><a href="{{ item.url | escape }}">{{ news_text | escape }}</a></article>

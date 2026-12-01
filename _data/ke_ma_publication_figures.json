@@ -1,4 +1,17 @@
 {
+  "systems-proactive-smart-home-agents": {
+    "caption": {
+      "zh": "图 1 · AI 主动协助的用户评价模型（Zhao 等）",
+      "en": "Fig. 1 · Model of user appraisals of AI initiative (Zhao et al.)"
+    },
+    "source": "https://www.mdpi.com/2079-8954/14/11/1460",
+    "width": 1050,
+    "height": 613,
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
   "social-compensation-design-scale": {
     "caption": {
       "zh": "图 1 · 量表开发的三个阶段",

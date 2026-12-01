@@ -3,7 +3,9 @@
 {%- assign facts = site.data.ke_ma_publication_details[article_id] -%}
 {%- assign title = paper.title[native_locale] | default: paper.title.en -%}
 {%- assign venue = paper.venue -%}
-{%- if native_locale == 'zh' and paper.type == 'patent' -%}
+{%- if native_locale == 'zh' and paper.venueZh -%}
+  {%- assign venue = paper.venueZh -%}
+{%- elsif native_locale == 'zh' and paper.type == 'patent' -%}
   {%- assign venue = venue | replace_first: 'Utility model patent', '实用新型专利' -%}
 {%- endif -%}
 {%- assign venue_label = venue | split: ' · ' | first | default: include.type_label -%}

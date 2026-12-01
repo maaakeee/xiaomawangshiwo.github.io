@@ -147,6 +147,45 @@
     ],
     "news": [
       {
+        "date": "2026-11-13",
+        "title": {
+          "en": "New Systems paper on trust in proactive smart-home agents",
+          "zh": "新论文发表于《Systems》｜智能家居主动智能体的信任与接受"
+        },
+        "venue": {
+          "en": "Systems",
+          "zh": "Systems"
+        },
+        "role": {
+          "en": "Co-corresponding author",
+          "zh": "共同通讯作者"
+        },
+        "text": "我以共同通讯作者身份参与这项研究。我们调查了 820 位有智能家居设备使用经验的参与者，探讨他们如何评价 AI 主动提供的帮助，以及这些评价与信任和使用意愿的关系。",
+        "textEn": "I was a co-corresponding author on this study. We surveyed 820 people with smart-home experience to examine how their evaluations of AI-initiated help relate to trust and willingness to use proactive agents.",
+        "image": {
+          "path": "images/2026-11-13-systems-proactive-agents.webp",
+          "width": 960,
+          "height": 640,
+          "alt": {
+            "en": "Four frames from the study show a robot asking permission to turn on a reading lamp",
+            "zh": "研究场景图显示机器人主动询问用户是否需要打开阅读灯"
+          },
+          "credit": {
+            "en": "Figure 2, Zhao et al.",
+            "zh": "图 2，Zhao 等"
+          },
+          "license": {
+            "name": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        "linkLabel": {
+          "en": "Read the paper",
+          "zh": "阅读论文"
+        },
+        "url": "https://www.mdpi.com/2079-8954/14/11/1460"
+      },
+      {
         "date": "2026-10-22",
         "title": {
           "en": "Young Scholars Dialogue at the 2026 World Science and Technology Development Forum",
@@ -616,6 +655,26 @@
   ],
   "publications": [
     {
+      "id": "systems-proactive-smart-home-agents",
+      "title": {
+        "en": "How Users Appraise AI Initiative: Trust and Acceptance of Proactive Agents in Smart-Home Systems",
+        "zh": "用户如何评价 AI 的主动性：智能家居主动智能体的信任与接受"
+      },
+      "originalTitle": "How Users Appraise AI Initiative: Trust and Acceptance of Proactive Agents in Smart-Home Systems",
+      "authors": "Zhao Y, Ma K, Wu S, Yang J, Tan H",
+      "venue": "Systems",
+      "year": 2026,
+      "type": "journal",
+      "doi": "10.3390/systems14111460",
+      "url": "https://www.mdpi.com/2079-8954/14/11/1460",
+      "source": "https://www.mdpi.com/2079-8954/14/11/1460",
+      "text": {
+        "en": "A survey of 820 people in China with smart-home experience examined how their evaluations of AI-initiated help relate to trust and willingness to use proactive agents.",
+        "zh": "研究面向 820 位有智能家居设备使用经验的中国参与者，分析用户如何评价 AI 主动提供的帮助，以及这些评价与信任和使用意愿的关联。"
+      },
+      "citation": "14(11):1460"
+    },
+    {
       "id": "social-compensation-design-scale",
       "title": {
         "en": "Development and validation of social compensation design scale for urban older users in the context of smart-home social media",
@@ -796,6 +855,26 @@
       "citation": "41:118–124"
     },
     {
+      "id": "hcii-2026-social-compensation-tam",
+      "title": {
+        "en": "An Extended TAM with Social Compensation Design for Chinese Older Adults’ General Acceptance of Smart-Home Social Media",
+        "zh": "中国老年人对智能家居社交媒体的总体接受度：融入社会补偿设计的扩展技术接受模型"
+      },
+      "originalTitle": "An Extended TAM with Social Compensation Design for Chinese Older Adults’ General Acceptance of Smart-Home Social Media",
+      "authors": "Ma K, Liu M, Jin W, Ban S",
+      "venue": "HCII 2026 · Human Aspects of IT for the Aged Population",
+      "year": 2026,
+      "type": "conference",
+      "doi": "10.1007/978-3-032-30414-8_26",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-032-30414-8_26",
+      "source": "https://link.springer.com/chapter/10.1007/978-3-032-30414-8_26",
+      "text": {
+        "en": "Using 855 questionnaires, the study examined how social compensation design relates to Chinese older adults’ acceptance of smart-home social media through perceived usefulness and ease of use.",
+        "zh": "研究基于 855 份问卷，分析社会补偿设计如何通过感知有用性和感知易用性与中国老年人对智能家居社交媒体的总体接受度相关。"
+      },
+      "citation": "LNCS 16734:412–430"
+    },
+    {
       "id": "hcii-2024-social-compensation",
       "title": {
         "en": "Constructing a Multi-dimensional Social Compensation Design Scale for Older People Within the Framework of Social Media for Smart Homes",
@@ -889,6 +968,22 @@
       "url": "https://cumulusroma2020.org/proceedings-files/DC(s)_PROCEEDINGS_full_vol2.pdf",
       "source": "https://cumulusroma2020.org/proceedings-files/DC(s)_PROCEEDINGS_full_vol2.pdf",
       "citation": "3382–3400"
+    },
+    {
+      "id": "doctoral-thesis-social-compensation",
+      "title": {
+        "en": "A Study on Social Compensation Design for Seniors",
+        "zh": "老年用户社交代偿设计研究"
+      },
+      "authors": "Ma K",
+      "venue": "Hunan University",
+      "venueZh": "湖南大学",
+      "year": 2024,
+      "type": "thesis",
+      "text": {
+        "en": "This PhD dissertation develops a social compensation design scale, builds an extended technology acceptance model (SC-STAM), and proposes design strategies for older adults using social media in smart homes. Supervised by Professor Renke He.",
+        "zh": "这篇湖南大学设计学博士论文以智能家居社交媒体为背景，开发老年用户社交代偿设计量表，构建扩展技术接受模型（SC-STAM），并提出设计策略。导师为何人可教授。"
+      }
     },
     {
       "id": "patent-beverage-machine",

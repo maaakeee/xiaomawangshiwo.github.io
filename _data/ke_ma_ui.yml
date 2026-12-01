@@ -14,6 +14,7 @@ en:
   publication_groups:
     journal: Journal articles
     conference: Conference papers
+    thesis: Doctoral dissertation
     patent: Patents
     working: Papers in progress
   projects: Projects
@@ -101,6 +102,7 @@ zh:
   publication_groups:
     journal: 期刊论文
     conference: 会议论文
+    thesis: 博士论文
     patent: 专利
     working: 进展中的论文
   projects: 设计项目

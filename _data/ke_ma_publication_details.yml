@@ -1,5 +1,45 @@
 # Authorship roles are based on the published author order. PDF links point to
 # openly available copies from publishers or institutional repositories.
+systems-proactive-smart-home-agents:
+  role: corresponding
+  bibtex: |-
+    @article{systems-proactive-smart-home-agents,
+      author = {Zhao, Ying and Ma, Ke and Wu, Shichuan and Yang, Jiaying and Tan, Hao},
+      title = {{How Users Appraise AI Initiative: Trust and Acceptance of Proactive Agents in Smart-Home Systems}},
+      journal = {Systems},
+      year = {2026},
+      volume = {14},
+      number = {11},
+      pages = {1460},
+      doi = {10.3390/systems14111460},
+    }
+  pdf: https://www.mdpi.com/2079-8954/14/11/1460/pdf
+
+hcii-2026-social-compensation-tam:
+  role: first
+  bibtex: |-
+    @inproceedings{hcii-2026-social-compensation-tam,
+      author = {Ma, Ke and Liu, Meng and Jin, Wenkui and Ban, Shujun},
+      title = {{An Extended TAM with Social Compensation Design for Chinese Older Adults' General Acceptance of Smart-Home Social Media}},
+      booktitle = {Human Aspects of IT for the Aged Population},
+      series = {Lecture Notes in Computer Science},
+      volume = {16734},
+      publisher = {Springer Nature Switzerland},
+      year = {2026},
+      pages = {412--430},
+      doi = {10.1007/978-3-032-30414-8_26},
+    }
+
+doctoral-thesis-social-compensation:
+  role: sole
+  bibtex: |-
+    @phdthesis{doctoral-thesis-social-compensation,
+      author = {Ma, Ke},
+      title = {老年用户社交代偿设计研究},
+      school = {Hunan University},
+      year = {2024},
+    }
+
 social-compensation-design-scale:
   role: first
   bibtex: |-

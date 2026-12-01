@@ -30,6 +30,7 @@ const artifactId = value => {
 const typeNames = {
   journal: { en: 'Journal articles', zh: '期刊论文' },
   conference: { en: 'Conference papers', zh: '会议论文' },
+  thesis: { en: 'Doctoral dissertation', zh: '博士论文' },
   patent: { en: 'Patents', zh: '专利' },
   working: { en: 'Working papers', zh: '工作论文' },
 };
