@@ -45,6 +45,7 @@ const files = [
   ['_layouts/ke-ma-home.liquid', '_layouts/ke-ma-home.liquid'],
   ['_layouts/ke-ma-ai.liquid', '_layouts/ke-ma-ai.liquid'],
   ['_includes/ke-ma-inline-links.liquid', '_includes/ke-ma-inline-links.liquid'],
+  ['_includes/ke-ma-share-metadata.liquid', '_includes/ke-ma-share-metadata.liquid'],
   ['_includes/ke-ma-cv.liquid', '_includes/ke-ma-cv.liquid'],
   ['_includes/ke-ma-teaching.liquid', '_includes/ke-ma-teaching.liquid'],
   ['_includes/ke-ma-research-map.liquid', '_includes/ke-ma-research-map.liquid'],

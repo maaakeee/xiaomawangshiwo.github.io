@@ -11,6 +11,7 @@
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ profile.intro.en | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  {% include ke-ma-share-metadata.liquid path=page.url locale=page.lang title=page.title description=profile.hero.research.en %}
   <link rel="icon" href="{{ '/assets/ke-ma/images/ke-ma-mark.svg' | relative_url }}" type="image/svg+xml">
   <link rel="alternate" type="application/json" href="{{ json_url }}" title="Ke Ma public profile data">
   <link rel="stylesheet" href="{{ '/assets/css/ke-ma-home.css' | relative_url }}">

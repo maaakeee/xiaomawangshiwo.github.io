@@ -15,6 +15,12 @@
 {% assign zh_url = '/' | relative_url %}
 {% assign en_url = '/en/' | relative_url %}
 {% assign canonical_path = page.canonical_path | default: page.url %}
+{% assign share_description = profile.hero.research[locale] %}
+{% if locale == 'zh' %}
+  {% assign share_title = page.title %}
+{% else %}
+  {% assign share_title = 'Ke Ma | Personal Website' %}
+{% endif %}
 <!doctype html>
 <html lang="{% if locale == 'zh' %}zh-CN{% else %}en{% endif %}">
 <head>
@@ -23,6 +29,7 @@
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ profile.hero.focus[locale] | escape }}">
   <link rel="canonical" href="{{ canonical_path | absolute_url | escape }}">
+  {% include ke-ma-share-metadata.liquid path=canonical_path locale=locale title=share_title description=share_description %}
   <link rel="alternate" hreflang="zh-CN" href="{{ '/' | absolute_url | escape }}">
   <link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url | escape }}">
   <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url | escape }}">
