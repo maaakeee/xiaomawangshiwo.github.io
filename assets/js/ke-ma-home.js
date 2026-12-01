@@ -78,6 +78,7 @@ search.addEventListener('input', () => {
 const main = document.querySelector('#main');
 const header = document.querySelector('.native-header');
 const rail = document.querySelector('[data-reading-rail]');
+const languageSwitch = document.querySelector('.native-language');
 const links = [...document.querySelectorAll('.native-nav a, [data-reading-rail] a')];
 const sections = [...main.querySelectorAll(':scope > section[id]')];
 const cvSections = [...main.querySelectorAll('.native-cv-content > section[id]')];
@@ -130,14 +131,15 @@ function scheduleReadingPosition() {
 }
 
 function activateAnchor() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (languageSwitch) languageSwitch.hash = target && target.id !== 'intro' ? target.id : 'profile';
   if (document.documentElement.hasAttribute('data-campus-entry')) return;
   updateReadingLayout();
-  const target = document.getElementById(location.hash.slice(1) || 'profile');
   if (target?.matches('.native-project')) {
     target.open = true;
     target.scrollIntoView();
   }
-  markSection(target?.closest('#main > section[id]'));
+  markSection((target ?? sections[0])?.closest('#main > section[id]'));
   markCvSection(target?.closest('.native-cv-content > section[id]'));
 }
 

@@ -4,7 +4,12 @@ const label = (value, locale) => typeof value === 'string' ? value : value?.[loc
 const base = (document.body.dataset.siteBase ?? '').replace(/\/+$/, '');
 const endpoint = document.body.dataset.assistantEndpoint;
 const singlePage = document.body.hasAttribute('data-single-page');
+const nativeProfile = Boolean(document.querySelector('[data-profile-site]'));
 function topicUrl(locale, route, fragment = '') {
+  if (nativeProfile) {
+    const pathname = locale === pageLanguage ? location.pathname : `${base}/${locale}/`;
+    return `${pathname}#${fragment || (route === 'about' ? 'profile' : route)}`;
+  }
   if (locale === 'zh') return `${base}/zh/#${fragment || route}`;
   return `${base}/${route}/${fragment ? '#' + fragment : ''}`;
 }
@@ -200,8 +205,8 @@ function previewAnswer(data, question, locale) {
     return {
       answer: rows(examples),
       sources: examples.map(item => {
-        const project = sourceLocale === 'zh'
-          ? topicUrl('zh', 'portfolio', `work-${item.id}`)
+        const project = nativeProfile || sourceLocale === 'zh'
+          ? topicUrl(sourceLocale, 'portfolio', `work-${item.id}`)
           : `${topicUrl('en', 'portfolio')}${item.id}/`;
         return here(label(item.title, locale), project);
       }),
@@ -292,6 +297,9 @@ if (dialog) {
       const anchor = document.createElement('a');
       anchor.href = link.href;
       anchor.textContent = source.label;
+      if (nativeProfile && link.origin === location.origin && [`${base}/`, `${base}/zh/`, `${base}/en/`].includes(link.pathname)) {
+        anchor.dataset.profileTransition = '';
+      }
       if (link.origin === location.origin && link.pathname === location.pathname && link.hash) {
         anchor.addEventListener('click', event => {
           if (followsLink(event)) dialog.close();
