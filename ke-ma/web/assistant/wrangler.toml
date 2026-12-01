@@ -3,8 +3,8 @@ main = "worker.mjs"
 compatibility_date = "2026-11-28"
 
 [vars]
-SITE_BASE_URL = "https://maaakeee.github.io/xiaomawangshiwo.github.io/"
-ALLOWED_ORIGINS = "https://maaakeee.github.io"
+SITE_BASE_URL = "https://maaakeee.com/"
+ALLOWED_ORIGINS = "https://maaakeee.com,https://www.maaakeee.com,https://maaakeee.github.io"
 PER_IP_MINUTE = "4"
 GLOBAL_DAILY_REQUESTS = "60"
 GLOBAL_MONTHLY_REQUESTS = "600"
