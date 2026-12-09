@@ -2,15 +2,6 @@ import { instructions, ModelError, outputTokenLimit } from './openai.mjs';
 
 const providers = [
   {
-    id: 'siliconflow',
-    endpoint: 'https://api.siliconflow.cn/v1/chat/completions',
-    key: 'SILICONFLOW_API_KEY',
-    model: 'SILICONFLOW_MODEL',
-    defaultModel: 'Qwen/Qwen3.5-4B',
-    timeoutMs: 15_000,
-    options: { enable_thinking: false, response_format: { type: 'json_object' } },
-  },
-  {
     id: 'modelscope',
     endpoint: 'https://api-inference.modelscope.cn/v1/chat/completions',
     key: 'MODELSCOPE_API_KEY',
@@ -18,6 +9,15 @@ const providers = [
     defaultModel: 'Qwen/Qwen3.8-Flash-Next',
     timeoutMs: 8_000,
     options: { chat_template_kwargs: { enable_thinking: false } },
+  },
+  {
+    id: 'siliconflow',
+    endpoint: 'https://api.siliconflow.cn/v1/chat/completions',
+    key: 'SILICONFLOW_API_KEY',
+    model: 'SILICONFLOW_MODEL',
+    defaultModel: 'Qwen/Qwen3.5-4B',
+    timeoutMs: 15_000,
+    options: { enable_thinking: false, response_format: { type: 'json_object' } },
   },
 ];
 

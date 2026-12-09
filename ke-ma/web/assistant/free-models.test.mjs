@@ -6,7 +6,7 @@ import { outputTokenLimit } from './openai.mjs';
 
 const siliconflow = 'https://api.siliconflow.cn/v1/chat/completions';
 const modelscope = 'https://api-inference.modelscope.cn/v1/chat/completions';
-const env = { SILICONFLOW_API_KEY: 'test-primary-secret', MODELSCOPE_API_KEY: 'test-backup-secret' };
+const env = { SILICONFLOW_API_KEY: 'test-siliconflow-secret', MODELSCOPE_API_KEY: 'test-modelscope-secret' };
 const general = { scope: 'general', known: true, answer: '扎根理论从资料中发展理论。', source_ids: [] };
 const details = { question: '什么是扎根理论？', locale: 'zh', records: [], env };
 
@@ -17,7 +17,7 @@ function completion(content, finishReason = 'stop') {
   });
 }
 
-test('uses the documented SiliconFlow configuration and sends only bounded evidence', async () => {
+test('uses the documented ModelScope configuration and sends only bounded evidence', async () => {
   const urls = [];
   const outcome = await askFreeModels({
     ...details,
@@ -29,15 +29,14 @@ test('uses the documented SiliconFlow configuration and sends only bounded evide
     })),
     fetcher: async (url, options) => {
       urls.push(url);
-      assert.equal(options.headers.Authorization, 'Bearer test-primary-secret');
+      assert.equal(options.headers.Authorization, 'Bearer test-modelscope-secret');
       assert.equal(options.redirect, 'manual');
       assert.ok(options.signal instanceof AbortSignal);
-      assert.doesNotMatch(options.body, /records\.example|test-primary-secret|test-backup-secret/);
+      assert.doesNotMatch(options.body, /records\.example|test-siliconflow-secret|test-modelscope-secret/);
       const body = JSON.parse(options.body);
-      assert.equal(body.model, 'Qwen/Qwen3.5-4B');
+      assert.equal(body.model, 'Qwen/Qwen3.8-Flash-Next');
       assert.equal(body.max_tokens, outputTokenLimit);
-      assert.equal(body.enable_thinking, false);
-      assert.equal(body.response_format.type, 'json_object');
+      assert.deepEqual(body.chat_template_kwargs, { enable_thinking: false });
       assert.equal(body.messages[0].role, 'system');
       const input = JSON.parse(body.messages[1].content);
       assert.equal(input.language, 'Simplified Chinese');
@@ -49,13 +48,13 @@ test('uses the documented SiliconFlow configuration and sends only bounded evide
     },
   });
 
-  assert.deepEqual(urls, [siliconflow]);
+  assert.deepEqual(urls, [modelscope]);
   assert.deepEqual(outcome, {
-    result: general, provider: 'siliconflow', usage: { input_tokens: 17, output_tokens: 11 },
+    result: general, provider: 'modelscope', usage: { input_tokens: 17, output_tokens: 11 },
   });
 });
 
-test('uses ModelScope with its own server credential when SiliconFlow exceeds quota or returns malformed JSON', async () => {
+test('uses SiliconFlow with its own server credential when ModelScope exceeds quota or returns malformed JSON', async () => {
   const primaryReplies = [new Response(null, { status: 429 }), completion('malformed JSON')];
   for (const primaryReply of primaryReplies) {
     const requests = [];
@@ -63,45 +62,46 @@ test('uses ModelScope with its own server credential when SiliconFlow exceeds qu
       ...details,
       fetcher: async (url, options) => {
         requests.push(url);
-        if (url === siliconflow) return primaryReply;
-        assert.equal(options.headers.Authorization, 'Bearer test-backup-secret');
+        if (url === modelscope) return primaryReply;
+        assert.equal(options.headers.Authorization, 'Bearer test-siliconflow-secret');
         const body = JSON.parse(options.body);
-        assert.equal(body.model, 'Qwen/Qwen3.8-Flash-Next');
-        assert.deepEqual(body.chat_template_kwargs, { enable_thinking: false });
+        assert.equal(body.model, 'Qwen/Qwen3.5-4B');
+        assert.equal(body.enable_thinking, false);
+        assert.equal(body.response_format.type, 'json_object');
         return completion('```json\n' + JSON.stringify(general) + '\n```');
       },
     });
-    assert.deepEqual(requests, [siliconflow, modelscope]);
+    assert.deepEqual(requests, [modelscope, siliconflow]);
     assert.deepEqual(outcome.result, general);
-    assert.equal(outcome.provider, 'modelscope');
+    assert.equal(outcome.provider, 'siliconflow');
   }
 });
 
 test('skips a missing primary and keeps an explicit provider refusal final', async () => {
   assert.equal(hasFreeModelKey({ OPENAI_API_KEY: 'unrelated-key' }), false);
   assert.equal(hasFreeModelKey({ SILICONFLOW_API_KEY: ' ' }), false);
-  assert.equal(hasFreeModelKey({ MODELSCOPE_API_KEY: 'test-backup-secret' }), true);
+  assert.equal(hasFreeModelKey({ MODELSCOPE_API_KEY: 'test-modelscope-secret' }), true);
 
   const backup = await askFreeModels({
     ...details,
-    env: { MODELSCOPE_API_KEY: env.MODELSCOPE_API_KEY, MODELSCOPE_MODEL: 'alternate-model' },
+    env: { SILICONFLOW_API_KEY: env.SILICONFLOW_API_KEY, SILICONFLOW_MODEL: 'alternate-model' },
     fetcher: async (url, options) => {
-      assert.equal(url, modelscope);
+      assert.equal(url, siliconflow);
       assert.equal(JSON.parse(options.body).model, 'alternate-model');
       return completion(JSON.stringify(general));
     },
   });
-  assert.equal(backup.provider, 'modelscope');
+  assert.equal(backup.provider, 'siliconflow');
 
   const refusal = await askFreeModels({
     ...details,
     fetcher: async (url) => {
-      assert.equal(url, siliconflow);
+      assert.equal(url, modelscope);
       return completion(null, 'content_filter');
     },
   });
   assert.equal(refusal.result, null);
-  assert.equal(refusal.provider, 'siliconflow');
+  assert.equal(refusal.provider, 'modelscope');
 });
 
 test('grounds site answers and preserves one shared quota reservation when changing providers', async () => {
@@ -119,7 +119,7 @@ test('grounds site answers and preserves one shared quota reservation when chang
     askModel: (input) => askFreeModels({
       ...input,
       fetcher: async (url, options) => {
-        if (url === siliconflow) return new Response(null, { status: 503 });
+        if (url === modelscope) return new Response(null, { status: 503 });
         const messages = JSON.parse(options.body).messages;
         const { evidence } = JSON.parse(messages[1].content);
         const record = evidence.find(({ title }) => title.includes('Hunan University'));
@@ -137,6 +137,7 @@ test('grounds site answers and preserves one shared quota reservation when chang
   }), { ...env, SITE_BASE_URL: origin });
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Access-Control-Allow-Origin'), origin);
+  assert.equal(response.headers.get('X-Assistant-Provider'), 'siliconflow');
   const data = await response.json();
   assert.match(data.answer, /Hunan University/);
   assert.equal(data.sources.length, 1);

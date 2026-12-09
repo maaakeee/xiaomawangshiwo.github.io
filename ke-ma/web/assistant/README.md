@@ -17,7 +17,7 @@ ASSISTANT_ENDPOINT=http://127.0.0.1:4183/ask node ke-ma/build-fork.mjs
 
 官网构建时设置 `ASSISTANT_ENDPOINT=https://maaakeee-academic-assistant.pages.dev/ask`。现有 Pages 接口将请求转给 `ke-ma-profile-assistant` Worker。
 
-在该 Worker 的 Secrets 中配置 `SILICONFLOW_API_KEY`、`MODELSCOPE_API_KEY` 和 `RATE_LIMIT_SECRET`。主模型为硅基流动 `Qwen/Qwen3.5-4B`。主模型不可用时尝试魔搭 `Qwen/Qwen3.8-Flash-Next`，后者使用账户可用的魔粒。更换模型前核对免费额度和计费规则。
+在该 Worker 的 Secrets 中配置 `SILICONFLOW_API_KEY`、`MODELSCOPE_API_KEY` 和 `RATE_LIMIT_SECRET`。线上优先调用魔搭 `Qwen/Qwen3.8-Flash-Next`，使用账户可用的魔粒。魔搭不可用时，尝试硅基流动 `Qwen/Qwen3.5-4B`。更换模型前核对免费额度和计费规则。
 
 `wrangler.toml` 中的 `SITE_BASE_URL` 和 `ALLOWED_ORIGINS` 定义官网及允许的来源。沿用同一个 Durable Object 记录每 IP 每分钟、全站每日和每月的请求数。切换备用模型时，整次提问共占用一个网站请求额度。
 

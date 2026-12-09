@@ -211,7 +211,10 @@ export function createAssistant({
         monthlyRequests: reservation.monthlyRequests,
         monthlyReservedMicros: reservation.monthlyReservedMicros,
       });
-      return json(groundResponse(result, records, locale), 200, headers);
+      const answerHeaders = provider === 'siliconflow' || provider === 'modelscope'
+        ? { ...headers, 'X-Assistant-Provider': provider }
+        : headers;
+      return json(groundResponse(result, records, locale), 200, answerHeaders);
     } catch (error) {
       if (error instanceof RequestError) return fail(error.code, error.status, headers);
       log({
