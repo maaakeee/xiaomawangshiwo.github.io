@@ -7,7 +7,7 @@ const providers = [
     key: 'SILICONFLOW_API_KEY',
     model: 'SILICONFLOW_MODEL',
     defaultModel: 'Qwen/Qwen3.5-4B',
-    timeoutMs: 10_000,
+    timeoutMs: 15_000,
     options: { enable_thinking: false, response_format: { type: 'json_object' } },
   },
   {
@@ -16,7 +16,7 @@ const providers = [
     key: 'MODELSCOPE_API_KEY',
     model: 'MODELSCOPE_MODEL',
     defaultModel: 'Qwen/Qwen3.8-Flash-Next',
-    timeoutMs: 12_000,
+    timeoutMs: 8_000,
     options: { chat_template_kwargs: { enable_thinking: false } },
   },
 ];
@@ -54,7 +54,7 @@ async function askProvider(provider, env, messages, fetcher) {
       Authorization: 'Bearer ' + env[provider.key].trim(),
       'Content-Type': 'application/json',
     },
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(provider.timeoutMs),
     body: JSON.stringify({
       model: env[provider.model]?.trim() || provider.defaultModel,

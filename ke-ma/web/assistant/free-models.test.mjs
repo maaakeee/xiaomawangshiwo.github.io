@@ -30,7 +30,7 @@ test('uses the documented SiliconFlow configuration and sends only bounded evide
     fetcher: async (url, options) => {
       urls.push(url);
       assert.equal(options.headers.Authorization, 'Bearer test-primary-secret');
-      assert.equal(options.redirect, 'error');
+      assert.equal(options.redirect, 'manual');
       assert.ok(options.signal instanceof AbortSignal);
       assert.doesNotMatch(options.body, /records\.example|test-primary-secret|test-backup-secret/);
       const body = JSON.parse(options.body);

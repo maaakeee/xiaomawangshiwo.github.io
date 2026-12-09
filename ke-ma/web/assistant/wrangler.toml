@@ -2,6 +2,9 @@ name = "ke-ma-profile-assistant"
 main = "worker.mjs"
 compatibility_date = "2026-11-28"
 
+[placement]
+hostname = "api.siliconflow.cn"
+
 [vars]
 SITE_BASE_URL = "https://maaakeee.com/"
 ALLOWED_ORIGINS = "https://maaakeee.com,https://www.maaakeee.com,https://maaakeee.github.io"
