@@ -1,6 +1,6 @@
 # 学术助手
 
-学术助手用 OpenAI Responses API 回答通用问题。涉及马可主页的提问时，它从同一份公开资料 `ke-ma/web/content/site.json` 检索证据，并附上资料链接。默认模型为 GPT‑6 Luna。
+学术助手支持通用问答和连续追问。涉及马可主页的提问时，它从同一份公开资料 `ke-ma/web/content/site.json` 检索证据，并附上资料链接。
 
 ## 本地预览
 
@@ -11,10 +11,14 @@ node ke-ma/serve-assistant.mjs --setup
 ASSISTANT_ENDPOINT=http://127.0.0.1:4183/ask node ke-ma/build-fork.mjs
 ```
 
-服务打印的一次性设置链接可以在本机录入项目密钥。密钥随服务会话保存，重启后可重新录入。也可在启动服务时由服务端环境提供 `OPENAI_API_KEY`。
+本地预览沿用 OpenAI Responses API。服务打印的一次性设置链接可以在本机录入项目密钥。密钥随服务会话保存，重启后可重新录入。也可在启动服务时由服务端环境提供 `OPENAI_API_KEY`。
 
 ## 部署
 
-静态页面的构建环境设置 `ASSISTANT_ENDPOINT` 为 Worker 的 HTTPS `/ask` 地址。Worker 使用 Wrangler 配置，`SITE_BASE_URL` 是网站完整路径，`ALLOWED_ORIGINS` 是允许来访的网站来源。OpenAI 项目密钥 `OPENAI_API_KEY` 和随机限流密钥 `RATE_LIMIT_SECRET` 存在 Worker secrets 中。
+官网构建时设置 `ASSISTANT_ENDPOINT=https://maaakeee-academic-assistant.pages.dev/ask`。现有 Pages 接口将请求转给 `ke-ma-profile-assistant` Worker。
 
-运行 `node --test ke-ma/web/assistant/assistant.test.mjs` 验证资料检索、引用、限流和请求格式。
+在该 Worker 的 Secrets 中配置 `SILICONFLOW_API_KEY`、`MODELSCOPE_API_KEY` 和 `RATE_LIMIT_SECRET`。主模型为硅基流动 `Qwen/Qwen3.5-4B`。主模型不可用时尝试魔搭 `Qwen/Qwen3.8-Flash-Next`，后者使用账户可用的魔粒。更换模型前核对免费额度和计费规则。
+
+`wrangler.toml` 中的 `SITE_BASE_URL` 和 `ALLOWED_ORIGINS` 定义官网及允许的来源。沿用同一个 Durable Object 记录每 IP 每分钟、全站每日和每月的请求数。切换备用模型时，整次提问共占用一个网站请求额度。
+
+在仓库根目录运行 `node --test ke-ma/web/assistant/*.test.mjs`，验证资料检索、引用、限流、模型切换和请求格式。

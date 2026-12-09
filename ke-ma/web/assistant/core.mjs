@@ -2,7 +2,9 @@ import { makeKnowledge, questionLanguage, unknownAnswer } from './knowledge.mjs'
 import { askOpenAI, ModelError } from './openai.mjs';
 
 export const maxQuestionLength = 800;
-const maxBodyBytes = 4096;
+const maxQuestionBodyBytes = 4096;
+const maxBodyBytes = 16 * 1024;
+const maxHistoryMessages = 4;
 const textEncoder = new TextEncoder();
 const errorCodes = new Set(['rate_limit', 'daily_limit', 'monthly_limit', 'budget_limit']);
 const defaultSiteBase = 'https://maaakeee.github.io/xiaomawangshiwo.github.io/';
@@ -33,6 +35,21 @@ function json(body, status, headers = {}) {
 }
 
 const fail = (code, status, headers) => json({ error: { code } }, status, headers);
+
+function conversationHistory(value) {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > maxHistoryMessages || value.length % 2 !== 0) {
+    throw new RequestError('invalid_question', 400);
+  }
+  return value.map((entry, index) => {
+    const role = index % 2 === 0 ? 'user' : 'assistant';
+    if (entry?.role !== role || typeof entry.content !== 'string' || !entry.content.trim()) {
+      throw new RequestError('invalid_question', 400);
+    }
+    const limit = role === 'user' ? 500 : 700;
+    return { role, content: [...entry.content.trim()].slice(0, limit).join('') };
+  });
+}
 
 async function getQuestion(request) {
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
@@ -67,7 +84,12 @@ async function getQuestion(request) {
     const question = value.question.trim();
     if (!question) throw new RequestError('invalid_question', 400);
     if ([...question].length > maxQuestionLength) throw new RequestError('question_too_long', 413);
-    return { question, locale: questionLanguage(question, value.locale) };
+    const history = conversationHistory(value.history);
+    if (size > maxQuestionBodyBytes) {
+      const historyBytes = history.length ? textEncoder.encode(JSON.stringify(value.history)).length : 0;
+      if (size - historyBytes > maxQuestionBodyBytes) throw new RequestError('question_too_long', 413);
+    }
+    return { question, locale: questionLanguage(question, value.locale), history };
   } catch (error) {
     if (error instanceof RequestError) throw error;
     throw new RequestError('invalid_json', 400);
@@ -117,6 +139,7 @@ export function createAssistant({
   content,
   reserveQuota,
   askModel = askOpenAI,
+  modelConfigured = (env) => Boolean(env.OPENAI_API_KEY),
   identifyClient = identifyCloudflareClient,
   log = (event) => console.info(event),
 }) {
@@ -151,14 +174,25 @@ export function createAssistant({
       });
     }
     if (request.method !== 'POST') return fail('method_not_allowed', 405, { ...headers, Allow: 'POST, OPTIONS' });
-    if (!env.OPENAI_API_KEY) return fail('assistant_unavailable', 503, headers);
+    if (!modelConfigured(env)) return fail('assistant_unavailable', 503, headers);
 
+    let stage = 'request';
     try {
-      const { question, locale } = await getQuestion(request);
-      const records = findRecords(question, locale, siteBase);
+      const { question, locale, history } = await getQuestion(request);
+      stage = 'records';
+      const direct = findRecords(question, locale, siteBase);
+      const previous = history.findLast(({ role }) => role === 'user');
+      const context = previous ? findRecords(previous.content, locale, siteBase) : [];
+      const directIds = new Set(direct.map(({ id }) => id));
+      const records = direct.slice(0, 6).concat(
+        context.filter(({ id }) => !directIds.has(id)).slice(0, 2),
+        direct.slice(6),
+      ).slice(0, 12);
 
+      stage = 'identity';
       const client = await identifyClient(request, env);
       if (typeof client !== 'string' || !client) throw new Error('missing_request_identity');
+      stage = 'quota';
       const reservation = await reserveQuota(env, client);
       if (!reservation.allowed) {
         const code = errorCodes.has(reservation.code) ? reservation.code : 'rate_limit';
@@ -166,9 +200,11 @@ export function createAssistant({
         return fail(code, 429, { ...headers, 'Retry-After': String(reservation.retryAfter) });
       }
 
-      const { result, usage } = await askModel({ question, locale, records, apiKey: env.OPENAI_API_KEY });
+      stage = 'model';
+      const { result, usage, provider } = await askModel({ question, locale, records, history, apiKey: env.OPENAI_API_KEY, env });
       log({
         event: 'assistant_response',
+        provider,
         inputTokens: usage?.input_tokens ?? null,
         outputTokens: usage?.output_tokens ?? null,
         dailyRequests: reservation.dailyRequests,
@@ -180,8 +216,11 @@ export function createAssistant({
       if (error instanceof RequestError) return fail(error.code, error.status, headers);
       log({
         event: 'assistant_unavailable',
+        stage,
         code: error instanceof ModelError ? error.code : 'unexpected_failure',
         upstreamStatus: error instanceof ModelError ? error.upstreamStatus : undefined,
+        upstreamCode: error instanceof ModelError ? error.upstreamCode : undefined,
+        upstreamOperation: error instanceof ModelError ? error.upstreamOperation : undefined,
       });
       return fail('assistant_unavailable', 503, headers);
     }

@@ -258,14 +258,14 @@ function conversationReply(question, locale) {
   }
 }
 
-async function ask(question, locale) {
+async function ask(question, locale, history) {
   const reply = conversationReply(question, locale);
   if (reply) return { answer: reply, sources: [] };
   if (!endpoint) return previewAnswer(await previewContent(), question, locale);
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, locale }),
+    body: JSON.stringify({ question, locale, history }),
     signal: AbortSignal.timeout(25000),
   });
   if (response.status === 429) throw new Error('quota_exceeded');
@@ -282,6 +282,7 @@ if (dialog) {
   const send = form.querySelector('button');
   const conversation = dialog.querySelector('.conversation');
   const historyPane = dialog.querySelector('.dialog-content');
+  const history = [];
   let pending = false;
 
   function showMessage(text, className, sources = []) {
@@ -326,7 +327,12 @@ if (dialog) {
       : text(locale, 'Looking up website sources…', '正在查找网站资料…');
     const waiting = showMessage(waitingText, 'waiting');
     try {
-      const result = await ask(question, locale);
+      const result = await ask(question, locale, history);
+      history.push(
+        { role: 'user', content: question },
+        { role: 'assistant', content: [...result.answer].slice(0, 700).join('') },
+      );
+      if (history.length > 4) history.splice(0, 2);
       waiting.remove();
       showMessage(result.answer, 'answer', result.sources);
     } catch (error) {
