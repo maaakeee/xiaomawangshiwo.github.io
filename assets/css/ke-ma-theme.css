@@ -3940,8 +3940,36 @@ details[open] > summary.native-pub-metrics-label::after {
   gap: 0.14rem 0.65rem;
 }
 
+.native-mentoring,
 .native-teaching-experience {
   margin-block-start: clamp(2.3rem, 5vw, 3.7rem);
+}
+
+.native-mentoring-list {
+  align-items: stretch;
+  row-gap: 0;
+}
+
+.native-mentoring-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--global-divider-color);
+}
+
+.native-mentoring-count {
+  flex: none;
+  color: var(--global-hover-color);
+  font-size: .875rem;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.native-mentoring-count strong {
+  font: 660 clamp(1.5rem, 2.25vw, 2rem) / 1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
 }
 
 .native-teaching-experience-entry {

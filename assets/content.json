@@ -1540,6 +1540,44 @@
       ]
     }
   ],
+  "studentMentoring": [
+    {
+      "title": { "en": "Undergraduate class advisor", "zh": "本科生班主任" },
+      "detail": { "en": "Art and Design, 2026 cohort, Classes 1 and 2", "zh": "2026 级艺术设计学本科 1 班、2 班" },
+      "count": 2,
+      "unit": { "en": "classes", "zh": "个班" }
+    },
+    {
+      "title": { "en": "Undergraduate academic advisor", "zh": "本科生学业导师" },
+      "detail": { "en": "First- and second-year undergraduates", "zh": "大一、大二学生" },
+      "count": 11,
+      "unit": { "en": "students", "zh": "名学生" }
+    },
+    {
+      "title": { "en": "Undergraduate capstone design", "zh": "本科毕业设计指导" },
+      "detail": { "en": "Fall 2026", "zh": "2026 年秋季学期" },
+      "count": 4,
+      "unit": { "en": "projects", "zh": "项" }
+    },
+    {
+      "title": { "en": "Graduate supervision", "zh": "研究生指导" },
+      "detail": { "en": "As of December 2026", "zh": "截至 2026 年 12 月" },
+      "count": 7,
+      "unit": { "en": "students", "zh": "名学生" }
+    },
+    {
+      "title": { "en": "Student Research Training Program (SRTP)", "zh": "大学生科研训练计划（SRTP）" },
+      "detail": { "en": "University-level projects", "zh": "校级项目" },
+      "count": 4,
+      "unit": { "en": "projects", "zh": "项" }
+    },
+    {
+      "title": { "en": "Undergraduate innovation training", "zh": "大学生创新训练项目" },
+      "detail": { "en": "2027 · National and municipal levels", "zh": "2027 年国家（市）级" },
+      "count": 2,
+      "unit": { "en": "projects", "zh": "项" }
+    }
+  ],
   "teaching": [
     {
       "title": {
