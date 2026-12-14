@@ -30,6 +30,22 @@
       </section>
     {% endfor %}
   </div>
+  {% if data.studentMentoring.size > 0 %}
+    <section id="student-mentoring" class="native-teaching-group native-mentoring" aria-labelledby="student-mentoring-title">
+      <h3 id="student-mentoring-title">{{ ui.student_mentoring | escape }}</h3>
+      <div class="native-teaching-terms native-mentoring-list">
+        {% for item in data.studentMentoring %}
+          <article class="native-mentoring-entry">
+            <div class="native-course-copy">
+              <h4 class="native-course-title">{{ item.title[locale] | escape }}</h4>
+              <span class="native-course-meta">{{ item.detail[locale] | escape }}</span>
+            </div>
+            <span class="native-mentoring-count"><strong>{{ item.count }}</strong> {{ item.unit[locale] | escape }}</span>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
   {% if data.teaching.size > 0 %}
     <section class="native-teaching-group native-teaching-experience" aria-labelledby="teaching-experience">
       <h3 id="teaching-experience">{{ ui.teaching_experience | escape }}</h3>

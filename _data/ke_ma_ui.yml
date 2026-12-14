@@ -39,6 +39,7 @@ en:
   portrait_show_casual: Switch to casual photo
   portrait_show_formal: Switch to formal portrait
   teaching_section: Teaching and mentoring
+  student_mentoring: Student mentoring
   teaching_experience: Other teaching experience
   teaching_levels:
     undergraduate: Undergraduate
@@ -127,6 +128,7 @@ zh:
   portrait_show_casual: 切换到生活照
   portrait_show_formal: 切换到正式照
   teaching_section: 课程与教学
+  student_mentoring: 学生指导
   teaching_experience: 其他教学经历
   teaching_levels:
     undergraduate: 本科

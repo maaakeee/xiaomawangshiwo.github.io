@@ -54,6 +54,10 @@
       {% endcase %}{% endcapture %}
       <a href="#{{ search_id }}" data-kind="{{ search_section }}" data-page data-terms="{{ search_terms | strip | escape }}">{{ site.data.ke_ma_ui[search_locale][search_key] | escape }}</a>
     {% endfor %}
+    {% if search_data.studentMentoring.size > 0 %}
+      {% capture mentoring_terms %}{{ site.data.ke_ma_ui.en.student_mentoring }} {{ site.data.ke_ma_ui.zh.student_mentoring }}{% for item in search_data.studentMentoring %} {{ item.title.en }} {{ item.title.zh }} {{ item.detail.en }} {{ item.detail.zh }}{% endfor %}{% endcapture %}
+      <a href="#student-mentoring" data-kind="{{ search_section }}" data-terms="{{ mentoring_terms | escape }}">{{ site.data.ke_ma_ui[search_locale].student_mentoring | escape }}</a>
+    {% endif %}
     {% for paper in search_data.publications %}
       {% capture search_terms %}{{ paper.title.en }} {{ paper.title.zh }} {{ paper.originalTitle }} {{ paper.authors }} {{ paper.venue }} {{ paper.year }} {{ paper.type }} {{ paper.doi }}{% endcapture %}
       <a href="#paper-{{ paper.id | escape }}" data-kind="{{ search_publication }}" data-year="{{ paper.year | escape }}" data-terms="{{ search_terms | strip | escape }}">{{ paper.title[search_locale] | default: paper.title.en | escape }}</a>
